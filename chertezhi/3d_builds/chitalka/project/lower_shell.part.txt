@@ -3,34 +3,36 @@ part "Нижний корпус" {
   material "PETG"
   color "#f3ece0"
   made by print(walls: 4, infill: 20)
-  sketch plan on xy(14) { outline = rect(244, 200, corner: 24) - rect(238, 194, corner: 21) }
+  sketch plan on xy(14) { outline = rect(244, 226, center: [0, -13], corner: 24) - rect(238, 220, center: [0, -13], corner: 21) }
   wall = extrude(plan, 81)
   // The collar reaches up inside the upper shell, so the seam has no straight way out for light.
-  sketch collar_plan on xy(86) { outline = rect(238.4, 194.4, corner: 21.2) - rect(231.2, 187.2, corner: 17.6) }
+  sketch collar_plan on xy(86) { outline = rect(238.4, 220.4, center: [0, -13], corner: 21.2) - rect(231.2, 213.2, center: [0, -13], corner: 17.6) }
   collar_root = extrude(collar_plan, 8.8)
-  sketch collar_top_plan on xy(90) { outline = rect(237.2, 193.2, corner: 20.6) - rect(231.2, 187.2, corner: 17.6) }
+  sketch collar_top_plan on xy(90) { outline = rect(237.2, 219.2, center: [0, -13], corner: 20.6) - rect(231.2, 213.2, center: [0, -13], corner: 17.6) }
   collar = extrude(collar_top_plan, 13)
   // why: the underside slopes, so it prints without supports
-  sketch slope_low on xy(85.9) { outline = rect(238, 194, corner: 21) }
-  sketch slope_high on xy(89.4) { outline = rect(231, 187, corner: 17.5) }
+  sketch slope_low on xy(85.9) { outline = rect(238, 220, center: [0, -13], corner: 21) }
+  sketch slope_high on xy(89.4) { outline = rect(231, 213, center: [0, -13], corner: 17.5) }
   slope = cut(loft: [slope_low, slope_high])
   sketch boss_plan on xy(14) {
-    all = repeat(circle(d: 11), at: [[-114.5, 2], [115, 12], [34, 92.5], [-30, 92.5], [88, -92.2]]) & rect(240, 196, corner: 22)
+    all = repeat(circle(d: 11), at: [[-114.5, 2], [115, 12], [34, 92.5], [-30, 92.5], [88, -118.2]]) & rect(240, 222, center: [0, -13], corner: 22)
     outline = all
   }
   bosses = extrude(boss_plan, 18)
-  boss_holes = hole(bosses.bottom, at: [[-114.5, -2], [115, -12], [34, -92.5], [-30, -92.5], [88, 92.2]], thread: "M3", depth: 14)
-  // Two thicker places take the screws of the upper shell.
-  sketch nut_plan on xy(90) { outline = repeat(rect(14, 8, center: [0, 92.4]), at: [[-70, 0], [70, 0]]) }
+  boss_holes = hole(bosses.bottom, at: [[-114.5, -2], [115, -12], [34, -92.5], [-30, -92.5], [88, 118.2]], thread: "M3", depth: 14)
+  // Four thicker places take the screws of the upper shell, two behind and two in front.
+  sketch nut_plan on xy(90) { outline = repeat(rect(14, 8, center: [0, 92.4]), at: [[-70, 0], [70, 0]]) + repeat(rect(14, 8, center: [0, -118.4]), at: [[-85, 0], [85, 0]]) }
   screw_pads = extrude(nut_plan, 13)
   frame back_face = place(origin: [0, 100, 0], z: [0, 1, 0], x: [-1, 0, 0])
   shell_taps = hole(back_face, at: [[-70, 99], [70, 99]], thread: "M3", depth: 11)
-  frame front_face = place(origin: [0, -100, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame front_face = place(origin: [0, -126, 0], z: [0, -1, 0], x: [1, 0, 0])
+  front_taps = hole(front_face, at: [[-85, 99], [85, 99]], thread: "M3", depth: 11)
   sketch screen_plan on front_face { outline = rect(164, 58, center: [-9, 53], corner: 3) }
   screen_opening = cut(screen_plan, depth: 8)
   button_hole = hole(front_face, at: [88, 54], d: 16.3, depth: 8)
   key_hole = hole(back_face, at: [90, 70], d: 16.3, depth: 8)
   power_hole = hole(back_face, at: [62, 70], d: 12.3, depth: 8)
+  reset_hole = hole(back_face, at: [36, 70], d: 12.3, depth: 8)
   sketch vent_plan on back_face { outline = repeat(slot(from: [-16, 0], to: [16, 0], width: 3), at: row(from: [0, 40], to: [0, 70], count: 6)) }
   vents = cut(vent_plan, depth: 8)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

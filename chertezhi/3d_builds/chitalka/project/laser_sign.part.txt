@@ -1,0 +1,26 @@
+partdown 2
+part "Знак «лазер»" {
+  material "PET" (density: 0.0014 g/mm3)
+  color "#ffd21f"
+  bought
+  designation "Наклейка с лазерным треугольником, 80 × 36 мм, текст из модели"
+  sketch plan on xy { outline = rect(80, 36, corner: 2) }
+  sheet = extrude(plan, 0.4)
+  sketch words on sheet.end {
+    a = text("Внутри лазер", height: 3.6, font: mono, at: [-38, 12.2], align: left)
+    b = text("класса 3B,", height: 3.6, font: mono, at: [-38, 6.6], align: left)
+    c = text("405 нм, 100 мВт.", height: 3.6, font: mono, at: [-38, 1], align: left)
+    d = text("При открытии", height: 3.6, font: mono, at: [-38, -4.6], align: left)
+    e = text("опасное излучение,", height: 3.6, font: mono, at: [-38, -10.2], align: left)
+    f = text("не смотреть на луч", height: 3.6, font: mono, at: [-38, -15.8], align: left)
+  }
+  sketch sign on sheet.end {
+    frame_line = polygon([[17.99, -8.47], [38.01, -8.47], [28, 8.855]]) - polygon([[20.146, -7.238], [35.854, -7.238], [28, 6.391]])
+    outline = frame_line + circle(d: 2.8, center: [28, -2.8]) + rect(5.6, 0.7, center: [30.8, -2.8]) + rect(0.6, 7, center: [28, -2.8]) + rect(7, 0.6, center: [28, -2.8], turn: 45 deg) + rect(7, 0.6, center: [28, -2.8], turn: 135 deg)
+  }
+  words_ink = extrude(words, 0.1)
+  sign_ink = extrude(sign, 0.1)
+  color words_ink.end "#17181b"
+  color sign_ink.end "#17181b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

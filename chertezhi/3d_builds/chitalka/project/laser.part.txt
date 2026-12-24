@@ -3,7 +3,7 @@ part "Лазерный модуль" {
   material "360 brass"
   color "#c9a24a"
   bought
-  designation "Лазерный модуль 405 нм, 100 мВт, Ø12 × 30 мм, с регулировкой мощности"
+  designation "Лазерный модуль 405 нм, 100 мВт, питание 12 В, ток до 0,3 А, Ø12 × 30 мм, с регулировкой мощности"
   sketch plan on xy { outline = circle(d: 12) }
   body = extrude(plan, 30, down: true)
   exit = hole(body.start, at: [0, 0], d: 4, depth: 3)

@@ -1,0 +1,19 @@
+partdown 2
+part "Датчик крышки с язычком" {
+  material "ABS"
+  color "#c8332b"
+  bought
+  designation "Концевик с язычком и принудительным размыканием, 2 НЗ, 75 × 25 × 29 мм, контакт размыкается при выходе язычка на 4 мм (как 440K-E33080)"
+  // Sizes are from the maker's catalogue page: slot 6.5 mm from the head end, two M4 holes 36 mm from it.
+  sketch plan on xy { outline = rect(75, 25, center: [31, 0], corner: 1.5) }
+  body = extrude(plan, 29)
+  frame lid_side = place(origin: [0, 0, 29], z: [0, 0, 1], x: [1, 0, 0])
+  sketch slot_plan on lid_side { outline = rect(4, 13) }
+  tongue_slot = cut(slot_plan, depth: 16.5)
+  screw_holes = hole(lid_side, at: [[29.5, -8.25], [29.5, 8.25]], d: 4.3)
+  frame tail = place(origin: [68.4, 0, 12.5], z: [1, 0, 0], x: [0, 1, 0])
+  sketch gland_plan on tail { outline = circle(d: 18) }
+  gland = extrude(gland_plan, 18)
+  color gland "#22252a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "Стойка платы чипа" {
+  material "PETG"
+  color "#3b4048"
+  made by print(walls: 4, infill: 25)
+  sketch foot_plan on xy(139) { outline = rect(38, 18, center: [0, 70]) }
+  foot = extrude(foot_plan, 6)
+  sketch plate_plan on xz(-76) { outline = rect(140, 58, center: [0, 171]) + rect(38, 10, center: [0, 144]) }
+  plate = extrude(plate_plan, 3, down: true)
+  brace_a = rib([[63, 144], [77, 172]], on: yz(-17.5), thickness: 3)
+  brace_b = rib([[63, 144], [77, 172]], on: yz(17.5), thickness: 3)
+  screw_holes = hole(foot.top, at: [[-12, 67], [12, 67]], d: 4.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(foot.bottom, at: [0, 0])
+}

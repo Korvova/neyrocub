@@ -1,0 +1,14 @@
+partdown 2
+part "Кнопка сброса защиты" {
+  material "ABS"
+  color "#2f6fd0"
+  bought
+  designation "Кнопка 12 мм без фиксации, НО, синяя"
+  sketch flange_plan on xy { outline = circle(d: 14.5) }
+  flange = extrude(flange_plan, 2)
+  sketch cap_plan on flange.end { outline = circle(d: 9) }
+  cap = extrude(cap_plan, 2)
+  sketch body_plan on xy { outline = circle(d: 12) }
+  body = extrude(body_plan, 16, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -5,12 +5,12 @@ part "Дымчатое окно" {
   made by laser then bend
   // why: orange laser-safety acrylic is meant to stop 405 nm light, so the cube can be watched
   // rough: the exact grade must state OD 4 or more at 405 nm
-  sketch plan on xy(120) { outline = rect(237.7, 193.7, corner: 20.8) }
+  sketch plan on xy(120) { outline = rect(237.7, 219.7, center: [0, -13], corner: 20.8) }
   body = extrude(plan, 100.85)
   facet = chamfer(edges(body.top, body.sides), 12.2)
   hollow = shell(open: body.bottom, wall: 3)
   // It is 6 to 8 mm larger than the opening all round and is glued in from inside with black silicone.
-  sketch side_plan on yz { outline = rect(148, 100, center: [-36, 186]) }
+  sketch side_plan on yz { outline = rect(174, 100, center: [-49, 186]) }
   trim_side = cut(side_plan, outside: true)
   sketch strip_plan on xz { outline = rect(110, 140, center: [-5, 180]) }
   trim_strip = cut(strip_plan, outside: true)

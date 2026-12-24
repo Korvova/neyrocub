@@ -1,0 +1,13 @@
+partdown 2
+part "Язычок датчика" {
+  material "304 stainless"
+  color "#c9ced3"
+  bought
+  designation "Плоский язычок из комплекта датчика"
+  // rough: the plate's outline and hole spacing differ by maker; measure before printing the upper shell
+  sketch plan on yz(-1.5) { outline = rect(22, 16, center: [0, 11]) + rect(12, 20, center: [0, -5.4]) }
+  tongue = extrude(plan, 3)
+  frame side = place(origin: [1.5, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  screw_holes = hole(side, at: [[-7, 13], [7, 13]], d: 4.3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

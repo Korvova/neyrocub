@@ -3,20 +3,50 @@ part "Верхний корпус" {
   material "PETG"
   color "#f3ece0"
   made by print(walls: 4, infill: 20)
-  sketch plan on xy(95) { outline = rect(244, 200, corner: 24) }
+  sketch plan on xy(95) { outline = rect(244, 226, center: [0, -13], corner: 24) }
   body = extrude(plan, 129)
   facet = chamfer(edges(body.top, body.sides), 14)
   hollow = shell(open: body.bottom, wall: 3)
   // The window opening runs up the front, over the sloped edge and back along the top.
-  sketch window_plan on yz(42) { outline = polygon([[-110, 142], [30, 142], [30, 230], [-110, 230]]) }
+  sketch window_plan on yz(42) { outline = polygon([[-136, 142], [30, 142], [30, 230], [-136, 230]]) }
   window = cut(window_plan, depth: 94)
-  // Two pads carry the magnets that tell the safety switches that this shell is on.
-  sketch pad_plan on xz(-59) { outline = polygon([[113.4, 126], [119.4, 126], [119.4, 149], [113.4, 142]]) + polygon([[-113.4, 126], [-119.4, 126], [-119.4, 149], [-113.4, 142]]) }
-  pads = extrude(pad_plan, 14, down: true)
-  sketch magnet_plan on yz { outline = circle(d: 6.2, center: [66, 134]) }
-  magnet_pockets = cut(magnet_plan, depth: 233, both: true)
+  // Four pads carry the steel tongues of the lid switches. Their tops slope, so they print without supports.
+  sketch front_left_plan on xy(172) { outline = polygon([[-118, -112], [-119.6, -107], [-120, -102], [-120, -91], [-109.05, -91], [-109.05, -112]]) }
+  front_left_pad = extrude(front_left_plan, 20)
+  sketch front_left_low on xy(191.9) { outline = polygon([[-118, -112], [-119.6, -107], [-120, -102], [-120, -91], [-109.05, -91], [-109.05, -112]]) }
+  sketch front_left_high on xy(203) { outline = polygon([[-118, -112], [-119.6, -107], [-120, -102], [-120, -91], [-118.8, -91], [-116.4, -112]]) }
+  front_left_slope = loft([front_left_low, front_left_high])
+  frame front_left_face = place(origin: [-109.05, -102, 182], z: [1, 0, 0], x: [0, 1, 0])
+  sketch front_left_hole_plan on front_left_face { outline = repeat(circle(d: 3.3), at: [[-7, 0], [7, 0]]) }
+  front_left_taps = cut(front_left_hole_plan, depth: 8)
+  sketch back_left_plan on xy(172) { outline = polygon([[-120, 50.5], [-120, 72.5], [-109.05, 72.5], [-109.05, 50.5]]) }
+  back_left_pad = extrude(back_left_plan, 20)
+  sketch back_left_low on xy(191.9) { outline = polygon([[-120, 50.5], [-120, 72.5], [-109.05, 72.5], [-109.05, 50.5]]) }
+  sketch back_left_high on xy(203) { outline = polygon([[-120, 50.5], [-120, 72.5], [-118.8, 72.5], [-118.8, 50.5]]) }
+  back_left_slope = loft([back_left_low, back_left_high])
+  frame back_left_face = place(origin: [-109.05, 61.5, 182], z: [1, 0, 0], x: [0, 1, 0])
+  sketch back_left_hole_plan on back_left_face { outline = repeat(circle(d: 3.3), at: [[-7, 0], [7, 0]]) }
+  back_left_taps = cut(back_left_hole_plan, depth: 8)
+  sketch front_right_plan on xy(172) { outline = polygon([[118, -112], [119.6, -107], [120, -102], [120, -91], [109.05, -91], [109.05, -112]]) }
+  front_right_pad = extrude(front_right_plan, 20)
+  sketch front_right_low on xy(191.9) { outline = polygon([[118, -112], [119.6, -107], [120, -102], [120, -91], [109.05, -91], [109.05, -112]]) }
+  sketch front_right_high on xy(203) { outline = polygon([[118, -112], [119.6, -107], [120, -102], [120, -91], [118.8, -91], [116.4, -112]]) }
+  front_right_slope = loft([front_right_low, front_right_high])
+  frame front_right_face = place(origin: [109.05, -102, 182], z: [-1, 0, 0], x: [0, 1, 0])
+  sketch front_right_hole_plan on front_right_face { outline = repeat(circle(d: 3.3), at: [[-7, 0], [7, 0]]) }
+  front_right_taps = cut(front_right_hole_plan, depth: 8)
+  sketch back_right_plan on xy(172) { outline = polygon([[120, 50.5], [120, 72.5], [109.05, 72.5], [109.05, 50.5]]) }
+  back_right_pad = extrude(back_right_plan, 20)
+  sketch back_right_low on xy(191.9) { outline = polygon([[120, 50.5], [120, 72.5], [109.05, 72.5], [109.05, 50.5]]) }
+  sketch back_right_high on xy(203) { outline = polygon([[120, 50.5], [120, 72.5], [118.8, 72.5], [118.8, 50.5]]) }
+  back_right_slope = loft([back_right_low, back_right_high])
+  frame back_right_face = place(origin: [109.05, 61.5, 182], z: [-1, 0, 0], x: [0, 1, 0])
+  sketch back_right_hole_plan on back_right_face { outline = repeat(circle(d: 3.3), at: [[-7, 0], [7, 0]]) }
+  back_right_taps = cut(back_right_hole_plan, depth: 8)
   frame back_face = place(origin: [0, 100, 0], z: [0, 1, 0], x: [-1, 0, 0])
   shell_screws = hole(back_face, at: [[-70, 99], [70, 99]], d: 3.4, depth: 8)
+  frame front_face = place(origin: [0, -126, 0], z: [0, -1, 0], x: [1, 0, 0])
+  front_screws = hole(front_face, at: [[-85, 99], [85, 99]], d: 3.4, depth: 8)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(body.top, at: [0, 0])
 }

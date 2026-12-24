@@ -29,22 +29,30 @@ SPL=[-82,-40,116]; MC=[-40,-21.25,97.25]; e=[math.cos(math.radians(30.6)),math.s
 print('LC',LC,'MI',MI)
 UP=[0,0,1]
 top3=[];bot3=[];low=[]     # screws: on top of upper deck, under it, on lower deck
-BP=[[-114.5,2],[115,12],[34,92.5],[-30,92.5],[88,-92.2]]
+BP=[[-114.5,2],[115,12],[34,92.5],[-30,92.5],[88,-118.2]]
 BOS=n(BP); BOSM=n([[a,-b] for a,b in BP])
 # ---------- shells
-w("base","Основание",pr(DK,4,25),f'''  sketch plan on xy(4) {{ outline = rect(244, 200, corner: 24) }}
+SWY=[-102,61.5]
+PADS=""
+for sx,sn in((-1,"left"),(1,"right")):
+    for yy,yn in((-102,"front"),(61.5,"back")):
+        if yy<0: lo=[[118,-112],[119.6,-107],[120,-102],[120,-91],[109.05,-91],[109.05,-112]]; hi=[[118,-112],[119.6,-107],[120,-102],[120,-91],[118.8,-91],[116.4,-112]]
+        else: lo=[[120,50.5],[120,72.5],[109.05,72.5],[109.05,50.5]]; hi=[[120,50.5],[120,72.5],[118.8,72.5],[118.8,50.5]]
+        m=f"{yn}_{sn}"; L=n([[sx*a,b] for a,b in lo]); H=n([[sx*a,b] for a,b in hi])
+        PADS+=f"  sketch {m}_plan on xy(172) {{ outline = polygon({L}) }}\n  {m}_pad = extrude({m}_plan, 20)\n  sketch {m}_low on xy(191.9) {{ outline = polygon({L}) }}\n  sketch {m}_high on xy(203) {{ outline = polygon({H}) }}\n  {m}_slope = loft([{m}_low, {m}_high])\n  frame {m}_face = place(origin: {n([sx*109.05,yy,182])}, z: {n([-sx,0,0])}, x: [0, 1, 0])\n  sketch {m}_hole_plan on {m}_face {{ outline = repeat(circle(d: 3.3), at: [[-7, 0], [7, 0]]) }}\n  {m}_taps = cut({m}_hole_plan, depth: 8)\n"
+w("base","Основание",pr(DK,4,25),f'''  sketch plan on xy(4) {{ outline = rect(244, 226, center: [0, -13], corner: 24) }}
   slab = extrude(plan, 10)
   foot_rim = chamfer(edges(slab.bottom, slab.sides), 4)
   // The lower deck lies in this recess.
   sketch well_plan on slab.top {{
     bosses = repeat(circle(d: 13), at: {BOS})
-    outline = rect(230, 186, corner: 17) - bosses
+    outline = rect(230, 212, center: [0, -13], corner: 17) - bosses
   }}
   well = cut(well_plan, depth: 5)
   // This raised lip stands inside the shell, so no light gets out at the seam.
   sketch lip_plan on slab.top {{
     room = repeat(circle(d: 12), at: {BOS})
-    outline = rect(237, 193, corner: 20.5) - rect(232, 188, corner: 18) - room
+    outline = rect(237, 219, center: [0, -13], corner: 20.5) - rect(232, 214, center: [0, -13], corner: 18) - room
   }}
   seam_lip = extrude(lip_plan, 5)
   post_holes = hole(slab.bottom, at: [[-106, 80], [105, 80], [-106, -80], [106, -82]], d: 5.5)
@@ -56,52 +64,52 @@ w("base","Основание",pr(DK,4,25),f'''  sketch plan on xy(4) {{ outline 
   intake = cut(intake_plan, depth: 6)
 {O}  frame print_bed = place(slab.bottom, at: [0, 0])
 ''')
-w("lower_shell","Нижний корпус",pr(WH,4,20),f'''  sketch plan on xy(14) {{ outline = rect(244, 200, corner: 24) - rect(238, 194, corner: 21) }}
+w("lower_shell","Нижний корпус",pr(WH,4,20),f'''  sketch plan on xy(14) {{ outline = rect(244, 226, center: [0, -13], corner: 24) - rect(238, 220, center: [0, -13], corner: 21) }}
   wall = extrude(plan, 81)
   // The collar reaches up inside the upper shell, so the seam has no straight way out for light.
-  sketch collar_plan on xy(86) {{ outline = rect(238.4, 194.4, corner: 21.2) - rect(231.2, 187.2, corner: 17.6) }}
+  sketch collar_plan on xy(86) {{ outline = rect(238.4, 220.4, center: [0, -13], corner: 21.2) - rect(231.2, 213.2, center: [0, -13], corner: 17.6) }}
   collar_root = extrude(collar_plan, 8.8)
-  sketch collar_top_plan on xy(90) {{ outline = rect(237.2, 193.2, corner: 20.6) - rect(231.2, 187.2, corner: 17.6) }}
+  sketch collar_top_plan on xy(90) {{ outline = rect(237.2, 219.2, center: [0, -13], corner: 20.6) - rect(231.2, 213.2, center: [0, -13], corner: 17.6) }}
   collar = extrude(collar_top_plan, 13)
   // why: the underside slopes, so it prints without supports
-  sketch slope_low on xy(85.9) {{ outline = rect(238, 194, corner: 21) }}
-  sketch slope_high on xy(89.4) {{ outline = rect(231, 187, corner: 17.5) }}
+  sketch slope_low on xy(85.9) {{ outline = rect(238, 220, center: [0, -13], corner: 21) }}
+  sketch slope_high on xy(89.4) {{ outline = rect(231, 213, center: [0, -13], corner: 17.5) }}
   slope = cut(loft: [slope_low, slope_high])
   sketch boss_plan on xy(14) {{
-    all = repeat(circle(d: 11), at: {BOS}) & rect(240, 196, corner: 22)
+    all = repeat(circle(d: 11), at: {BOS}) & rect(240, 222, center: [0, -13], corner: 22)
     outline = all
   }}
   bosses = extrude(boss_plan, 18)
   boss_holes = hole(bosses.bottom, at: {BOSM}, thread: "M3", depth: 14)
-  // Two thicker places take the screws of the upper shell.
-  sketch nut_plan on xy(90) {{ outline = repeat(rect(14, 8, center: [0, 92.4]), at: [[-70, 0], [70, 0]]) }}
+  // Four thicker places take the screws of the upper shell, two behind and two in front.
+  sketch nut_plan on xy(90) {{ outline = repeat(rect(14, 8, center: [0, 92.4]), at: [[-70, 0], [70, 0]]) + repeat(rect(14, 8, center: [0, -118.4]), at: [[-85, 0], [85, 0]]) }}
   screw_pads = extrude(nut_plan, 13)
   frame back_face = place(origin: [0, 100, 0], z: [0, 1, 0], x: [-1, 0, 0])
   shell_taps = hole(back_face, at: [[-70, 99], [70, 99]], thread: "M3", depth: 11)
-  frame front_face = place(origin: [0, -100, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame front_face = place(origin: [0, -126, 0], z: [0, -1, 0], x: [1, 0, 0])
+  front_taps = hole(front_face, at: [[-85, 99], [85, 99]], thread: "M3", depth: 11)
   sketch screen_plan on front_face {{ outline = rect(164, 58, center: [-9, 53], corner: 3) }}
   screen_opening = cut(screen_plan, depth: 8)
   button_hole = hole(front_face, at: [88, 54], d: 16.3, depth: 8)
   key_hole = hole(back_face, at: [90, 70], d: 16.3, depth: 8)
   power_hole = hole(back_face, at: [62, 70], d: 12.3, depth: 8)
+  reset_hole = hole(back_face, at: [36, 70], d: 12.3, depth: 8)
   sketch vent_plan on back_face {{ outline = repeat(slot(from: [-16, 0], to: [16, 0], width: 3), at: row(from: [0, 40], to: [0, 70], count: 6)) }}
   vents = cut(vent_plan, depth: 8)
 {O}  frame print_bed = place(wall.bottom, at: [0, 0])
 ''')
-w("upper_shell","Верхний корпус",pr(WH,4,20),f'''  sketch plan on xy(95) {{ outline = rect(244, 200, corner: 24) }}
+w("upper_shell","Верхний корпус",pr(WH,4,20),f'''  sketch plan on xy(95) {{ outline = rect(244, 226, center: [0, -13], corner: 24) }}
   body = extrude(plan, 129)
   facet = chamfer(edges(body.top, body.sides), 14)
   hollow = shell(open: body.bottom, wall: 3)
   // The window opening runs up the front, over the sloped edge and back along the top.
-  sketch window_plan on yz(42) {{ outline = polygon([[-110, 142], [30, 142], [30, 230], [-110, 230]]) }}
+  sketch window_plan on yz(42) {{ outline = polygon([[-136, 142], [30, 142], [30, 230], [-136, 230]]) }}
   window = cut(window_plan, depth: 94)
-  // Two pads carry the magnets that tell the safety switches that this shell is on.
-  sketch pad_plan on xz(-59) {{ outline = polygon([[113.4, 126], [119.4, 126], [119.4, 149], [113.4, 142]]) + polygon([[-113.4, 126], [-119.4, 126], [-119.4, 149], [-113.4, 142]]) }}
-  pads = extrude(pad_plan, 14, down: true)
-  sketch magnet_plan on yz {{ outline = circle(d: 6.2, center: [66, 134]) }}
-  magnet_pockets = cut(magnet_plan, depth: 233, both: true)
-  frame back_face = place(origin: [0, 100, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  // Four pads carry the steel tongues of the lid switches. Their tops slope, so they print without supports.
+{PADS}  frame back_face = place(origin: [0, 100, 0], z: [0, 1, 0], x: [-1, 0, 0])
   shell_screws = hole(back_face, at: [[-70, 99], [70, 99]], d: 3.4, depth: 8)
+  frame front_face = place(origin: [0, -126, 0], z: [0, -1, 0], x: [1, 0, 0])
+  front_screws = hole(front_face, at: [[-85, 99], [85, 99]], d: 3.4, depth: 8)
 {O}  frame print_bed = place(body.top, at: [0, 0])
 ''')
 w("window","Дымчатое окно",'''  material "Orange acrylic" (density: 0.00119 g/mm3)
@@ -109,12 +117,12 @@ w("window","Дымчатое окно",'''  material "Orange acrylic" (density: 
   made by laser then bend
 ''',f'''  // why: orange laser-safety acrylic is meant to stop 405 nm light, so the cube can be watched
   // rough: the exact grade must state OD 4 or more at 405 nm
-  sketch plan on xy(120) {{ outline = rect(237.7, 193.7, corner: 20.8) }}
+  sketch plan on xy(120) {{ outline = rect(237.7, 219.7, center: [0, -13], corner: 20.8) }}
   body = extrude(plan, 100.85)
   facet = chamfer(edges(body.top, body.sides), 12.2)
   hollow = shell(open: body.bottom, wall: 3)
   // It is 6 to 8 mm larger than the opening all round and is glued in from inside with black silicone.
-  sketch side_plan on yz {{ outline = rect(148, 100, center: [-36, 186]) }}
+  sketch side_plan on yz {{ outline = rect(174, 100, center: [-49, 186]) }}
   trim_side = cut(side_plan, outside: true)
   sketch strip_plan on xz {{ outline = rect(110, 140, center: [-5, 180]) }}
   trim_strip = cut(strip_plan, outside: true)
@@ -401,22 +409,18 @@ w("beam_trap","Ловушка света",pr("#17181b",3,20),f'''  // The light 
   screw_holes = hole(pad.top, at: [[54, 22], [72, 22]], d: 4.5)
 {O}  frame print_bed = place(pad.bottom, at: [0, 0])
 '''); top3+=[[54,22],[72,22]]
-w("air_trap","Кожух вентилятора",pr(DK,3,20),f'''  // Air rises through the open underside; light can't take the turn out to the slots.
-  sketch plan on xz(-95.5) {{ outline = rect(48, 48, center: [0, 55]) }}
-  box = extrude(plan, 25.5)
+w("air_trap","Кожух вентилятора",pr(DK,3,20),f'''  // why: the inner wall reaches down to z 20, below every straight line that can be drawn through the slots
+  sketch plan on xz(-97) {{ outline = rect(48, 59, center: [0, 49.5]) }}
+  box = extrude(plan, 20)
   hollow = shell(open: box.back + box.bottom, wall: 2)
-  sketch vane_plan on xz(-83) {{ outline = rect(46, 30, center: [0, 47]) }}
-  vane = extrude(vane_plan, 1.6)
 {O}  frame print_bed = place(box.top, at: [0, 0])
-'''.replace('''  sketch vane_plan on xz(-83) { outline = rect(46, 30, center: [0, 47]) }
-  vane = extrude(vane_plan, 1.6)
-''',''))
+''')
 # ---------- decks
 posts=[[-106,-80],[105,-80],[-106,80],[106,82]]
 AL='  material "6061-T6"\n  color "#b9c0c7"\n  made by laser then drill then thread\n'
 w("lower_deck","Нижняя плита",AL,f'''  // why: aluminium moves far less than plastic when the box warms up, and the light must stay on its marks
   sketch plan on xy(9) {{
-    room = repeat(circle(d: 14), at: {BOS})
+    room = repeat(circle(d: 14), at: {n(BP[:4])})
     air = repeat(slot(from: [-92, 0], to: [-18, 0], width: 4), at: row(from: [0, 60], to: [0, 74], count: 3))
     outline = rect(228, 184, corner: 16) - room - air
   }}
@@ -425,16 +429,20 @@ w("lower_deck","Нижняя плита",AL,f'''  // why: aluminium moves far le
   holder_taps = hole(plate.top, at: {n([list(x) for x in low])}, thread: "M4")
   bench_taps = hole(plate.top, at: {n(st)}, thread: "M4")
 {O}''')
+swt=[[sx*78,yy+k] for yy in(-102,61.5) for sx in(-1,1) for k in(-8.25,8.25)]
 w("upper_deck","Верхняя плита",AL,f'''  sketch plan on xy(134) {{
     beam = rect(62, 62, center: [-82, -40])
     wires = slot(from: [-20, 86], to: [40, 86], width: 8)
-    outline = rect(224, 178, corner: 16) - beam - wires
+    outline = rect(224, 205, center: [0, -13.5], corner: 16) - beam - wires
   }}
   plate = extrude(plan, 5)
   post_holes = hole(plate.top, at: {n(posts)}, d: 5.4)
   upper_taps = hole(plate.top, at: {n(top3)}, thread: "M4")
   lower_taps = hole(plate.top, at: {n(bot3)}, thread: "M4")
   socket_holes = hole(plate.top, at: [[40, -42], [40, 20]], d: 4.5)
+  // The lid switches and the stand of the chip's control board are screwed here.
+  switch_taps = hole(plate.top, at: {n(swt)}, thread: "M4")
+  stand_taps = hole(plate.top, at: [[-12, 67], [12, 67]], thread: "M4")
 {O}''')
 allh=[(x,'t') for x in top3]+[(x,'b') for x in bot3]+[(x,'p') for x in posts]+[([40,-42],'s'),([40,20],'s')]
 for i in range(len(allh)):
@@ -504,7 +512,7 @@ w("lens_array","Сетка из 16 линз",bt("Glass","#cfeaf0","Линзов�
   sketch cells on body.end {{ outline = repeat(circle(d: 6.8), at: grid(center: [0, 0], count: [4, 4], step: [7.2, 7.2])) }}
   bumps = extrude(cells, 0.3)
 {S}''')
-w("laser","Лазерный модуль",bt("360 brass","#c9a24a","Лазерный модуль 405 нм, 100 мВт, Ø12 × 30 мм, с регулировкой мощности"),f'''  sketch plan on xy {{ outline = circle(d: 12) }}
+w("laser","Лазерный модуль",bt("360 brass","#c9a24a","Лазерный модуль 405 нм, 100 мВт, питание 12 В, ток до 0,3 А, Ø12 × 30 мм, с регулировкой мощности"),f'''  sketch plan on xy {{ outline = circle(d: 12) }}
   body = extrude(plan, 30, down: true)
   exit = hole(body.start, at: [0, 0], d: 4, depth: 3)
   sketch tail_plan on body.end {{ outline = circle(d: 5) }}
@@ -549,9 +557,47 @@ w("bench_post","Стойка столика",bt("360 brass","#c8a45a","Стой�
 w("magnet","Магнит",bt("NdFeB","#d5d9dd","Магнит N52 Ø6 × 3 мм",0.0075),f'''  sketch plan on xy {{ outline = circle(d: 6) }}
   magnet = extrude(plan, 3)
 {S}''')
-w("reed_switch","Датчик крышки",bt("ABS","#e8e2d4","Герконовый датчик, замкнут рядом с магнитом, 9 × 20 × 7 мм"),f'''  sketch plan on xy {{ outline = rect(9, 20, corner: 1) }}
-  body = extrude(plan, 7)
+w("lid_switch","Датчик крышки с язычком",bt("ABS","#c8332b","Концевик с язычком и принудительным размыканием, 2 НЗ, 75 × 25 × 29 мм, контакт размыкается при выходе язычка на 4 мм (как 440K-E33080)"),f'''  // Sizes are from the maker's catalogue page: slot 6.5 mm from the head end, two M4 holes 36 mm from it.
+  sketch plan on xy {{ outline = rect(75, 25, center: [31, 0], corner: 1.5) }}
+  body = extrude(plan, 29)
+  frame lid_side = place(origin: [0, 0, 29], z: [0, 0, 1], x: [1, 0, 0])
+  sketch slot_plan on lid_side {{ outline = rect(4, 13) }}
+  tongue_slot = cut(slot_plan, depth: 16.5)
+  screw_holes = hole(lid_side, at: [[29.5, -8.25], [29.5, 8.25]], d: 4.3)
+  frame tail = place(origin: [68.4, 0, 12.5], z: [1, 0, 0], x: [0, 1, 0])
+  sketch gland_plan on tail {{ outline = circle(d: 18) }}
+  gland = extrude(gland_plan, 18)
+  color gland "#22252a"
 {S}''')
+w("lid_tongue","Язычок датчика",bt("304 stainless","#c9ced3","Плоский язычок из комплекта датчика"),f'''  // rough: the plate's outline and hole spacing differ by maker; measure before printing the upper shell
+  sketch plan on yz(-1.5) {{ outline = rect(22, 16, center: [0, 11]) + rect(12, 20, center: [0, -5.4]) }}
+  tongue = extrude(plan, 3)
+  frame side = place(origin: [1.5, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  screw_holes = hole(side, at: [[-7, 13], [7, 13]], d: 4.3)
+{S}''')
+w("fuse_block","Колодка предохранителей",bt("ABS","#2b2d32","Колодка на 4 плавких предохранителя, 60 × 21 × 22 мм"),f'''  sketch plan on xy {{ outline = rect(60, 21, corner: 2) }}
+  body = extrude(plan, 14)
+  sketch fuse_plan on body.end {{ outline = repeat(rect(9, 15), at: row(from: [-21, 0], to: [21, 0], count: 4)) }}
+  fuses = extrude(fuse_plan, 8)
+  color fuses "#d8a13a"
+{S}''')
+w("reset_button","Кнопка сброса защиты",bt("ABS","#2f6fd0","Кнопка 12 мм без фиксации, НО, синяя"),f'''  sketch flange_plan on xy {{ outline = circle(d: 14.5) }}
+  flange = extrude(flange_plan, 2)
+  sketch cap_plan on flange.end {{ outline = circle(d: 9) }}
+  cap = extrude(cap_plan, 2)
+  sketch body_plan on xy {{ outline = circle(d: 12) }}
+  body = extrude(body_plan, 16, down: true)
+{S}''')
+w("board_stand","Стойка платы чипа",pr(G,4,25),f'''  sketch foot_plan on xy(139) {{ outline = rect(38, 18, center: [0, 70]) }}
+  foot = extrude(foot_plan, 6)
+  sketch plate_plan on xz(-76) {{ outline = rect(140, 58, center: [0, 171]) + rect(38, 10, center: [0, 144]) }}
+  plate = extrude(plate_plan, 3, down: true)
+  brace_a = rib([[63, 144], [77, 172]], on: yz(-17.5), thickness: 3)
+  brace_b = rib([[63, 144], [77, 172]], on: yz(17.5), thickness: 3)
+  screw_holes = hole(foot.top, at: [[-12, 67], [12, 67]], d: 4.5)
+{O}  frame print_bed = place(foot.bottom, at: [0, 0])
+''')
+
 w("foot","Резиновая ножка",bt("Rubber","#1c1d20","Резиновая ножка Ø18 × 4 мм с клеем",0.0012),f'''  sketch plan on xy {{ outline = circle(d: 18) }}
   foot = extrude(plan, 4)
 {S}''')
@@ -600,7 +646,7 @@ board("raspberry_pi","Raspberry Pi 5","Raspberry Pi 5, 8 ГБ, с активны
   color cooler "#c5cad0"
   color ports "#aab0b6"
 ''',[[-39,-24.5],[-39,24.5],[19,-24.5],[19,24.5]])
-board("safety_board","Плата защиты лазера","ESP32 DevKit 55 × 28 мм и реле лазера на плате",55,28,"#25324a",'''  sketch chip_plan on xy(7.6) { outline = rect(18, 25, center: [-14, 0]) }
+board("safety_board","Плата защиты лазера","ESP32 DevKit 55 × 28 мм и реле лазера 12 В с самоблокировкой, две группы контактов",55,28,"#25324a",'''  sketch chip_plan on xy(7.6) { outline = rect(18, 25, center: [-14, 0]) }
   radio = extrude(chip_plan, 3)
   sketch relay_plan on xy(7.6) { outline = rect(15, 19, center: [15, 0]) }
   relay = extrude(relay_plan, 15)
@@ -619,6 +665,27 @@ w("label","Табличка о лазере",bt("PET","#ffd21f","Наклейк�
   print_ink = extrude(words, 0.1)
   color print_ink "#17181b"
 {S}''')
+def sign(name,W_,tx,sx):
+    T=[(k,s,14-5.6*i-1.8) for i,(k,s) in enumerate(zip("abcdef",["Внутри лазер","класса 3B,","405 нм, 100 мВт.","При открытии","опасное излучение,","не смотреть на луч"]))]
+    tl="\n".join(f'    {a} = text("{s}", height: 3.6, font: mono, at: [{n(tx)}, {n(y)}], align: left)' for a,s,y in T)
+    P=lambda q: n([[sx+x*.77,y*.77] for x,y in q]); c=n([sx,-2.8])
+    w(name,"Знак «лазер»",bt("PET","#ffd21f",f"Наклейка с лазерным треугольником, {W_} × 36 мм, текст из модели",0.0014),f'''  sketch plan on xy {{ outline = rect({W_}, 36, corner: 2) }}
+  sheet = extrude(plan, 0.4)
+  sketch words on sheet.end {{
+{tl}
+  }}
+  sketch sign on sheet.end {{
+    frame_line = polygon({P([[-13,-11],[13,-11],[0,11.5]])}) - polygon({P([[-10.2,-9.4],[10.2,-9.4],[0,8.3]])})
+    outline = frame_line + circle(d: 2.8, center: {c}) + rect(5.6, 0.7, center: {n([sx+2.8,-2.8])}) + rect(0.6, 7, center: {c}) + rect(7, 0.6, center: {c}, turn: 45 deg) + rect(7, 0.6, center: {c}, turn: 135 deg)
+  }}
+  words_ink = extrude(words, 0.1)
+  sign_ink = extrude(sign, 0.1)
+  color words_ink.end "#17181b"
+  color sign_ink.end "#17181b"
+{S}''')
+sign("laser_sign",80,-38,28)
+
+
 # ---------- assembly
 use=[];jn=[];fit=[]
 ID=pl([0,0,0],[0,0,1],[1,0,0])
@@ -673,16 +740,21 @@ U("socket_magnets","magnet",4);Q("socket_magnets",[([34.05,*m],X,Y) for m in mag
 U("small_cube");Q("small_cube",[(MC,Z,[ca,sa,0])],"meaning_bench")
 U("raspberry_pi");Q("raspberry_pi",[([-68,49,D1],Z,Y)])
 U("safety_board");Q("safety_board",[([8,50,D1],Z,X)])
-U("chip_driver");Q("chip_driver",[([-30,60,D3],Z,X)],"upper_deck")
-U("display");Q("display",[([-9,-97,53],mY,X)],"lower_shell")
-U("start_button");Q("start_button",[([88,-100,54],mY,X)],"lower_shell")
+U("chip_driver");Q("chip_driver",[([0,79,171],Y,X)],"board_stand")
+U("display");Q("display",[([-9,-123,53],mY,X)],"lower_shell")
+U("start_button");Q("start_button",[([88,-126,54],mY,X)],"lower_shell")
 U("key_switch");Q("key_switch",[([-90,100,70],Y,mX)],"lower_shell")
 U("power_socket");Q("power_socket",[([-62,100,70],Y,mX)],"lower_shell")
 U("fan");Q("fan",[([0,86,55],Y,mX)],"air_trap")
 U("label");Q("label",[([0,100,125],Y,mX)],"upper_shell")
-U("feet","foot",4);Q("feet",[([sx*90,sy*68,0],Z,X) for sx in(-1,1) for sy in(-1,1)],"base")
-U("shell_magnets","magnet",2);Q("shell_magnets",[([113.45,66,134],X,Y),([-113.45,66,134],mX,Y)],"upper_shell")
-U("reed_switches","reed_switch",2);Q("reed_switches",[([106,62,D3],Z,X),([-106,62,D3],Z,X)],"upper_deck")
+U("feet","foot",4);Q("feet",[([sx*90,(68 if sy>0 else -94),0],Z,X) for sx in(-1,1) for sy in(-1,1)],"base")
+U("tongues","lid_tongue",4);Q("tongues",[([sx*107.5,yy,169],Z,X) for yy in(-102,61.5) for sx in(-1,1)],"upper_shell")
+U("front_sign","laser_sign");Q("front_sign",[([-5,-126,119],mY,X)],"upper_shell")
+U("lid_switches","lid_switch",4);Q("lid_switches",[([sx*107.5,yy,D3],Z,[-sx,0,0]) for yy in(-102,61.5) for sx in(-1,1)],"upper_deck")
+U("inner_sign","laser_sign");Q("inner_sign",[([-7,-71,D3],Z,X)],"upper_deck")
+U("board_stand");F("board_stand","upper_deck")
+U("fuse_block");Q("fuse_block",[([-20,-103.5,9],Z,X)],"base")
+U("reset_button");Q("reset_button",[([-36,100,70],Y,mX)],"lower_shell")
 U("bench_posts","bench_post",3);Q("bench_posts",[([*p,D1],Z,X) for p in st])
 def SC(name,file,dd,L,pl_,par,into):
     U(name,file,len(pl_),d=dd,length=L);Q(name,pl_,par); fit.append(f'  fit {name}_threads = threaded({name}, {into})')
@@ -696,7 +768,10 @@ SC("deck_screws","button_screw",5,12,[([*p,D3],Z,X) for p in posts],"upper_deck"
 SC("bench_screws","button_screw",4,10,[([*p,92.25],Z,X) for p in st],"meaning_bench","bench_posts")
 fit.append("  fit bench_studs = threaded(bench_posts, lower_deck)")
 SC("shell_screws","button_screw",3,20,[([*p,4],mZ,X) for p in BP],"base","lower_shell")
-SC("lid_screws","button_screw",3,10,[([x,100,99],Y,X) for x in(-70,70)],"upper_shell","lower_shell")
+SC("lid_screws","button_screw",3,10,[([x,100,99],Y,X) for x in(-70,70)]+[([x,-126,99],mY,X) for x in(-85,85)],"upper_shell","lower_shell")
+SC("switch_screws","cap_screw",4,35,[([*p,D3+29],Z,X) for p in swt],"upper_deck","upper_deck")
+SC("stand_screws","cap_screw",4,10,[([x,67,D3+6],Z,X) for x in(-12,12)],"upper_deck","upper_deck")
+SC("tongue_screws","button_screw",4,10,[([sx*106,yy+k,182],[-sx,0,0],Y) for yy in(-102,61.5) for sx in(-1,1) for k in(-7,7)],"upper_shell","upper_shell")
 u2=unit(cross(UP,e))
 SC("camera_screws_1","cap_screw",2,8,[([92.4+a,2,178+b],mY,X) for a in(-11,11) for b in(-11,11)],"camera_mount","camera_1")
 SC("camera_screws_2","cap_screw",2,8,[(add(add(add(MC,e,43.5),u2,a),UP,11),[-x for x in e],u2) for a in(-11,11)],"meaning_bench","camera_2")

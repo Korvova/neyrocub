@@ -5,7 +5,7 @@ part "Нижняя плита" {
   made by laser then drill then thread
   // why: aluminium moves far less than plastic when the box warms up, and the light must stay on its marks
   sketch plan on xy(9) {
-    room = repeat(circle(d: 14), at: [[-114.5, 2], [115, 12], [34, 92.5], [-30, 92.5], [88, -92.2]])
+    room = repeat(circle(d: 14), at: [[-114.5, 2], [115, 12], [34, 92.5], [-30, 92.5]])
     air = repeat(slot(from: [-92, 0], to: [-18, 0], width: 4), at: row(from: [0, 60], to: [0, 74], count: 3))
     outline = rect(228, 184, corner: 16) - room - air
   }

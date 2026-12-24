@@ -3,9 +3,9 @@ part "Кожух вентилятора" {
   material "PETG"
   color "#2b2d32"
   made by print(walls: 3, infill: 20)
-  // Air rises through the open underside; light can't take the turn out to the slots.
-  sketch plan on xz(-95.5) { outline = rect(48, 48, center: [0, 55]) }
-  box = extrude(plan, 25.5)
+  // why: the inner wall reaches down to z 20, below every straight line that can be drawn through the slots
+  sketch plan on xz(-97) { outline = rect(48, 59, center: [0, 49.5]) }
+  box = extrude(plan, 20)
   hollow = shell(open: box.back + box.bottom, wall: 2)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(box.top, at: [0, 0])

@@ -3,7 +3,7 @@ part "Плата защиты лазера" {
   material "FR4" (density: 0.0019 g/mm3)
   color "#25324a"
   bought
-  designation "ESP32 DevKit 55 × 28 мм и реле лазера на плате"
+  designation "ESP32 DevKit 55 × 28 мм и реле лазера 12 В с самоблокировкой, две группы контактов"
   sketch plan on xy(6) { outline = rect(55, 28, corner: 3) }
   board = extrude(plan, 1.6)
   sketch leg_plan on xy { outline = repeat(circle(d: 6), at: [[-24, -10.5], [-24, 10.5], [24, -10.5], [24, 10.5]]) }

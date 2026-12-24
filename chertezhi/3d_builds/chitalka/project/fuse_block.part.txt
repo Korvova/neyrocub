@@ -1,0 +1,13 @@
+partdown 2
+part "Колодка предохранителей" {
+  material "ABS"
+  color "#2b2d32"
+  bought
+  designation "Колодка на 4 плавких предохранителя, 60 × 21 × 22 мм"
+  sketch plan on xy { outline = rect(60, 21, corner: 2) }
+  body = extrude(plan, 14)
+  sketch fuse_plan on body.end { outline = repeat(rect(9, 15), at: row(from: [-21, 0], to: [21, 0], count: 4)) }
+  fuses = extrude(fuse_plan, 8)
+  color fuses "#d8a13a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

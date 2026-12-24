@@ -6,12 +6,15 @@ part "Верхняя плита" {
   sketch plan on xy(134) {
     beam = rect(62, 62, center: [-82, -40])
     wires = slot(from: [-20, 86], to: [40, 86], width: 8)
-    outline = rect(224, 178, corner: 16) - beam - wires
+    outline = rect(224, 205, center: [0, -13.5], corner: 16) - beam - wires
   }
   plate = extrude(plan, 5)
   post_holes = hole(plate.top, at: [[-106, -80], [105, -80], [-106, 80], [106, 82]], d: 5.4)
   upper_taps = hole(plate.top, at: [[109.8681, -53.5539], [93.9692, -65.6876], [-94.484, -1.9454], [-73.3742, -79.11], [41, -79], [56, -5], [83, 34], [102, 34], [54, 22], [72, 22]], thread: "M4")
   lower_taps = hole(plate.top, at: [[-31.182, -75.2875], [-42.8492, -63.6203], [38, -32], [106, -32], [70, -82], [90, -78], [-46, 10], [-10, 10], [14, -84.3776], [14, -34.3776], [-65, -80], [-65, 0]], thread: "M4")
   socket_holes = hole(plate.top, at: [[40, -42], [40, 20]], d: 4.5)
+  // The lid switches and the stand of the chip's control board are screwed here.
+  switch_taps = hole(plate.top, at: [[-78, -110.25], [-78, -93.75], [78, -110.25], [78, -93.75], [-78, 53.25], [-78, 69.75], [78, 53.25], [78, 69.75]], thread: "M4")
+  stand_taps = hole(plate.top, at: [[-12, 67], [12, 67]], thread: "M4")
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
