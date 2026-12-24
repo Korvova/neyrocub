@@ -1,0 +1,14 @@
+partdown 2
+part "Табличка о лазере" {
+  material "PET" (density: 0.0014 g/mm3)
+  color "#ffd21f"
+  bought
+  designation "Наклейка «Лазер 405 нм» 70 × 20 мм"
+  sketch plan on xy { outline = rect(70, 20, corner: 2) }
+  sheet = extrude(plan, 0.4)
+  sketch words on sheet.end { a = text("ЛАЗЕР 405 нм", height: 4.6, font: mono, at: [0, 2.5], align: center)
+    b = text("не открывать под током", height: 2.6, font: mono, at: [0, -5.5], align: center) }
+  print_ink = extrude(words, 0.1)
+  color print_ink "#17181b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

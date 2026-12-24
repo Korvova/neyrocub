@@ -1,0 +1,10 @@
+partdown 2
+part "Стекло-делитель" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#cfeaf0"
+  bought
+  designation "Стекло тонкое 62 × 76 × 1 мм без покрытия"
+  sketch plan on xy { outline = rect(62, 76) }
+  glass = extrude(plan, 1, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

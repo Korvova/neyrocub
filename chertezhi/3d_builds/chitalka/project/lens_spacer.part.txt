@@ -1,0 +1,10 @@
+partdown 2
+part "Кольцо между склейками" {
+  material "PETG"
+  color "#17181b"
+  made by print(walls: 3, infill: 100)
+  sketch half on xz { outline = polygon([[31.25, 5.42], [32.4, 4.78], [32.4, 15.28], [31.25, 15.28]]) }
+  ring = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 15.28], z: [0, 0, -1], x: [1, 0, 0])
+}

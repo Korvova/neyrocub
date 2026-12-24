@@ -1,0 +1,17 @@
+partdown 2
+part "Держатель чипа" {
+  material "PETG"
+  color "#3b4048"
+  made by print(walls: 4, infill: 40)
+  sketch pad_plan on xy(14) { outline = rect(56, 34, center: [72, 75]) }
+  pad = extrude(pad_plan, 6)
+  sketch arm_plan on xy(14) { outline = rect(8, 6, center: [48, 83]) + rect(8, 6, center: [96, 83]) }
+  arms = extrude(arm_plan, 74)
+  brace_a = rib([[91, 20], [86, 55]], on: yz(48), thickness: 6)
+  brace_b = rib([[91, 20], [86, 55]], on: yz(96), thickness: 6)
+  screw_holes = hole(pad.top, at: [[57, 66], [87, 66]], d: 4.5)
+  frame board_face = place(origin: [72, 80, 56], z: [0, -1, 0], x: [1, 0, 0])
+  board_taps = hole(board_face, at: [[-24.5, 28], [24.5, 28], [-24.5, -28], [24.5, -28]], thread: "M3", depth: 6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(pad.bottom, at: [0, 0])
+}

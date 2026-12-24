@@ -1,0 +1,20 @@
+partdown 2
+part "Держатель лазера" {
+  material "PETG"
+  color "#3b4048"
+  made by print(walls: 5, infill: 60)
+  sketch block_plan on xy(106.4) { outline = rect(22, 40, center: [-28, -4]) }
+  block = extrude(block_plan, 27.6)
+  sketch pad_plan on xy(128) { outline = rect(44, 12, center: [-28, 10]) }
+  pad = extrude(pad_plan, 6)
+  frame rear = place(origin: [-28, 16, 115.3835], z: [0, 1, 0], x: [-1, 0, 0])
+  laser_bore = hole(rear, at: [0, 0], d: 12.2, depth: 31)
+  light_bore = hole(rear, at: [0, 0], d: 5, depth: 41)
+  frame front = place(origin: [-28, -24, 115.3835], z: [0, -1, 0], x: [1, 0, 0])
+  lens_pocket = hole(front, at: [0, 0], d: 6.3, depth: 5.2)
+  frame side = place(origin: [-17, 0, 115.3835], z: [1, 0, 0], x: [0, 1, 0])
+  clamp_tap = hole(side, at: [0, 0], thread: "M3", depth: 8)
+  screw_holes = hole(pad.bottom, at: [[-46, -10], [-10, -10]], d: 4.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(block.top, at: [0, 0])
+}

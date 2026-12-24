@@ -1,0 +1,22 @@
+partdown 2
+part "Держатель зеркала 3" {
+  material "PETG"
+  color "#3b4048"
+  made by print(walls: 4, infill: 30)
+  // The mirror hangs under this slope and turns the rising light toward the cube.
+  frame middle = place(origin: [-82, -40, 178], z: [0.2639, -0.9646, 0], x: [0.9646, 0.2639, 0])
+  sketch slope_plan on middle { outline = polygon([[-26.87, -22.63], [22.63, 26.87], [18.39, 31.11], [-26.87, -14.15]]) }
+  slope = extrude(slope_plan, 64, both: true)
+  sketch cheek_plan on middle { outline = polygon([[-26.87, -39], [12, -39], [24, 20], [22.63, 26.87], [18.39, 31.11], [-26.87, -14.15]]) }
+  cheeks = extrude(cheek_plan, 4, from: 31.5)
+  more_cheeks = extrude(cheek_plan, 4, from: -35.5)
+  // why: this thin back wall carries the low edge of the slope, so it prints without supports
+  sketch back_plan on middle { outline = polygon([[-28.7, -39], [-26.87, -39], [-26.87, -14.15], [-28.7, -16]]) }
+  back_wall = extrude(back_plan, 64, both: true)
+  frame deck = place(origin: [-82, -40, 139], z: [0, 0, 1], x: [0.9646, 0.2639, 0])
+  sketch pad_plan on deck { outline = rect(20, 13, center: [-2, 40]) + rect(20, 13, center: [-2, -40]) }
+  pads = extrude(pad_plan, 6)
+  screw_holes = hole(pads.top, at: [[-94.484, -1.9454], [-73.3742, -79.11]], d: 4.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(pads.bottom, at: [0, 0])
+}

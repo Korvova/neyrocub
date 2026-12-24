@@ -1,0 +1,17 @@
+partdown 2
+part "Держатель камеры 1" {
+  material "PETG"
+  color "#3b4048"
+  made by print(walls: 4, infill: 40)
+  sketch plate_plan on xz(-7) { outline = rect(31, 55, center: [92.4, 166.5]) }
+  plate = extrude(plate_plan, 5)
+  sketch pad_plan on xy(139) { outline = rect(31, 38, center: [92.4, 21]) }
+  pad = extrude(pad_plan, 6)
+  brace = rib([[6, 160], [28, 144]], on: yz(92.4), thickness: 5)
+  frame front = place(origin: [92.4, 2, 178], z: [0, -1, 0], x: [1, 0, 0])
+  light_hole = hole(front, at: [0, 0], d: 25, depth: 6)
+  camera_holes = hole(front, at: [[-11, 11], [11, 11], [-11, -11], [11, -11]], d: 2.4, depth: 6)
+  screw_holes = hole(pad.top, at: [[83, 34], [102, 34]], d: 4.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(pad.bottom, at: [0, 0])
+}

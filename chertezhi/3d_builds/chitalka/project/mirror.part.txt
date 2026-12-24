@@ -1,0 +1,13 @@
+partdown 2
+part "Зеркало" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#dfe8ee"
+  bought
+  param wide: length = 50 in 20..90 "Ширина"
+  param high: length = 40 in 20..90 "Высота"
+  designation "Зеркало {wide} × {high} × 3 мм, диэлектрик 405 нм"
+  sketch plan on xy { outline = rect(wide, high) }
+  glass = extrude(plan, 3, down: true)
+  color glass.start "#f7fbff"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

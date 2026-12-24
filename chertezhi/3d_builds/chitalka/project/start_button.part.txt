@@ -1,0 +1,15 @@
+partdown 2
+part "Кнопка с кольцом" {
+  material "304 stainless"
+  color "#c9ced3"
+  bought
+  designation "Кнопка 16 мм с кольцевой подсветкой, без фиксации"
+  sketch flange_plan on xy { outline = circle(d: 19) }
+  flange = extrude(flange_plan, 2)
+  sketch ring_plan on flange.end { outline = circle(d: 15) - circle(d: 12) }
+  light_ring = extrude(ring_plan, 0.4)
+  sketch body_plan on xy { outline = circle(d: 16) }
+  body = extrude(body_plan, 27, down: true)
+  color light_ring "#7fd4ff"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 2
+part "Держатель зеркала 5" {
+  material "PETG"
+  color "#3b4048"
+  made by print(walls: 4, infill: 30)
+  sketch block_plan on xy(98) { outline = polygon([[50, -88], [97, -88], [97, -72], [92, -42], [50, -42]]) }
+  block = extrude(block_plan, 36)
+  // why: this face is tilted two ways, so the light turns right and dips 24 degrees onto the chip
+  frame front_side = place(origin: [74.1213, -61.3156, 116.2464], z: [0.7071, -0.646, 0.2876], x: [0.6745, 0.7383, 0])
+  sketch front_plan on front_side { outline = rect(300, 300) }
+  mirror_face = cut(front_plan, depth: 150)
+  sketch head_plan on xy(128) { outline = repeat(circle(d: 8.5), at: [[70, -82], [90, -78]]) }
+  head_room = cut(head_plan, depth: 40)
+  screw_holes = hole(block.top, at: [[70, -82], [90, -78]], d: 4.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(block.top, at: [0, 0])
+}

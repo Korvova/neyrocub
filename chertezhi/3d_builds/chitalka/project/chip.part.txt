@@ -1,0 +1,23 @@
+partdown 2
+part "Чип-проектор на плате" {
+  material "FR4" (density: 0.0019 g/mm3)
+  color "#1f6b4a"
+  bought
+  designation "DLP6500FYE, 1920 × 1080 зеркалец, плата чипа из набора DLPLCR6500EVM"
+  // rough: board and heat sink sizes are typical ones, not from a drawing
+  sketch package_plan on xy { outline = rect(41, 33) }
+  package = extrude(package_plan, 4, down: true)
+  sketch board_plan on xy(-4) { outline = rect(56, 64) }
+  board = extrude(board_plan, 2, down: true)
+  // why: the mirrors tip along their diagonal, so the chip stands at 45 degrees and all the light stays in one upright plane
+  sketch picture_plan on xy { outline = rect(14.5, 8.2, turn: 45 deg) }
+  picture = extrude(picture_plan, 0.2)
+  sketch sink_plan on xy(-6) { outline = rect(38, 40) - repeat(rect(3, 41), at: row(from: [-14, 0], to: [14, 0], count: 5)) }
+  sketch sink_root_plan on xy(-6) { outline = rect(38, 40) }
+  sink_root = extrude(sink_root_plan, 4, down: true)
+  sink = extrude(sink_plan, 13, down: true)
+  board_holes = hole(board.top, at: [[-24.5, 28], [24.5, 28], [-24.5, -28], [24.5, -28]], d: 3.2, depth: 3)
+  color picture.end "#9db7ff"
+  color package.start "#3a3d44"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

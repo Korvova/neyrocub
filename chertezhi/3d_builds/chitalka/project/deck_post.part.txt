@@ -1,0 +1,12 @@
+partdown 2
+part "Стойка плит" {
+  material "360 brass"
+  color "#c8a45a"
+  bought
+  designation "Стойка шестигранная М5 × 120 мм, резьба с двух концов"
+  sketch plan on xy { outline = ngon(6, across: 10) }
+  post = extrude(plan, 120)
+  low_tap = hole(post.bottom, at: [0, 0], thread: "M5", depth: 15)
+  high_tap = hole(post.top, at: [0, 0], thread: "M5", depth: 15)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

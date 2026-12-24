@@ -1,0 +1,10 @@
+partdown 2
+part "Стекло под куб" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#cfeaf0"
+  bought
+  designation "Стекло 56 × 56 × 4 мм"
+  sketch plan on yz(20) { outline = rect(56, 56, center: [-18.9, 178], corner: 1) }
+  glass = extrude(plan, 4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

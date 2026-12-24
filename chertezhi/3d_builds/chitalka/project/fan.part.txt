@@ -1,0 +1,10 @@
+partdown 2
+part "Вентилятор" {
+  material "ABS"
+  color "#22252a"
+  bought
+  designation "Вентилятор 40 × 40 × 10 мм, 12 В, тихий"
+  sketch plan on xy { outline = rect(40, 40, corner: 3) - circle(d: 37) + circle(d: 15) + rect(40, 3) + rect(3, 40) }
+  body = extrude(plan, 10)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

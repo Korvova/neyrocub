@@ -1,0 +1,24 @@
+partdown 2
+part "Держатель линзы Ø65" {
+  material "PETG"
+  color "#3b4048"
+  made by print(walls: 4, infill: 30)
+  frame lens_axis = place(origin: [63.5, -37.6, 178], z: [0.9646, -0.2639, 0], x: [0.2639, 0.9646, 0])
+  sketch ring_plan on lens_axis { outline = circle(d: 73) + rect(74, 14, center: [-3, -32]) }
+  ring = extrude(ring_plan, 12, both: true)
+  // The back lens rests on this lip; the lip leaves out the side where the cube holder is.
+  frame lens_back = place(origin: [49.4175, -33.7475, 178], z: [0.9646, -0.2639, 0], x: [0.2639, 0.9646, 0])
+  sketch lip_plan on lens_back { outline = circle(d: 72.4) & rect(43, 80, center: [0.5, 0]) }
+  lip = extrude(lip_plan, 10)
+  frame lens_front = place(origin: [67.3582, -38.6555, 178], z: [0.9646, -0.2639, 0], x: [0.2639, 0.9646, 0])
+  sketch front_plan on lens_front { outline = circle(d: 72.4) }
+  front_ring = extrude(front_plan, 7)
+  sketch pad_plan on xy(139) { outline = rect(24, 14, center: [47, -79]) + rect(18, 12, center: [60, -5]) }
+  pads = extrude(pad_plan, 6)
+  frame lens_out = place(origin: [82.7911, -42.8775, 178], z: [0.9646, -0.2639, 0], x: [0.2639, 0.9646, 0])
+  light_bore = hole(lens_out, at: [0, 0], d: 62.5, depth: 45)
+  lens_pocket = hole(lens_out, at: [0, 0], d: 65.4, depth: 32.7)
+  screw_holes = hole(pads.top, at: [[41, -79], [56, -5]], d: 4.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(pads.bottom, at: [0, 0])
+}

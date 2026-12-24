@@ -1,4 +1,5 @@
-"""30 млрд с матрёшкой (мест вдвое больше) в кубе 5 и 6 см: путаница этажей (та же формула, что в kub_etazhi_30.top) + муть (пересчёт от 5,6% в кубе 5 см: ошибка ~ N/(M*sqrt(площадь)), M ~ sqrt(высоты))."""
+"""ВНИМАНИЕ: углы лучей здесь шире, чем даёт экран принтера; верная ёмкость в skolko_vlezet.py.
+30 млрд с матрёшкой (мест вдвое больше) в кубе 5 и 6 см: путаница этажей (та же формула, что в kub_etazhi_30.top) + муть (пересчёт от 5,6% в кубе 5 см: ошибка ~ N/(M*sqrt(площадь)), M ~ sqrt(высоты))."""
 import numpy as np, json, inspect, kub_etazhi_30 as K
 from concurrent.futures import ProcessPoolExecutor
 src=inspect.getsource(K.top).replace("def top(a)","def top_d(a)").replace("NI, T, Q = a; lam, D, NAo = .405e-6, .0125, .5","NI, T, Q, D = a; lam, NAo = .405e-6, .5").replace("probe(f, NI, 2)","probe(f, NI, 2), kub_mm=D*4e3")

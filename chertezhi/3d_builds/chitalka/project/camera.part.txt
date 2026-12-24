@@ -1,0 +1,15 @@
+partdown 2
+part "Камера" {
+  material "6061-T6"
+  color "#33373d"
+  bought
+  designation "Монохромная USB3-камера 2/3 дюйма, общий затвор, 240 к/с в окне, 29 × 29 × 35 мм"
+  sketch plan on xy { outline = rect(29, 29, corner: 1.5) }
+  body = extrude(plan, 35, down: true)
+  mouth = hole(body.start, at: [0, 0], d: 23, depth: 18.3)
+  sketch sensor_plan on mouth.floor { outline = rect(8.4, 7.1) }
+  sensor = extrude(sensor_plan, 0.8)
+  taps = hole(body.start, at: [[-11, 11], [11, 11], [-11, -11], [11, -11]], thread: "M2", depth: 4)
+  color sensor.end "#6f7fd0"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

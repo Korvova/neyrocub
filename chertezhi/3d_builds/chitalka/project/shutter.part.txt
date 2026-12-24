@@ -1,0 +1,13 @@
+partdown 2
+part "Затвор на 16 окон" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#7f93a8"
+  bought
+  designation "Жидкокристаллический затвор 4 × 4 окна по 7,2 мм, на заказ"
+  // rough: a made-to-order part; sizes are what this light path needs
+  sketch plan on xy { outline = rect(34, 36, center: [0, -1.2]) }
+  body = extrude(plan, 4, both: true)
+  sketch cells on body.end { outline = repeat(rect(6.8, 6.8), at: grid(center: [0, 0], count: [4, 4], step: [7.2, 7.2])) }
+  windows = cut(cells, depth: 0.3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

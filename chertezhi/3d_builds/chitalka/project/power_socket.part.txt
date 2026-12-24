@@ -1,0 +1,13 @@
+partdown 2
+part "Гнездо питания" {
+  material "ABS"
+  color "#22252a"
+  bought
+  designation "Гнездо питания 5,5 × 2,1 мм на панель, 12 В, М12"
+  sketch flange_plan on xy { outline = circle(d: 15) }
+  flange = extrude(flange_plan, 2)
+  sketch body_plan on xy { outline = circle(d: 12) }
+  body = extrude(body_plan, 18, down: true)
+  opening = hole(flange.end, at: [0, 0], d: 6, depth: 12)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

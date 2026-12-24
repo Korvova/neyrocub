@@ -1,0 +1,9 @@
+partdown 2
+part "Большой нейрокуб" {
+  material "Resin" (density: 0.0012 g/mm3)
+  color "#8f7be8"
+  made by "grow in the resin machine"
+  sketch plan on yz(-30) { outline = rect(50, 50, center: [-18.9, 178]) }
+  cube = extrude(plan, 50)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

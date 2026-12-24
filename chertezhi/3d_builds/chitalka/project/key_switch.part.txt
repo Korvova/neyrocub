@@ -1,0 +1,14 @@
+partdown 2
+part "Выключатель с ключом" {
+  material "304 stainless"
+  color "#b4bac0"
+  bought
+  designation "Выключатель с ключом 16 мм, ключ вынимается в положении «выкл»"
+  sketch flange_plan on xy { outline = circle(d: 19) }
+  flange = extrude(flange_plan, 3)
+  sketch body_plan on xy { outline = circle(d: 16) }
+  body = extrude(body_plan, 30, down: true)
+  sketch slit_plan on flange.end { outline = rect(2, 8) }
+  slit = cut(slit_plan, depth: 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

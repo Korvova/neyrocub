@@ -1,0 +1,16 @@
+partdown 2
+part "Винт с полукруглой головкой" {
+  material "304 stainless"
+  color "#a9afb6"
+  bought
+  param d: length = 5 in 2..6 "Резьба"
+  param length: length = 16 in 4..40 "Длина"
+  designation "Винт ISO 7380 M{d} × {length}"
+  sketch head_plan on xy { outline = circle(d: d * 1.9) - ngon(6, across: d * 0.6) }
+  head_ring = extrude(head_plan, d * 0.55)
+  sketch core_plan on xy { outline = circle(d: d * 1.9) }
+  core = extrude(core_plan, d * 0.25)
+  sketch rod_plan on xy { outline = circle(d: d) }
+  rod = extrude(rod_plan, length, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

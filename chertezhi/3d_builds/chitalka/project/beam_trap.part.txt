@@ -1,0 +1,14 @@
+partdown 2
+part "Ловушка света" {
+  material "PETG"
+  color "#17181b"
+  made by print(walls: 3, infill: 20)
+  // The light that the cube lets straight through ends on these black ribs.
+  sketch pad_plan on xy(139) { outline = rect(28, 18, center: [62, 22]) }
+  pad = extrude(pad_plan, 6)
+  sketch plate_plan on xy(139) { outline = rect(3, 22, center: [66, 20]) + repeat(polygon([[-6, -1.4], [0, -0.7], [0, 0.7], [-6, -0.4]]), at: row(from: [65, 12], to: [65, 30], count: 7)) }
+  plate = extrude(plate_plan, 70)
+  screw_holes = hole(pad.top, at: [[54, 22], [72, 22]], d: 4.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(pad.bottom, at: [0, 0])
+}

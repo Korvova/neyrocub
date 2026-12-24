@@ -1,0 +1,20 @@
+partdown 2
+part "Держатель линзы Ø75" {
+  material "PETG"
+  color "#3b4048"
+  made by print(walls: 4, infill: 30)
+  sketch ring_plan on yz(-23) {
+    outline = circle(d: 84, center: [-40, 56]) + rect(64, 40, center: [-40, 34])
+  }
+  ring = extrude(ring_plan, 15)
+  sketch pad_plan on xy(14) { outline = rect(26, 64, center: [-7, -40]) }
+  pad = extrude(pad_plan, 6)
+  frame lens_axis = place(origin: [6.1, -40, 56], z: [1, 0, 0], x: [0, 1, 0])
+  light_bore = hole(lens_axis, at: [0, 0], d: 72, depth: 30)
+  // The lens drops in from this side and is held by three drops of glue.
+  lens_pocket = hole(lens_axis, at: [0, 0], d: 75.4, depth: 26.9)
+  frame pad_face = place(origin: [0, -40, 20], z: [0, 0, 1], x: [1, 0, 0])
+  screw_holes = hole(pad_face, at: [[-1, -25], [-1, 25]], d: 4.5, depth: 7)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring.start, at: [0, 0])
+}

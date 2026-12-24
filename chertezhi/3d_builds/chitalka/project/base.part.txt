@@ -1,0 +1,30 @@
+partdown 2
+part "Основание" {
+  material "PETG"
+  color "#2b2d32"
+  made by print(walls: 4, infill: 25)
+  sketch plan on xy(4) { outline = rect(244, 200, corner: 24) }
+  slab = extrude(plan, 10)
+  foot_rim = chamfer(edges(slab.bottom, slab.sides), 4)
+  // The lower deck lies in this recess.
+  sketch well_plan on slab.top {
+    bosses = repeat(circle(d: 13), at: [[-114.5, 2], [115, 12], [34, 92.5], [-30, 92.5], [88, -92.2]])
+    outline = rect(230, 186, corner: 17) - bosses
+  }
+  well = cut(well_plan, depth: 5)
+  // This raised lip stands inside the shell, so no light gets out at the seam.
+  sketch lip_plan on slab.top {
+    room = repeat(circle(d: 12), at: [[-114.5, 2], [115, 12], [34, 92.5], [-30, 92.5], [88, -92.2]])
+    outline = rect(237, 193, corner: 20.5) - rect(232, 188, corner: 18) - room
+  }
+  seam_lip = extrude(lip_plan, 5)
+  post_holes = hole(slab.bottom, at: [[-106, 80], [105, 80], [-106, -80], [106, -82]], d: 5.5)
+  shell_holes = hole(slab.bottom, at: [[-114.5, -2], [115, -12], [34, -92.5], [-30, -92.5], [88, 92.2]], d: 3.4)
+  // Cool air comes in here, runs through a flat channel and comes up further back, so light can't get out.
+  sketch channel_plan on xy(9) { outline = rect(90, 50, center: [-55, 55]) }
+  channel = cut(channel_plan, depth: 2)
+  sketch intake_plan on xy(9) { outline = repeat(slot(from: [-92, 0], to: [-18, 0], width: 4), at: row(from: [0, 34], to: [0, 48], count: 3)) }
+  intake = cut(intake_plan, depth: 6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(slab.bottom, at: [0, 0])
+}

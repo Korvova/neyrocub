@@ -1,0 +1,30 @@
+partdown 2
+part "Столик малого куба" {
+  material "PETG"
+  color "#3b4048"
+  made by print(walls: 4, infill: 50)
+  sketch plan on xy(89) { outline = polygon([[-50.5, -30], [-33, -30], [-23, -12], [8, -9.6], [-6.6, 15], [-12.5, 25], [-25, 37], [-50.5, 12]], corner: 3) }
+  table = extrude(plan, 3.25)
+  // The 10 mm cube stands between these two rails, turned so that the light meets it at 15.3 degrees.
+  // why: the rails touch only its closed sides and two edges, so light enters and leaves freely
+  frame cube_seat = place(origin: [-40, -21.25, 92.25], z: [0, 0, 1], x: [0.9646, 0.2639, 0])
+  sketch rail_plan on cube_seat {
+    outline = polygon([[-5, 5.1], [5.1, 5.1], [5.1, 4.3], [7, 4.3], [7, 7], [-5, 7]]) + polygon([[-5, -5.1], [5.1, -5.1], [5.1, -4.3], [7, -4.3], [7, -7], [-5, -7]])
+  }
+  rails = extrude(rail_plan, 5, from: -0.5)
+  // A short dark tube holds the small lens and the camera in one line.
+  frame tube_start = place(origin: [-17.6207, -8.0149, 97.25], z: [0.8607, 0.509, 0], x: [-0.509, 0.8607, 0])
+  sketch tube_plan on tube_start { outline = circle(d: 17.4) }
+  snout = extrude(tube_plan, 21.5)
+  sketch flange_plan on tube_start { outline = rect(29, 29) }
+  flange = extrude(flange_plan, 4, from: 17.5)
+  frame tube_end = place(origin: [0.8852, 2.9295, 97.25], z: [0.8607, 0.509, 0], x: [-0.509, 0.8607, 0])
+  light_bore = hole(tube_end, at: [0, 0], d: 13, depth: 24)
+  frame tube_mouth = place(origin: [-17.6207, -8.0149, 97.25], z: [-0.8607, -0.509, 0], x: [0.509, -0.8607, 0])
+  lens_pocket = hole(tube_mouth, at: [0, 0], d: 14.3, depth: 5.3)
+  camera_holes = hole(tube_end, at: [[-11, 11], [11, 11]], d: 2.4, depth: 6)
+  flat_bottom = cut(below: xy(89))
+  post_holes = hole(table.top, at: [[-46, 2], [-29, 27], [-15, 14]], d: 4.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(table.bottom, at: [0, 0])
+}

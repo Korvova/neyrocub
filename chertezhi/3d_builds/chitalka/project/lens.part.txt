@@ -1,0 +1,14 @@
+partdown 2
+part "Линза" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#cfeaf0"
+  bought
+  param d: length = 50 in 4..80 "Диаметр"
+  param f: length = 100 in 4..250 "Фокус"
+  param edge: length = 3 in 0.8..6 "Толщина края"
+  designation "Линза двояковыпуклая Ø{d} мм, фокус {f} мм, просветление 405 нм"
+  let sag = d * d / (8.32 * f)
+  sketch half on xz { outline = path([0, -edge / 2 - sag], arc([d / 2, -edge / 2], radius: 1.04 * f, way: ccw), line([d / 2, edge / 2]), arc([0, edge / 2 + sag], radius: 1.04 * f, way: ccw)) }
+  glass = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

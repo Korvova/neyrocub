@@ -1,0 +1,24 @@
+partdown 2
+part "Съёмная рамка куба" {
+  material "PETG"
+  color "#f2b134"
+  made by print(walls: 5, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+  sketch plan on yz(20) { outline = rect(95, 72, center: [-18.9, 178], corner: 4) }
+  body = extrude(plan, 12)
+  // why: light must pass through the holder, so it is a frame and not a solid disc
+  sketch window_plan on yz(20) { outline = rect(53.4, 52, center: [-19.2, 178], corner: 1) }
+  window = cut(window_plan)
+  sketch glass_plan on yz(24) { outline = rect(56.4, 56.4, center: [-18.9, 178]) }
+  glass_pocket = cut(glass_plan, depth: 4)
+  // Light leaves toward the front, so the window opens wider behind the glass on that side.
+  sketch flare_plan on yz(32) { outline = rect(56.5, 52, center: [-20.9, 178], corner: 1) }
+  flare = cut(flare_plan, depth: 6)
+  // The balls are glued into these cups.
+  sketch cup_plan on yz(32) { outline = repeat(circle(d: 8.1), at: [[-57.9, 201], [-57.9, 155], [20.1, 178]]) }
+  ball_cups = cut(cup_plan, depth: 3)
+  sketch magnet_plan on yz(32) { outline = repeat(circle(d: 6.2), at: [[-30.9, 146.5], [-30.9, 209.5], [-6.9, 146.5], [-6.9, 209.5]]) }
+  magnet_pockets = cut(magnet_plan, depth: 3.1)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.end, at: [0, 0])
+}

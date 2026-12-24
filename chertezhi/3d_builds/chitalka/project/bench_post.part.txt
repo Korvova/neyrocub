@@ -1,0 +1,13 @@
+partdown 2
+part "Стойка столика" {
+  material "360 brass"
+  color "#c8a45a"
+  bought
+  designation "Стойка шестигранная М4 × 75 мм, снизу шпилька М4 × 5, сверху резьба"
+  sketch plan on xy { outline = ngon(6, across: 7) }
+  post = extrude(plan, 75)
+  sketch stud_plan on xy { outline = circle(d: 4) }
+  stud = extrude(stud_plan, 4.8, down: true)
+  high_tap = hole(post.top, at: [0, 0], thread: "M4", depth: 12)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

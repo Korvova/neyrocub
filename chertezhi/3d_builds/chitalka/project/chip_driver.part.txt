@@ -1,0 +1,16 @@
+partdown 2
+part "Плата управления чипом" {
+  material "FR4" (density: 0.0019 g/mm3)
+  color "#1f6b4a"
+  bought
+  designation "Плата DLPC900 из набора DLPLCR6500EVM"
+  sketch plan on xy(6) { outline = rect(136, 54, corner: 3) }
+  board = extrude(plan, 1.6)
+  sketch leg_plan on xy { outline = repeat(circle(d: 6), at: [[-63, -22], [-63, 22], [63, -22], [63, 22]]) }
+  legs = extrude(leg_plan, 6)
+  // rough: the real board may be larger; the free place behind the cube is 200 x 58 mm
+  sketch chip_plan on xy(7.6) { outline = rect(27, 27, center: [-30, 0]) + rect(12, 12, center: [10, 10]) + rect(40, 7, center: [38, -18]) }
+  chips = extrude(chip_plan, 3)
+  color chips "#2a2d33"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 2
+part "Держатель стекла-делителя" {
+  material "PETG"
+  color "#3b4048"
+  made by print(walls: 4, infill: 40)
+  // Two cheeks hold the thin glass by its edges, clear of the light between them.
+  sketch cheek_plan on xz(40) { outline = polygon([[-114, 86], [-102, 86], [-54, 134], [-80, 134], [-114, 100]]) }
+  cheeks = extrude(cheek_plan, 70, both: true)
+  sketch gap_plan on xy(134) { outline = rect(80, 58, center: [-92, -40]) }
+  light_gap = cut(gap_plan)
+  sketch bar_plan on xy(128) { outline = rect(27.5, 88, center: [-64.25, -40]) - rect(40, 58, center: [-73, -40]) }
+  pad = extrude(bar_plan, 6)
+  frame glass_plane = place(origin: [-82, -40, 116], z: [0.7071, 0, -0.7071], x: [0, 1, 0])
+  sketch glass_plan on glass_plane { outline = rect(62.4, 90) }
+  glass_slot = cut(glass_plan, depth: 1.4, both: true)
+  screw_holes = hole(pad.bottom, at: [[-65, 80], [-65, 0]], d: 4.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(pad.top, at: [0, 0])
+}

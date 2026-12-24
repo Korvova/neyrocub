@@ -1,0 +1,15 @@
+partdown 2
+part "Экран" {
+  material "Glass" (density: 0.002 g/mm3)
+  color "#101216"
+  bought
+  designation "Сенсорный экран 6,86 дюйма 1280 × 480, HDMI, модуль 172 × 66 × 8 мм"
+  // rough: module outline varies by maker; the opening leaves 4 mm to lap over it
+  sketch plan on xy { outline = rect(172, 66, corner: 1) }
+  module = extrude(plan, 8, down: true)
+  sketch words on module.start { line_one = text("Спроси меня", height: 11, font: mono, at: [0, 6], align: center)
+    line_two = stroke([[-46, -14], [46, -14]], width: 1.6) }
+  picture = extrude(words, 0.15)
+  color picture "#8fd6e8"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

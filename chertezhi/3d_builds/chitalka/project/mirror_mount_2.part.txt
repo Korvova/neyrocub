@@ -1,0 +1,15 @@
+partdown 2
+part "Держатель зеркала 2" {
+  material "PETG"
+  color "#3b4048"
+  made by print(walls: 4, infill: 20)
+  // The mirror lies on this 45-degree slope and sends the light straight up.
+  sketch side_plan on xz(40) { outline = polygon([[-114.9, 14], [-54, 14], [-54, 23.76], [-111.5, 81.26], [-114.9, 81.26]]) }
+  wedge = extrude(side_plan, 60, both: true)
+  sketch pad_plan on xy(14) { outline = rect(24, 84, center: [-80, -40]) }
+  pads = extrude(pad_plan, 6)
+  frame pad_face = place(origin: [-80, -40, 20], z: [0, 0, 1], x: [1, 0, 0])
+  screw_plan_holes = hole(pad_face, at: [[0, -36], [0, 36]], d: 4.5, depth: 7)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(wedge.bottom, at: [0, 0])
+}

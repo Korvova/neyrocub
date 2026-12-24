@@ -1,0 +1,12 @@
+partdown 2
+part "Сетка из 16 линз" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#cfeaf0"
+  bought
+  designation "Линзовый растр 4 × 4, шаг 7,2 мм, фокус 54 мм"
+  sketch plan on xy { outline = rect(30, 30) }
+  body = extrude(plan, 2)
+  sketch cells on body.end { outline = repeat(circle(d: 6.8), at: grid(center: [0, 0], count: [4, 4], step: [7.2, 7.2])) }
+  bumps = extrude(cells, 0.3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

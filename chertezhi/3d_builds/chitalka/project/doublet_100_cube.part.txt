@@ -1,0 +1,15 @@
+partdown 2
+part "Линза 2, склейка к кубу" {
+  material "Glass" (density: 0.0029 g/mm3)
+  color "#d5eef5"
+  bought
+  designation "Склейка двух стёкол Ø65 мм, к кубу, вместе с парной фокус 100 мм, просветление 405 нм"
+  // Radii were fitted by tracing rays at 405 nm: 274.28, 91.19, -145.81 mm, SF5 glass then BK7 glass.
+  sketch flint_half on xz { outline = path([0, 13.54], arc([32.5, 15.4723], through: [16.25, 14.0218]), line([32.5, 22.5281]), arc([0, 16.54], through: [16.25, 17.9996])) }
+  sketch crown_half on xz { outline = path([0, 16.54], arc([32.5, 22.5281], through: [16.25, 17.9996]), line([32.5, 23.8219]), arc([0, 27.49], through: [16.25, 26.5817])) }
+  flint = revolve(flint_half, axis: y)
+  crown = revolve(crown_half, axis: y)
+  color flint.near([32.5, 0, 19.0002]) "#e0b45c"
+  color crown.near([32.5, 0, 23.175]) "#7fc4e0"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

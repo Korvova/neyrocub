@@ -1,0 +1,17 @@
+partdown 2
+part "Винт с внутренним шестигранником" {
+  material "304 stainless"
+  color "#a9afb6"
+  bought
+  param d: length = 5 in 2..6 "Резьба"
+  param length: length = 40 in 4..60 "Длина"
+  designation "Винт ISO 4762 M{d} × {length}"
+  let head = d * 1.7
+  sketch head_plan on xy { outline = circle(d: head) - ngon(6, across: d * 0.8) }
+  head_ring = extrude(head_plan, d)
+  sketch core_plan on xy { outline = circle(d: head) }
+  core = extrude(core_plan, d * 0.5)
+  sketch rod_plan on xy { outline = circle(d: d) }
+  rod = extrude(rod_plan, length, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

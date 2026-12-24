@@ -1,0 +1,22 @@
+partdown 2
+part "Держатель линзы Ø50" {
+  material "PETG"
+  color "#3b4048"
+  made by print(walls: 4, infill: 40)
+  frame lens_axis = place(origin: [72, -35.6255, 104.8084], z: [0, 0.9135, -0.4067], x: [1, 0, 0])
+  sketch ring_plan on lens_axis { outline = circle(d: 58) }
+  ring = extrude(ring_plan, 10, both: true)
+  sketch neck_plan on xy(110) { outline = rect(60, 11, center: [72, -31.5]) }
+  neck = extrude(neck_plan, 24)
+  sketch pad_plan on xy(128) { outline = rect(80, 11, center: [72, -31.5]) }
+  pad = extrude(pad_plan, 6)
+  frame lens_out = place(origin: [72, -17.3545, 96.6737], z: [0, 0.9135, -0.4067], x: [1, 0, 0])
+  light_bore = hole(lens_out, at: [0, 0], d: 47, depth: 45)
+  frame lens_in = place(origin: [72, -8.2191, 92.6063], z: [0, 0.9135, -0.4067], x: [1, 0, 0])
+  lens_pocket = hole(lens_in, at: [0, 0], d: 50.4, depth: 32)
+  // why: the ring is open at the bottom, so it stays clear of the mirror below
+  open_bottom = cut(below: xy(80.4))
+  screw_holes = hole(pad.bottom, at: [[38, 32], [106, 32]], d: 4.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(pad.top, at: [0, 0])
+}

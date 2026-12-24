@@ -1,0 +1,15 @@
+partdown 2
+part "Держатель зеркала лазера" {
+  material "PETG"
+  color "#3b4048"
+  made by print(walls: 4, infill: 40)
+  // The mirror is glued to this plate, whose face is square to the line between the two beams.
+  frame back = place(origin: [-34.364, -65.7416, 115.3835], z: [0.7071, 0.7071, 0], x: [-0.7071, 0.7071, 0])
+  sketch plate_plan on back { outline = rect(36, 34.6165, center: [0, 1.3082]) }
+  plate = extrude(plate_plan, 6)
+  sketch pad_plan on xy(128) { outline = polygon([[-20.9289, -72.1056], [-31.5355, -82.7122], [-49.9203, -64.3274], [-39.3137, -53.7208]]) }
+  pad = extrude(pad_plan, 6)
+  screw_holes = hole(pad.bottom, at: [[-31.182, 75.2875], [-42.8492, 63.6203]], d: 4.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(pad.top, at: [0, 0])
+}

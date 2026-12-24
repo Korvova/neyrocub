@@ -1,0 +1,9 @@
+partdown 2
+part "Куб смысла" {
+  material "Resin" (density: 0.0012 g/mm3)
+  color "#8f7be8"
+  made by "grow in the resin machine"
+  sketch plan on xy { outline = rect(10, 10) }
+  cube = extrude(plan, 10, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,27 @@
+partdown 2
+part "Стенка с гнездом куба" {
+  material "PETG"
+  color "#c98a2b"
+  made by print(walls: 5, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+  sketch plan on yz(34) { outline = rect(100, 75, center: [-18.9, 176.5], corner: [0, 0, 3, 3]) }
+  wall = extrude(plan, 12)
+  // Light leaves the cube at 15.3 degrees, so this window is wider toward the front.
+  sketch window_plan on yz(34) { outline = polygon([[-50.9, 151.5], [7.1, 151.5], [7.1, 204.5], [-50.9, 204.5]], corner: 2) }
+  window = cut(window_plan)
+  // Three pairs of steel pins catch three balls, so the cube always returns to the same place.
+  // why: the pairs are uneven, so the frame goes in only one way
+  sketch groove_plan on yz(39.4) {
+    one = rect(12.6, 12.7)
+    outline = move(turn(one, 136 deg), by: [-57.9, 201]) + move(turn(one, 224 deg), by: [-57.9, 155]) + move(turn(one, 0 deg), by: [20.1, 178])
+  }
+  grooves = cut(groove_plan, depth: 5.4)
+  sketch magnet_plan on yz(37.1) { outline = repeat(circle(d: 6.2), at: [[-30.9, 146.5], [-30.9, 209.5], [-6.9, 146.5], [-6.9, 209.5]]) }
+  magnet_pockets = cut(magnet_plan, depth: 3.1)
+  // why: the second lens group stands close, so this corner is cut back
+  sketch relief_plan on xy(130) { outline = polygon([[46.1, -41], [42, -56], [40.4, -69.5], [46.1, -69.5]]) }
+  relief = cut(relief_plan, both: true)
+  foot_taps = hole(wall.bottom, at: [[40, 42], [40, -20]], thread: "M4", depth: 8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(wall.end, at: [0, 0])
+}
