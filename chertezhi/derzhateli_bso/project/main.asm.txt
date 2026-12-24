@@ -1,0 +1,186 @@
+partdown 2
+assembly "Держатели для первой записи" {
+  // World: z = 0 is the top of the plate. The laser shines along +x.
+  // The crystal stands on the diagonal from the splitter, so both arms are mirror images.
+  use plate = part("plate.part")
+  use laser = part("laser.part")
+  use laser_holder = part("laser_holder.part")
+  use laser_screws = part("set_screw.part", copies: 6)
+  use small_lens_holder = part("lens_holder.part", lens_d: 12, lens_t: 2)
+  use big_lens_holder = part("lens_holder.part", lens_d: 25, lens_t: 3)
+  use small_lens = part("lens.part", d: 12, edge: 2, focus: -10)
+  use big_lens = part("lens.part", d: 25, edge: 3, focus: 100)
+  use core = part("core.part")
+  use splitter = part("splitter.part")
+  use mirror_plates = part("mirror_plate.part", copies: 2)
+  use mirrors = part("mirror.part", copies: 2)
+  use mirror_bolts = part("bolt.part", copies: 6)
+  use springs = part("spring.part", copies: 6)
+  use thumb_nuts = part("thumb_nut.part", copies: 6)
+  use shutter_stand = part("shutter_stand.part")
+  use flag = part("flag.part")
+  use pivot_bolt = part("pivot_bolt.part")
+  use lock_nut = part("lock_nut.part")
+  use servo = part("servo.part")
+  use servo_horn = part("servo_horn.part")
+  use servo_bracket = part("servo_bracket.part")
+  use bracket_screws = part("bracket_screw.part", copies: 2)
+  use shutter_lever = part("shutter_lever.part")
+  use esp_box = part("esp_box.part")
+  use esp_lid = part("esp_lid.part")
+  use esp_board = part("esp_board.part")
+  use push_button = part("push_button.part")
+  use crystal_box = part("crystal_box.part")
+  use crystal = part("crystal.part")
+  use soft_sheets = part("soft_sheet.part", copies: 2)
+  use pads = part("pad.part", copies: 2)
+  use resistors = part("resistor.part", copies: 2)
+  use window_glasses = part("window_glass.part", copies: 2)
+  use sleeves = part("sleeve_inner.part", copies: 2)
+  use sleeve_covers = part("sleeve_outer.part", copies: 2)
+  use sleeve_screws = part("nylon_screw.part", length: 8, copies: 2)
+  use front_wall = part("wall.part", length: 620)
+  use left_wall = part("wall.part", length: 408)
+  use back_wall = part("wall.part", length: 594)
+  use right_wall = part("wall.part", length: 376)
+  use feet = part("wall_foot.part", copies: 10)
+  use crystal_lid = part("crystal_lid.part")
+  use lid_screws = part("nylon_screw.part", copies: 2)
+  use screen = part("screen.part")
+
+  let h = plate.beam_h
+  let sx = -33
+  let sy = -140
+  let q = sqrt(0.5)
+  let cx = sx + plate.dx
+  let cy = sy + plate.dx
+  let half = plate.cross / 2
+
+  joint plate_j = fixed(world, plate.top, same_way: true)
+
+  // Laser line
+  frame laser_f = place(origin: [sx - 155, sy, h], z: [0, 0, 1], x: [1, 0, 0])
+  joint laser_j = fixed(laser_f, laser.tip, same_way: true)
+  frame laser_holder_f = place(origin: [sx - 198, sy, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint laser_holder_j = fixed(laser_holder_f, laser_holder.seat, same_way: true)
+  joint ls_a = fixed(laser_holder.tips_a, laser_screws[0].tip, same_way: true)
+  joint ls_b = fixed(laser_holder.tips_b, laser_screws[1].tip, same_way: true)
+  joint ls_c = fixed(laser_holder.tips_c, laser_screws[2].tip, same_way: true)
+  joint ls_d = fixed(laser_holder.tips_d, laser_screws[3].tip, same_way: true)
+  joint ls_e = fixed(laser_holder.tips_e, laser_screws[4].tip, same_way: true)
+  joint ls_f = fixed(laser_holder.tips_f, laser_screws[5].tip, same_way: true)
+  fit laser_threads = threaded(laser_screws, laser_holder)
+
+  // why: the lenses stand as far apart as their two focal lengths together (100 - 10), so the wide beam leaves parallel
+  frame small_f = place(origin: [sx - 54.5 - big_lens.focus - small_lens.focus - 7, sy, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint small_j = fixed(small_f, small_lens_holder.seat, same_way: true)
+  joint small_lens_j = fixed(small_lens_holder.lens_seat, small_lens.seat, same_way: true)
+  frame big_f = place(origin: [sx - 48, sy, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  joint big_j = fixed(big_f, big_lens_holder.seat, same_way: true)
+  joint big_lens_j = fixed(big_lens_holder.lens_seat, big_lens.seat, same_way: true)
+
+  // Splitter and the two mirrors
+  frame core_f = place(origin: [sx, sy, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint core_j = fixed(core_f, core.seat, same_way: true)
+  joint splitter_j = fixed(core.splitter_seat, splitter.seat, same_way: true)
+  joint face_1_j = fixed(core.face_1, mirror_plates[0].face, same_way: true)
+  joint face_2_j = fixed(core.face_2, mirror_plates[1].face, same_way: true)
+  joint mirrors_j = fixed(mirror_plates.mirror_seat, mirrors.seat, same_way: true)
+  joint bolts_j = fixed(mirror_plates.bolts, mirror_bolts.seat, same_way: true)
+  joint springs_j = fixed(mirror_plates.bolts, springs.seat, same_way: true)
+  joint nuts_j = fixed(mirror_plates.bolts, thumb_nuts.seat, same_way: true, offset_a: place(origin: [0, 0, core.gap + 6.1], z: [0, 0, 1], x: [1, 0, 0]))
+
+  // Shutter in the second beam, 110 mm after its mirror
+  let su = (plate.reach - 110) * sin(half)
+  let along = plate.sm * q + 110 * cos(half)
+  frame shutter_f = place(origin: [sx + q * (along - su - 24), sy + q * (along + su + 24), 0], z: [0, 0, 1], x: [-q, q, 0])
+  joint shutter_j = fixed(shutter_f, shutter_stand.seat, same_way: true)
+  // Closed at 0. The servo lifts it to about 65 degrees. By hand it goes over the top to 98 and stays there.
+  joint shutter = revolute(shutter_stand.pin, flag.pivot, same_way: true, limit: 0..98 deg, at: 0 deg)
+  joint pivot_j = fixed(flag.outside, pivot_bolt.seat, same_way: true)
+  joint lock_j = fixed(shutter_stand.nut_side, lock_nut.seat, same_way: true)
+  // why: the lever only pushes the flag from below, so a hand can always lift the flag, and its weight closes it
+  joint bracket_j = fixed(shutter_stand.seat, servo_bracket.seat, same_way: true)
+  joint bracket_screw_a_j = fixed(servo_bracket.screw_a, bracket_screws[0].seat, same_way: true)
+  joint bracket_screw_b_j = fixed(servo_bracket.screw_b, bracket_screws[1].seat, same_way: true)
+  fit bracket_threads = threaded(bracket_screws, shutter_stand)
+  joint servo_j = fixed(servo_bracket.servo_f, servo.seat, same_way: true)
+  joint lever = revolute(servo.shaft, shutter_lever.hub, same_way: true, limit: -5..75 deg, at: -3 deg)
+  joint horn_j = fixed(shutter_lever.hub, servo_horn.seat, same_way: true)
+
+  // The box with the ESP32 stands on the table at the laser end, far from the crystal and its wires
+  frame esp_f = place(origin: [-400, 20, -plate.thick], z: [0, 0, 1], x: [0, 1, 0])
+  joint esp_j = fixed(esp_f, esp_box.seat, same_way: true)
+  joint esp_board_j = fixed(esp_box.board_f, esp_board.seat, same_way: true)
+  joint esp_lid_j = fixed(esp_box.lid_f, esp_lid.seat, same_way: true)
+  joint button_j = fixed(esp_lid.button_f, push_button.seat, same_way: true)
+
+  // Crystal, turned so that the gold faces look along the line between the beams
+  frame crystal_f = place(origin: [cx, cy, 0], z: [0, 0, 1], x: [q, -q, 0])
+  joint crystal_box_j = fixed(crystal_f, crystal_box.seat, same_way: true)
+  joint crystal_j = fixed(crystal_box.crystal_seat, crystal.seat, same_way: true)
+  frame sheet_low = place(origin: [cx, cy, h - crystal.size / 2 - 1], z: [0, 0, 1], x: [q, -q, 0])
+  frame sheet_high = place(origin: [cx, cy, h + crystal.size / 2], z: [0, 0, 1], x: [q, -q, 0])
+  joint sheet_low_j = fixed(sheet_low, soft_sheets[0].seat, same_way: true)
+  joint sheet_high_j = fixed(sheet_high, soft_sheets[1].seat, same_way: true)
+  frame pad_right = place(origin: [cx + q * crystal.size / 2, cy - q * crystal.size / 2, h], z: [0, 0, 1], x: [q, -q, 0])
+  frame pad_left = place(origin: [cx - q * crystal.size / 2, cy + q * crystal.size / 2, h], z: [0, 0, 1], x: [-q, q, 0])
+  joint pad_right_j = fixed(pad_right, pads[0].seat, same_way: true)
+  joint pad_left_j = fixed(pad_left, pads[1].seat, same_way: true)
+  joint glass_front_j = fixed(crystal_box.glass_front, window_glasses[0].seat, same_way: true)
+  joint glass_back_j = fixed(crystal_box.glass_back, window_glasses[1].seat, same_way: true)
+  joint lid_j = fixed(crystal_box.lid_seat, crystal_lid.seat, same_way: true)
+  joint lid_front_j = fixed(crystal_lid.front_f, lid_screws[0].seat, same_way: true)
+  joint lid_back_j = fixed(crystal_lid.back_f, lid_screws[1].seat, same_way: true)
+  fit lid_threads = threaded(lid_screws, crystal_box)
+
+  // Resistors at the supply end, one in each lead. The supply itself stands to the right and isn't drawn.
+  frame sleeve_a = place(origin: [390, 40, 12.5 - plate.thick], z: [1, 0, 0], x: [0, 1, 0])
+  frame sleeve_b = place(origin: [390, 90, 12.5 - plate.thick], z: [1, 0, 0], x: [0, 1, 0])
+  joint sleeve_a_j = fixed(sleeve_a, sleeves[0].seat, same_way: true)
+  joint sleeve_b_j = fixed(sleeve_b, sleeves[1].seat, same_way: true)
+  joint resistors_j = fixed(sleeves.resistor_seat, resistors.seat, same_way: true)
+  joint covers_j = fixed(sleeves.shoulder, sleeve_covers.seat, same_way: true)
+  joint sleeve_screws_j = fixed(sleeve_covers.lock_f, sleeve_screws.seat, same_way: true)
+  fit sleeve_threads = threaded(sleeve_screws, sleeves)
+
+  // Black walls around the plate. They stand on the table.
+  // why: the corner behind the crystal stays open, because both useful beams leave there
+  let px = plate.width / 2
+  let py = plate.depth / 2
+  let off = 4 + feet.gap / 2
+  let wz = 3 - plate.thick
+  frame front_wall_f = place(origin: [0, -py - off, wz], z: [0, 0, 1], x: [1, 0, 0])
+  joint front_wall_j = fixed(front_wall_f, front_wall.seat, same_way: true)
+  frame left_wall_f = place(origin: [-px - off, 0, wz], z: [0, 0, 1], x: [0, 1, 0])
+  joint left_wall_j = fixed(left_wall_f, left_wall.seat, same_way: true)
+  frame back_wall_f = place(origin: [285 - back_wall.length / 2, py + off, wz], z: [0, 0, 1], x: [1, 0, 0])
+  joint back_wall_j = fixed(back_wall_f, back_wall.seat, same_way: true)
+  frame right_wall_f = place(origin: [px + off, 172 - right_wall.length / 2, wz], z: [0, 0, 1], x: [0, 1, 0])
+  joint right_wall_j = fixed(right_wall_f, right_wall.seat, same_way: true)
+  frame foot_0_f = place(origin: [-230, -py, 0], z: [0, 0, 1], x: [0, -1, 0])
+  joint foot_0_j = fixed(foot_0_f, feet[0].seat, same_way: true)
+  frame foot_1_f = place(origin: [110, -py, 0], z: [0, 0, 1], x: [0, -1, 0])
+  joint foot_1_j = fixed(foot_1_f, feet[1].seat, same_way: true)
+  frame foot_2_f = place(origin: [240, -py, 0], z: [0, 0, 1], x: [0, -1, 0])
+  joint foot_2_j = fixed(foot_2_f, feet[2].seat, same_way: true)
+  frame foot_3_f = place(origin: [-px, -70, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  joint foot_3_j = fixed(foot_3_f, feet[3].seat, same_way: true)
+  frame foot_4_f = place(origin: [-px, 120, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  joint foot_4_j = fixed(foot_4_f, feet[4].seat, same_way: true)
+  frame foot_5_f = place(origin: [px, -110, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint foot_5_j = fixed(foot_5_f, feet[5].seat, same_way: true)
+  frame foot_6_f = place(origin: [px, 60, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint foot_6_j = fixed(foot_6_f, feet[6].seat, same_way: true)
+  frame foot_7_f = place(origin: [-230, py, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint foot_7_j = fixed(foot_7_f, feet[7].seat, same_way: true)
+  frame foot_8_f = place(origin: [20, py, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint foot_8_j = fixed(foot_8_f, feet[8].seat, same_way: true)
+  frame foot_9_f = place(origin: [230, py, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint foot_9_j = fixed(foot_9_f, feet[9].seat, same_way: true)
+
+  // Screen on the table behind the plate
+  frame screen_f = place(origin: [cx + q * 280, cy + q * 280, -plate.thick], z: [0, 0, 1], x: [q, -q, 0])
+  joint screen_j = fixed(screen_f, screen.seat, same_way: true)
+  check no_collisions(sweep: [])
+}

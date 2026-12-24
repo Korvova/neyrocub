@@ -1,0 +1,21 @@
+partdown 2
+part "Пульт" {
+  material "PETG"
+  color "#e8e4da"
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+  // Key, stop button and lamps stay outside the hood.
+  sketch side on yz(-70) { body = polygon([[0, -10], [0, 0], [-16, 0], [-46, -4], [-46, -30], [0, -30]]) }
+  body = extrude(side, 140)
+  sketch hollow_side on yz(67) { hollow = polygon([[-3, -31], [-3, -3], [-15, -3], [-43, -7], [-43, -31]]) }
+  hollow = cut(hollow_side, depth: 134)
+  frame stop_seat = place(origin: [-45, -31, -2], z: [0, -0.1322, 0.9912], x: [1, 0, 0])
+  frame key_seat = place(origin: [0, -31, -2], z: [0, -0.1322, 0.9912], x: [1, 0, 0])
+  frame lamp_a = place(origin: [30, -31, -2], z: [0, -0.1322, 0.9912], x: [1, 0, 0])
+  frame lamp_b = place(origin: [50, -31, -2], z: [0, -0.1322, 0.9912], x: [1, 0, 0])
+  frame reset_seat = place(origin: [62, -31, -2], z: [0, -0.1322, 0.9912], x: [1, 0, 0])
+  // Wires pass through the back wall, under the plate.
+  sketch wires_side on xz(4) { wires = circle(d: 12, center: [-55, -20]) }
+  wires = cut(wires_side, depth: 5)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

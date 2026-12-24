@@ -1,0 +1,11 @@
+partdown 2
+part "Ручка крышки" {
+  material "304 stainless"
+  color "#d4d7db"
+  bought
+  designation "Ручка-скоба 120 мм, под винты M4"
+  grip = tube(along: [[-60, -447, 60], [-60, -475, 60], [60, -475, 60], [60, -447, 60]], d: 10, bend: 10)
+  frame ends = place(origin: [0, -447, 60], z: [0, 1, 0], x: [1, 0, 0])
+  end_taps = hole(ends, at: [[-60, 0], [60, 0]], thread: "M4", depth: 14)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

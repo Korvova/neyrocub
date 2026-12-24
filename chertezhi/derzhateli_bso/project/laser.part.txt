@@ -1,0 +1,16 @@
+partdown 2
+part "Лазер 532 нм" {
+  // rough: the person's laser is not measured yet, only its diameter matters to the holder
+  material "6061-T6"
+  color "#8b939c"
+  bought
+  designation "Зелёный лазер 532 нм, не больше 5 мВт, с ИК-фильтром, трубка Ø{d} мм (померь свой)"
+  param d: length = 14 in 8..24 "Диаметр лазера"
+  param long: length = 100 in 40..180 "Длина лазера"
+  sketch plan on yz { tube = circle(d: d) }
+  body = extrude(plan, long, down: true)
+  sketch eye_plan on body.right { eye = circle(d: 4) }
+  eye = cut(eye_plan, depth: 2)
+  rim = chamfer(edges(body.right, body.sides), 0.6)
+  frame tip = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 2
+part "Экран от фотопринтера" {
+  material "Glass" (density: 0.00251 g/mm3)
+  color "#1c2230"
+  bought
+  designation "Монохромный ЖК 10,1 дюйма 16K от фотополимерного принтера"
+  param width: length = 143 in 100..150 "Ширина"
+  param height: length = 240 in 150..260 "Высота"
+  // rough: size of a common 10.1 inch panel, check yours
+  sketch side on yz(-1.2) { panel = rect(width, height, center: [0, height / 2]) }
+  panel = extrude(side, 2.4)
+  // Shows the area that works here: words left, weights right.
+  sketch words_side on yz(1.2) { words = rect(25, 36, center: [-12.5, 53]) }
+  words = extrude(words_side, 0.05)
+  sketch weights_side on yz(1.2) { weights = rect(25, 36, center: [12.5, 53]) }
+  weights = extrude(weights_side, 0.08)
+  color words "#3fd07a"
+  color weights "#8a97a8"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

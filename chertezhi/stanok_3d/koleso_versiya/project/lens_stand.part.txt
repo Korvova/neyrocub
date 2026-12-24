@@ -1,0 +1,23 @@
+partdown 2
+part "Стойка линзы" {
+  material "PETG"
+  color "#4b535e"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  or made by machine, material "6061-T6"
+  param beam: length = 65 in 60..80 "Высота луча"
+  sketch foot_plan on xy {
+    foot = rect(34, 122, corner: 10)
+    s0 = slot(from: [-6, -50], to: [6, -50], width: 6.6)
+    s1 = slot(from: [-6, 50], to: [6, 50], width: 6.6)
+    outline = foot - s0 - s1
+  }
+  foot = extrude(foot_plan, 8)
+  // The ring holds the lens against an inner lip.
+  sketch ring_side on yz(-10) { body = circle(d: 90, center: [0, beam]) + polygon([[-38, 0], [38, 0], [30, beam - 34], [-30, beam - 34]]) - circle(d: 73, center: [0, beam]) }
+  ring = extrude(ring_side, 20)
+  sketch seat_side on yz(10) { pocket = circle(d: 75.4, center: [0, beam]) }
+  pocket = cut(seat_side, depth: 17)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame bore = place(origin: [0, 0, beam], z: [0, 0, 1])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "Линза" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#bfe3ea"
+  bought
+  param d: length = 25 in 8..30 "Диаметр линзы"
+  param edge: length = 3 in 1..6 "Толщина края"
+  param focus: length = 100 in -50..300 "Фокус (минус: рассеивающая)"
+  designation "Линза Ø{d} мм, фокус {focus} мм"
+  sketch plan on xy { disc = circle(d: d) }
+  disc = extrude(plan, edge)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

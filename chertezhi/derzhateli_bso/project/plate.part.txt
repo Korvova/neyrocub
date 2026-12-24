@@ -1,0 +1,22 @@
+partdown 2
+part "Плита" {
+  // The heavy base. It also holds the layout sizes that every other file reads.
+  // rough: the person's real tile or metal plate is unknown, only its smallest size matters
+  material "Granite" (density: 0.0027 g/mm3)
+  color "#c9c6bf"
+  bought
+  designation "Ровная плита из камня или металла, не меньше {width} × {depth} мм, толщина от {thick} мм"
+  param width: length = 600 in 590..900 "Длина плиты"
+  param depth: length = 400 in 390..900 "Ширина плиты"
+  param thick: length = 10 in 8..40 "Толщина плиты"
+  param beam_h: length = 40 in 38..50 "Высота луча над плитой"
+  // why: with the mirrors on both sides of the diagonal both light paths are equal by symmetry
+  param reach: length = 380 in 370..390 "От зеркала до кристалла"
+  param cross: angle = 6 in 5.5..6.5 "Угол между лучами"
+  let sm = reach * sin(cross / 2) * sqrt(2)
+  let dx = reach * (cos(cross / 2) + sin(cross / 2)) / sqrt(2)
+  let path_one = sm + reach
+  sketch plan on xy { outline = rect(width, depth, corner: 3) }
+  slab = extrude(plan, thick, down: true)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

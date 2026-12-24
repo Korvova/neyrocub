@@ -1,0 +1,22 @@
+partdown 2
+part "Полка электроники" {
+  material "PETG"
+  color "#4b535e"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  or made by machine, material "6061-T6"
+  sketch foot_plan on xy {
+    foot = rect(300, 64, corner: 6)
+    s0 = slot(from: [-142, -3], to: [-142, 3], width: 6.6)
+    s1 = slot(from: [142, -3], to: [142, 3], width: 6.6)
+    outline = foot - s0 - s1
+  }
+  foot = extrude(foot_plan, 8)
+  // Posts lift the boards for air.
+  sketch posts_plan on foot.top { posts = repeat(circle(d: 6), at: [[-126, -23], [-126, 23], [-54, -23], [-54, 23], [-34, -24.5], [-34, 24.5], [24, -24.5], [24, 24.5], [58, -23], [58, 23], [126, -23], [126, 23]]) }
+  posts = extrude(posts_plan, 6)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame brain_seat = place(origin: [4, 0, 14], z: [0, 0, 1])
+  frame screen_seat = place(origin: [-90, 0, 14], z: [0, 0, 1])
+  frame drive_seat = place(origin: [92, 0, 14], z: [0, 0, 1])
+}

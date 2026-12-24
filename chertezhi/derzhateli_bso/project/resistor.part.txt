@@ -1,0 +1,13 @@
+partdown 2
+part "Резистор" {
+  // why: one in each lead right at the supply, so both leads and both sides of the crystal are limited, whichever pole is grounded.
+  // 50 + 50 keeps the 100 MOhm total, and with it the voltage on the lit crystal.
+  // rough: stand-in for a 26 mm high-voltage resistor
+  material "Ceramic" (density: 0.0025 g/mm3)
+  color "#3b6ea5"
+  bought
+  designation "Высоковольтный резистор 50 МОм, от 10 кВ, корпус до 8 × 30 мм"
+  sketch plan on xz { body = circle(d: 7) }
+  body = extrude(plan, 26, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

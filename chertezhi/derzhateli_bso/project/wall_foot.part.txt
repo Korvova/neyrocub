@@ -1,0 +1,24 @@
+partdown 2
+part "Лапка стенки" {
+  // Stands on the table outside the plate. x points away from the plate, and x = 0 is the plate's edge.
+  use plate = part("plate.part")
+  use wall = part("wall.part")
+  material "PETG"
+  color "#4b5461"
+  made by print(walls: 3, infill: 25)
+  param wide: length = 20 in 15..40 "Ширина лапки"
+  let t = plate.thick
+  let gap = wall.card_t + 0.3
+  // why: the tongue lies over the plate, so the wall can't fall inward onto the light path; 4 mm is left for a mat
+  sketch side on xz {
+    base = rect(49, 3, center: [25.5, 1.5 - t])
+    inner = rect(3, t + 14, center: [2.5, 7 - t / 2])
+    outer = polygon([[4 + gap, -t], [8 + gap, -t], [7 + gap, 14], [4 + gap, 14]])
+    brace = polygon([[6 + gap, 1 - t], [30, 1 - t], [6 + gap, 9]])
+    tongue = polygon([[-12, 4], [3, 4], [3, 10], [-12, 7]])
+    outline = base + inner + outer + brace + tongue
+  }
+  body = extrude(side, wide, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, 0])
+}

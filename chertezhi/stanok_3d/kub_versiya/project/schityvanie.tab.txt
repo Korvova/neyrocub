@@ -1,0 +1,134 @@
+{
+ "title": "Считывание",
+ "about": "Как куб отвечает на слово",
+ "show": "model",
+ "format": "3.154",
+ "headline": "Светит только слово",
+ "note": "Весь свет зелёный. Оранжевым показан ответ куба.",
+ "look": [
+  0.55,
+  -1,
+  1.1
+ ],
+ "hide": [
+  "hood_back",
+  "hood_top",
+  "hood_front",
+  "hood_left",
+  "hood_right",
+  "corner_a",
+  "corner_b",
+  "hood_handle",
+  "magnet_a",
+  "door_key",
+  "leaf_a",
+  "leaf_b",
+  "hood_bar_out",
+  "hood_bar_in",
+  "corner_c",
+  "corner_d",
+  "front_plate",
+  "hood_latch",
+  "front_screw_0",
+  "front_screw_1",
+  "front_screw_2",
+  "front_screw_3",
+  "hood_bolt_0",
+  "hood_bolt_1",
+  "hood_bolt_2",
+  "hood_bolt_3",
+  "hood_bolt_4",
+  "hood_bolt_5",
+  "hood_bolt_6",
+  "hood_nut_0",
+  "hood_nut_1",
+  "hood_nut_2",
+  "hood_nut_3",
+  "hood_nut_4",
+  "hood_nut_5",
+  "hood_nut_6"
+ ],
+ "faint": [
+  "screen_stand",
+  "col_stand",
+  "l1_stand",
+  "cube_clamp",
+  "word_stand",
+  "cube",
+  "diffuser"
+ ],
+ "let": {
+  "shutter_turn": "70"
+ },
+ "rows": [
+  {
+   "name": "Свет слова",
+   "value": "в куб сбоку",
+   "parts": [
+    "word_mirror"
+   ],
+   "color": "green",
+   "label": true
+  },
+  {
+   "name": "Куб",
+   "value": "светит ответом",
+   "parts": [
+    "cube"
+   ],
+   "color": "#f2a51e",
+   "label": true
+  },
+  {
+   "name": "Камера",
+   "value": "ловит ответ",
+   "parts": [
+    "camera"
+   ],
+   "color": "blue",
+   "label": true
+  }
+ ],
+ "flows": [
+  {
+   "path": [
+    "if(t < 0.4, -166 - 325 * t, if(t < 0.8, -296, -296 + 90 * (t - 0.8)))",
+    "if(t < 0.4, 130, if(t < 0.8, 130 - 325 * (t - 0.4), 0))",
+    "65 + 3 * (u - 0.5)"
+   ],
+   "lines": 4,
+   "speed": 150,
+   "color": "#25c463"
+  },
+  {
+   "path": [
+    "-251 + 175 * t",
+    "min(1, t * 175 / 150) * (mod(floor(u * 23.99), 6) - 2.5) * 9.6",
+    "65 + min(1, t * 175 / 150) * (floor(floor(u * 23.99) / 6) - 1.5) * 11"
+   ],
+   "lines": 24,
+   "speed": 150,
+   "color": "#25c463"
+  },
+  {
+   "path": [
+    "if(t < 0.6, -76 + (88.5 + (-22 + 4.6 * mod(floor(u * 14.99), 5))) * t / 0.6, (-22 + 4.6 * mod(floor(u * 14.99), 5)) + 12.5)",
+    "if(t < 0.6, (-22 + 4.6 * mod(floor(u * 14.99), 5)), (-22 + 4.6 * mod(floor(u * 14.99), 5)) + (24 - (-22 + 4.6 * mod(floor(u * 14.99), 5))) * (t - 0.6) / 0.4)",
+    "65 + (floor(floor(u * 14.99) / 5) - 1) * 13"
+   ],
+   "lines": 15,
+   "speed": 150,
+   "color": "#25c463"
+  },
+  {
+   "path": [
+    "if(t < 0.4, 225 * t, 90 + 220 * (t - 0.4))",
+    "if(t < 0.4, (3 + 4.6 * mod(floor(u * 14.99), 5)), (3 + 4.6 * mod(floor(u * 14.99), 5)) + (12.5 - (3 + 4.6 * mod(floor(u * 14.99), 5))) * (t - 0.4) * 220 / 150)",
+    "65 + (floor(floor(u * 14.99) / 5) - 1) * 13 * if(t < 0.4, 1, 1 - (t - 0.4) * 220 / 150)"
+   ],
+   "lines": 15,
+   "speed": 150,
+   "color": "#ff9a1f"
+  }
+ ]
+}

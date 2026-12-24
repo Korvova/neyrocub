@@ -1,0 +1,36 @@
+partdown 2
+part "Держатель серво" {
+  // Drawn in the axes of the shutter stand, on top of its foot. The servo goes in from the front, its ears lie on the two posts.
+  use plate = part("plate.part")
+  use servo = part("servo.part")
+  material "PETG"
+  color "#4b5461"
+  made by print(walls: 4, infill: 30)
+  let h = plate.beam_h
+  let face = -22.5
+  sketch base_plan on xy(5) {
+    pad = rect(41, 36, center: [16.5, -36.5], corner: 2)
+    ear = rect(11, 16, center: [31.5, -14], corner: 2)
+    outline = pad + ear
+  }
+  base = extrude(base_plan, 4)
+  // why: open at the top, so nothing has to be printed over air
+  sketch post_plan on xz(-face) {
+    posts = rect(41, h + 7 - 5, center: [16.5, (h + 12) / 2]) - rect(23.8, 30, center: [16.4, h - 6.7 + 15])
+  }
+  posts = extrude(post_plan, 4, down: true)
+  let rib = [[-46, 7], [face + 1, 7], [face + 1, h - 8]]
+  sketch rib_a_plan on yz(-2.2) { rib = polygon(rib) }
+  rib_a = extrude(rib_a_plan, 3.5, both: true)
+  sketch rib_b_plan on yz(35.2) { rib = polygon(rib) }
+  rib_b = extrude(rib_b_plan, 3.5, both: true)
+  // why: slots, because servos differ in height and the finger must reach under the flag without touching the wall
+  sketch slot_plan on base.end { slots = slot(from: [32, -13], to: [32, -9], width: 3.4) + slot(from: [16, -49], to: [16, -45], width: 3.4) }
+  slots = cut(slot_plan, depth: 4)
+  frame servo_f = place(origin: [11, face, h], z: [0, 1, 0], x: [1, 0, 0])
+  pilots = hole(servo_f, at: [[-8.4, 0], [19.2, 0]], d: 1.6)
+  frame screw_b = place(origin: [16, -47, 9], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_a = place(origin: [32, -11, 9], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(base.start, at: [0, 0])
+}

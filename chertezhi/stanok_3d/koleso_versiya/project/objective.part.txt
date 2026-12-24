@@ -1,0 +1,13 @@
+partdown 2
+part "Микрообъектив 40×" {
+  material "360 brass"
+  mass 95 g
+  color "#d9dbde"
+  bought
+  designation "Микрообъектив 40×, 0,65, резьба RMS"
+  // Squeezes the thin beam to a point, after which it spreads.
+  sketch half on xz { half = polygon([[-16, 4], [-16, 12], [6, 12], [7.5, 9], [10, 4], [10, 2], [-10, 2]]) }
+  body = revolve(half, axis: x)
+  color body.sides "#d9dbde"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

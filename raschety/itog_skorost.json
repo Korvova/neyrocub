@@ -1,0 +1,12 @@
+{
+ "povorot_60_grad_s": 0.38,
+ "koleso_96_mest_s": 36.91,
+ "zerkalce_galvo_96_mest_s": 0.05,
+ "zerkalce_MEMS_96_mest_s": 0.29,
+ "LCD60+kamera120_na_vspyshku_ms": 25.0,
+ "LCD60_kamera120_96_vspyshek_s": 2.4,
+ "DMD_kamera1000_96_vspyshek_s": 0.11,
+ "ugol_luchа_pole_50mm_f150_grad": 9.5,
+ "mest_na_grani_50mm": 88,
+ "mest_na_grani_100mm": 391
+}

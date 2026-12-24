@@ -1,0 +1,18 @@
+partdown 2
+part "Мотор подъёма" {
+  material "Steel" (density: 0.007 g/mm3)
+  mass 280 g
+  color "#2a2d32"
+  bought
+  designation "Шаговый мотор NEMA17, 38 мм, с винтом T8×2, 160 мм"
+  // rough: the usual NEMA17 outline
+  sketch plan on xy { body = rect(42, 42, corner: 4) }
+  body = extrude(plan, 38, down: true)
+  sketch collar_plan on xy { collar = circle(d: 22) }
+  collar = extrude(collar_plan, 2)
+  // The screw is one piece with the motor.
+  sketch screw_plan on xy { screw = circle(d: 8) }
+  screw = extrude(screw_plan, 167)
+  color screw.sides "#c7a24b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

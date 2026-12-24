@@ -1,0 +1,12 @@
+partdown 2
+part "Гайка M4" {
+  material "304 stainless"
+  color "#d4d7db"
+  bought
+  designation "Самоконтрящаяся гайка M4 с широкой шайбой"
+  sketch plan on xy { washer = circle(d: 12) - circle(d: 4.2) }
+  washer = extrude(plan, 1)
+  sketch nut_plan on xy(1) { nut = ngon(6, across: 7) - circle(d: 4.2) }
+  nut = extrude(nut_plan, 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

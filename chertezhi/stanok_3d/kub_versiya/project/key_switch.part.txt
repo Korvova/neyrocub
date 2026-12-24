@@ -1,0 +1,13 @@
+partdown 2
+part "Ключ лазера" {
+  material "1018 steel"
+  mass 30 g
+  color "#c4c8cd"
+  bought
+  designation "Замок-выключатель 16 мм, ключ вынимается только в положении «выключено»"
+  sketch plan on xy { ring = circle(d: 20) }
+  ring = extrude(plan, 4)
+  sketch key_plan on ring.top { key = rect(3, 12) }
+  key = extrude(key_plan, 14)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

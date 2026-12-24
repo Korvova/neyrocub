@@ -1,0 +1,26 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T09:30:00Z"
+ },
+ "title": "Сигорий: станок для умного куба",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Test portal",
+   "about": "Не гнётся ли подъёмник под колесом"
+  }
+ ],
+ "safetyCheck": {
+  "risks": [
+   "injury"
+  ],
+  "outcome": "done",
+  "at": "2026-12-24T09:12:53.247Z"
+ }
+}

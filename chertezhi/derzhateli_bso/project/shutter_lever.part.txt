@@ -1,0 +1,22 @@
+partdown 2
+part "Рычажок шторки" {
+  // The servo's own horn lies in the groove. The finger goes under the arm of the flag. -x is toward the beam, +y is down.
+  material "PETG"
+  color "#c9483a"
+  made by print(walls: 4, infill: 100)
+  sketch plan on xy {
+    arm = slot(from: [0, 0], to: [-19, 0], width: 12)
+    toe = circle(d: 8, center: [-16, 9.2])
+    web = polygon([[-24, 1], [-9, 3], [-12, 9.2], [-20, 9.2]])
+    outline = arm + toe + web - circle(d: 7.6)
+  }
+  plate = extrude(plan, 4)
+  sketch groove_plan on plate.start { groove = rect(18, 6.4, center: [-8, 0]) }
+  groove = cut(groove_plan, depth: 1.7)
+  // For two of the servo's own small screws, through the holes in the horn.
+  pilots = hole(plate.end, at: [[-9, 0], [-14, 0]], d: 1.6)
+  sketch finger_plan on plate.end { finger = circle(d: 5, center: [-16, 9.2]) }
+  finger = extrude(finger_plan, 6)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.start, at: [0, 0])
+}

@@ -1,0 +1,30 @@
+partdown 2
+part "Рамка экрана" {
+  material "PETG"
+  color "#4b535e"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  or made by machine, material "6061-T6"
+  param beam: length = 65 in 60..80 "Высота луча"
+  sketch foot_plan on xy {
+    foot = rect(48, 34, center: [0, 80], corner: 6) + rect(48, 34, center: [0, -80], corner: 6)
+    s0 = slot(from: [-18, -80], to: [-12, -80], width: 6.6)
+    s1 = slot(from: [-18, 80], to: [-12, 80], width: 6.6)
+    s2 = slot(from: [12, -80], to: [18, -80], width: 6.6)
+    s3 = slot(from: [12, 80], to: [18, 80], width: 6.6)
+    outline = foot - s0 - s1 - s2 - s3
+  }
+  foot = extrude(foot_plan, 8)
+  sketch wall_side on yz(-7) { wall = rect(156, 200, center: [0, 100]) }
+  wall = extrude(wall_side, 14)
+  // The bare panel slides in from above.
+  sketch slit_plan on xy(212) { slit = rect(3, 144) }
+  slit = cut(slit_plan, depth: 200)
+  // Only this window is lit: words on one half, weights on the other.
+  sketch window_side on yz { window = rect(56, 42, center: [0, beam], corner: 2) }
+  window = cut(window_side)
+  sketch relief_side on yz { relief = rect(112, 74, center: [0, 146], corner: 8) }
+  relief = cut(relief_side)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame slot_floor = place(origin: [0, 0, 12], z: [0, 0, 1])
+}

@@ -1,0 +1,29 @@
+partdown 2
+part "Портал подъёма" {
+  material "PETG"
+  color "#4b535e"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  or made by machine, material "6061-T6"
+  // Two legs let the light through between them.
+  sketch foot_plan on xy {
+    feet = rect(72, 40, center: [12.5, 78], corner: 6) + rect(72, 40, center: [12.5, -78], corner: 6)
+    s0 = slot(from: [-14, -81], to: [-14, -75], width: 6.6)
+    s1 = slot(from: [-14, 75], to: [-14, 81], width: 6.6)
+    s2 = slot(from: [39, -81], to: [39, -75], width: 6.6)
+    s3 = slot(from: [39, 75], to: [39, 81], width: 6.6)
+    outline = feet - s0 - s1 - s2 - s3
+  }
+  feet = extrude(foot_plan, 8)
+  sketch gate_side on yz { gate = rect(168, 212, center: [0, 106], corner: 4) - rect(116, 197, center: [0, 96.5]) }
+  gate = extrude(gate_side, 25)
+  // The lift motor hangs under this shelf, below the light.
+  sketch shelf_plan on xy(40) { shelf = rect(42, 118, center: [11, 0]) - circle(d: 23, center: [11, 36]) - repeat(circle(d: 3.4, center: [11, 36]), at: grid(center: [0, 0], count: [2, 2], step: [31, 31])) }
+  shelf = extrude(shelf_plan, 5)
+  // Upper support of the lead screw.
+  top_bearing = hole(gate.top, at: [11, 36], d: 8.3)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame rails = place(origin: [25, 0, 146], z: [1, 0, 0], x: [0, 0, 1])
+  frame lift_motor = place(origin: [11, 36, 40], z: [0, 0, 1])
+  frame lift_axis = place(origin: [38, 0, 140], z: [0, 0, 1], x: [1, 0, 0])
+}

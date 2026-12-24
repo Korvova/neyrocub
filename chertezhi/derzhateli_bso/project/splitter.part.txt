@@ -1,0 +1,16 @@
+partdown 2
+part "Кубик-делитель 50/50" {
+  use core = part("core.part")
+  let size = core.cube
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#a9d6e6"
+  bought
+  designation "Делительный кубик 50/50 неполяризационный, 532 нм, {size} мм"
+  sketch plan on xy { outline = rect(size, size) }
+  body = extrude(plan, size, both: true)
+  // The hairline marks the glued diagonal where the light splits.
+  sketch line_plan on body.top { line = stroke([[-size / 2 + 0.6, -size / 2 + 0.6], [size / 2 - 0.6, size / 2 - 0.6]], width: 0.4) }
+  line = cut(line_plan, depth: 0.2)
+  color line.floor "#2f6f86"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

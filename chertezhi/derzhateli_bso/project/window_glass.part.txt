@@ -1,0 +1,11 @@
+partdown 2
+part "Стекло окошка" {
+  // Cut from an ordinary 26 x 76 x 1 mm microscope slide, three pieces from each.
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#cfeaf2"
+  made by cut
+  param height: length = 20 in 19..20.3 "Высота стёклышка"
+  sketch plan on xy { outline = rect(26, height) }
+  body = extrude(plan, 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

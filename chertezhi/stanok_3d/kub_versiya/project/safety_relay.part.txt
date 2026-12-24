@@ -1,0 +1,15 @@
+partdown 2
+part "Реле безопасности" {
+  material "ABS"
+  mass 210 g
+  color "#e3c11d"
+  bought
+  designation "Реле безопасности 24 В, 2 контакта, ручной сброс, ток выше тока лазера"
+  // rough: usual 22.5 mm module. One contact cuts the laser, the other the shutter.
+  sketch plan on xy { body = rect(22.5, 100, corner: 1.5) }
+  body = extrude(plan, 114)
+  sketch lamps_plan on body.top { lamps = repeat(circle(d: 4), at: [[0, -12], [0, 0], [0, 12]]) }
+  lamps = extrude(lamps_plan, 1)
+  color lamps "#3c9a5b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

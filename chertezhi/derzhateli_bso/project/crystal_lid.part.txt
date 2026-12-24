@@ -1,0 +1,43 @@
+partdown 2
+part "Крышка кристалла" {
+  // Orange means that voltage is under it. Prints upside down, on its flat top.
+  use box = part("crystal_box.part")
+  use crystal = part("crystal.part")
+  material "PETG"
+  color "#e07b2c"
+  made by print(walls: 5, infill: 60)
+  let inner = 2 * box.half + 0.6
+  let s = crystal.size
+  sketch plan on xy { outline = rect(inner + 6, inner + 6, corner: 6) }
+  cap = extrude(plan, 4)
+  // why: the skirt and the ribs make a long way round for a spark
+  sketch skirt_plan on cap.bottom { skirt = rect(inner + 6, inner + 6, corner: 6) - rect(inner, inner, corner: 3.3) }
+  skirt = extrude(skirt_plan, 10)
+  sketch plug_plan on cap.bottom {
+    middle = rect(s, s)
+    sides = repeat(rect(3.4, 6.6), at: [[-7.4, 0], [7.4, 0]])
+  }
+  plug = extrude(plug_plan, 10)
+  // Fills the wire channels above the wires.
+  sketch rib_plan on xy(0.5) {
+    right = stroke([[19, 15], [19, 9.5], [12, 0], [7.5, 0]], width: 3.7)
+    room = rect(7.4, 7.4, center: [19, 15])
+    outline = right + room + mirror(right + room, across: y)
+  }
+  ribs = extrude(rib_plan, 10.5, down: true)
+  // High-voltage sign, sunk into the face that lies on the printer bed. A black marker fills it.
+  sketch sign_plan on cap.top {
+    outer = polygon([[-27, -19], [27, -19], [0, 27.8]], corner: 3)
+    inner = polygon([[-21.8, -16], [21.8, -16], [0, 21.8]], corner: 1.5)
+    bolt = polygon([[2.5, 11], [-6, -1.5], [-0.8, -1.5], [-3, -13], [6, 2], [1, 2], [5.5, 11]])
+    sign = outer - inner + bolt
+  }
+  sign = cut(sign_plan, depth: 0.6)
+  color sign.floor "#15171a"
+  frame front_f = place(origin: [0, -inner / 2 - 3, -5], z: [0, -1, 0], x: [1, 0, 0])
+  frame back_f = place(origin: [0, inner / 2 + 3, -5], z: [0, 1, 0], x: [1, 0, 0])
+  screw_front = hole(front_f, at: [0, 0], d: 4.6, depth: 3.2)
+  screw_back = hole(back_f, at: [0, 0], d: 4.6, depth: 3.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(cap.top, at: [0, 0])
+}

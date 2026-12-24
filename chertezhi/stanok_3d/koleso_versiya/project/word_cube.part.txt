@@ -1,0 +1,11 @@
+partdown 2
+part "Кубик слов 10 мм" {
+  material "PMMA" (density: 0.00119 g/mm3)
+  color "#e2641c"
+  made by cast then grind
+  // Turns meaning back into words.
+  sketch plan on xy { cube = rect(10, 10) }
+  cube = extrude(plan, 10)
+  edge_break = chamfer(edges(cube, vertical), 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Защёлка крышки" {
+  material "304 stainless"
+  mass 60 g
+  color "#d4d7db"
+  bought
+  designation "Натяжная защёлка с ответным крючком, под винты M4"
+  // Pulls the hood down on its seal.
+  sketch side on yz(-16) { body = polygon([[-447, 16], [-459, 16], [-459, 40], [-447, 40]]) }
+  body = extrude(side, 32)
+  frame taps_at = place(origin: [0, -447, 28], z: [0, 1, 0], x: [1, 0, 0])
+  taps = hole(taps_at, at: [[-10, 0], [10, 0]], thread: "M4", depth: 11)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

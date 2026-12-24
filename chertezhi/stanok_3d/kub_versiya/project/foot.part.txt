@@ -1,0 +1,11 @@
+partdown 2
+part "Резиновая ножка" {
+  material "Rubber" (density: 0.00115 g/mm3)
+  color "#2b2c2e"
+  bought
+  designation "Виброножка 30×20 мм, M5"
+  // Soft feet take up shakes from the table.
+  sketch side on xz { half = polygon([[0, 0], [15, 0], [13, -20], [0, -20]]) }
+  body = revolve(side, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

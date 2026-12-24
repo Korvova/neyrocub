@@ -1,0 +1,13 @@
+partdown 2
+part "Петля: половина на крышке" {
+  material "304 stainless"
+  color "#8f969f"
+  bought
+  designation ""
+  // rough: comes with the hinge
+  sketch leaf_side on xz(-3) { leaf = rect(60, 25, center: [0, 17.5], corner: 2) + rect(19.6, 7, center: [0, 4.5]) - circle(d: 4.4, center: [-22, 17]) - circle(d: 4.4, center: [22, 17]) }
+  leaf = extrude(leaf_side, 2)
+  sketch knuckle_side on yz(-9.8) { knuckle = circle(d: 6, center: [4, 1]) }
+  knuckle = extrude(knuckle_side, 19.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,19 @@
+partdown 2
+part "Камера с объективом 50 мм" {
+  material "6061-T6"
+  mass 330 g
+  color "#23272d"
+  bought
+  designation "Камера 1 дюйм (IMX283) и объектив C-mount 50 мм f/1,4, светофильтр 532 нм"
+  // rough: usual outline of such a camera and lens
+  sketch half on xz { half = polygon([[0, 21], [4, 21], [4, 23], [46, 23], [46, 16], [56, 16], [56, 0], [3, 0], [3, 18.5], [0, 18.5]]) }
+  barrel = revolve(half, axis: x)
+  sketch body_side on yz(55) { body = rect(44, 44, corner: 3) }
+  body = extrude(body_side, 30)
+  sketch glass_side on yz(3) { glass = circle(d: 38) }
+  glass = extrude(glass_side, 1.5, down: true)
+  color glass "#4fae6d"
+  sketch fins_side on yz(85) { fins = repeat(rect(2.5, 40), at: row(from: [-15, 0], to: [15, 0], count: 5)) }
+  fins = extrude(fins_side, 8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

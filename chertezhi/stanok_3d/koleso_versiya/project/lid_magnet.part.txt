@@ -1,0 +1,12 @@
+partdown 2
+part "Магнит крышки" {
+  material "ABS"
+  mass 8 g
+  color "#c8452f"
+  bought
+  designation ""
+  // Tells the switch that the hood is down.
+  sketch plan on xy(19) { body = rect(28, 11, center: [0, -437.5], corner: 1) }
+  body = extrude(plan, 15)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

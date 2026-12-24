@@ -1,0 +1,18 @@
+partdown 2
+part "Плата экрана" {
+  material "FR4" (density: 0.00185 g/mm3)
+  mass 60 g
+  color "#234a8c"
+  bought
+  designation "Плата HDMI для ЖК-панели 10,1 дюйма"
+  // rough: a typical board of this kind
+  sketch plan on xy { board = rect(76, 54, corner: 2) }
+  board = extrude(plan, 1.6)
+  sketch chips_plan on board.top { chips = rect(22, 22, center: [-10, 6]) + rect(12, 16, center: [22, 8]) }
+  chips = extrude(chips_plan, 9)
+  color chips "#24272b"
+  sketch plugs_plan on board.top { plugs = rect(60, 8, center: [0, -21]) }
+  plugs = extrude(plugs_plan, 11)
+  color plugs "#3c9a5b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

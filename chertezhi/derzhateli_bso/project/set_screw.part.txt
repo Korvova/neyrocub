@@ -1,0 +1,17 @@
+partdown 2
+part "Винт M3 держателя лазера" {
+  use holder = part("laser_holder.part")
+  let length = holder.screw
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "Винт M3 × {length} мм, головка под шестигранник"
+  // The tip stands at zero and touches the laser.
+  sketch rod_plan on xy { rod = circle(d: 3) }
+  rod = extrude(rod_plan, length)
+  sketch head_plan on xy(length) { head = circle(d: 5.5) }
+  head = extrude(head_plan, 3)
+  sketch key_plan on head.end { key = ngon(6, across: 2.5) }
+  key = cut(key_plan, depth: 1.5)
+  frame tip = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

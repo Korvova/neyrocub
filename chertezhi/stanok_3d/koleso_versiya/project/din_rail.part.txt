@@ -1,0 +1,16 @@
+partdown 2
+part "Рейка для реле" {
+  material "1018 steel"
+  color "#c9ccd1"
+  made by saw
+  or made by cut
+  // Standard 35 mm rail, cut to length.
+  sketch side on yz(-65) { hat = polygon([[-17.5, 7.5], [-17.5, 6.5], [-13.5, 6.5], [-13.5, 0], [13.5, 0], [13.5, 6.5], [17.5, 6.5], [17.5, 7.5], [12.5, 7.5], [12.5, 1], [-12.5, 1], [-12.5, 7.5]]) }
+  hat = extrude(side, 130)
+  sketch slot_plan on xy(1) { holes = circle(d: 4.5, center: [-57, 0]) + circle(d: 4.5, center: [57, 0]) }
+  holes = cut(slot_plan, depth: 1)
+  frame screws = spin(place(origin: [57, 0, 1], z: [0, 0, 1], x: [1, 0, 0]), count: 2, about: z)
+  frame relay_seat = place(origin: [-18, 0, 7.5], z: [0, 0, 1])
+  frame fuse_seat = place(origin: [18, 0, 7.5], z: [0, 0, 1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

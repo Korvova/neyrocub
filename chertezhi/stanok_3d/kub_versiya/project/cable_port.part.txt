@@ -1,0 +1,13 @@
+partdown 2
+part "Кабельный ввод" {
+  material "Rubber" (density: 0.00115 g/mm3)
+  color "#1d1f22"
+  bought
+  designation "Мембранный кабельный ввод на отверстие 20 мм, чёрный"
+  // Closes tight around the cables and lets no light out.
+  sketch lip_plan on xy { lip = circle(d: 26) }
+  lip = extrude(lip_plan, 2)
+  sketch neck_plan on xy { neck = circle(d: 19.6) }
+  neck = extrude(neck_plan, 13, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

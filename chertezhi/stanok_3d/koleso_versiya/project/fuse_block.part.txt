@@ -1,0 +1,14 @@
+partdown 2
+part "Предохранители" {
+  material "ABS"
+  mass 60 g
+  color "#33373d"
+  bought
+  designation "Три клеммы с предохранителем на рейку: лазер, моторы, платы"
+  // rough: three fused terminals side by side
+  sketch plan on xy { body = rect(26, 46, corner: 1) }
+  body = extrude(plan, 48)
+  sketch gaps_plan on body.top { gaps = rect(1, 46.2, center: [-4.4, 0]) + rect(1, 46.2, center: [4.4, 0]) }
+  gaps = cut(gaps_plan, depth: 14)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

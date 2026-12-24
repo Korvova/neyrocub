@@ -1,0 +1,11 @@
+partdown 2
+part "Линза 75 мм" {
+  material "Glass" (density: 0.00251 g/mm3)
+  color "#bfe0ea"
+  bought
+  designation "Линза-ахромат 75 мм, фокус 150 мм, покрытие для 532 нм"
+  // Turns each lit dot into its own angle.
+  sketch half on xz { half = path([-7, 0], arc([-3, 37.5], center: [170.78125, 0], way: cw), line([3, 37.5]), arc([7, 0], center: [-170.78125, 0], way: cw)) }
+  lens = revolve(half, axis: x)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

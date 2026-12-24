@@ -1,0 +1,173 @@
+{
+ "pomehi_igrushka": [
+  {
+   "zeren": 8000,
+   "vesov": 1200,
+   "oshibka": 0.279,
+   "zakon": 0.387
+  },
+  {
+   "zeren": 32000,
+   "vesov": 1200,
+   "oshibka": 0.139,
+   "zakon": 0.194
+  },
+  {
+   "zeren": 32000,
+   "vesov": 9600,
+   "oshibka": 0.398,
+   "zakon": 0.548
+  },
+  {
+   "zeren": 100000,
+   "vesov": 9600,
+   "oshibka": 0.221,
+   "zakon": 0.31
+  }
+ ],
+ "zeren_NA0.3": "2.02e+12",
+ "zeren_NA0.5": "5.51e+12",
+ "rassejanie_v_kameru": "1.1e-08",
+ "kub_5sm": [
+  {
+   "sila_smoly": 10,
+   "mlrd": 0.6,
+   "zasvetov": 4000,
+   "oshibka_pomehi": 0.01,
+   "oshibka_mut": 0.03,
+   "vspyshka_s": 0.025,
+   "na_kusochek_s": 1.8
+  },
+  {
+   "sila_smoly": 10,
+   "mlrd": 1.0,
+   "zasvetov": 6666,
+   "oshibka_pomehi": 0.013,
+   "oshibka_mut": 0.05,
+   "vspyshka_s": 0.025,
+   "na_kusochek_s": 1.8
+  },
+  {
+   "sila_smoly": 10,
+   "mlrd": 3.0,
+   "zasvetov": 20000,
+   "oshibka_pomehi": 0.023,
+   "oshibka_mut": 0.151,
+   "vspyshka_s": 0.2,
+   "na_kusochek_s": 14.0
+  },
+  {
+   "sila_smoly": 10,
+   "mlrd": 6.0,
+   "zasvetov": 40000,
+   "oshibka_pomehi": 0.033,
+   "oshibka_mut": 0.302,
+   "vspyshka_s": 0.8,
+   "na_kusochek_s": 77.0
+  },
+  {
+   "sila_smoly": 10,
+   "mlrd": 30.0,
+   "zasvetov": 200000,
+   "oshibka_pomehi": 0.074,
+   "oshibka_mut": 1.509,
+   "vspyshka_s": 20.0,
+   "na_kusochek_s": 1900.0
+  },
+  {
+   "sila_smoly": 25,
+   "mlrd": 0.6,
+   "zasvetov": 4000,
+   "oshibka_pomehi": 0.01,
+   "oshibka_mut": 0.012,
+   "vspyshka_s": 0.025,
+   "na_kusochek_s": 1.8
+  },
+  {
+   "sila_smoly": 25,
+   "mlrd": 1.0,
+   "zasvetov": 6666,
+   "oshibka_pomehi": 0.013,
+   "oshibka_mut": 0.02,
+   "vspyshka_s": 0.025,
+   "na_kusochek_s": 1.8
+  },
+  {
+   "sila_smoly": 25,
+   "mlrd": 3.0,
+   "zasvetov": 20000,
+   "oshibka_pomehi": 0.023,
+   "oshibka_mut": 0.06,
+   "vspyshka_s": 0.032,
+   "na_kusochek_s": 2.3
+  },
+  {
+   "sila_smoly": 25,
+   "mlrd": 6.0,
+   "zasvetov": 40000,
+   "oshibka_pomehi": 0.033,
+   "oshibka_mut": 0.121,
+   "vspyshka_s": 0.13,
+   "na_kusochek_s": 12.0
+  },
+  {
+   "sila_smoly": 25,
+   "mlrd": 30.0,
+   "zasvetov": 200000,
+   "oshibka_pomehi": 0.074,
+   "oshibka_mut": 0.604,
+   "vspyshka_s": 3.2,
+   "na_kusochek_s": 310.0
+  },
+  {
+   "sila_smoly": 50,
+   "mlrd": 0.6,
+   "zasvetov": 4000,
+   "oshibka_pomehi": 0.01,
+   "oshibka_mut": 0.006,
+   "vspyshka_s": 0.025,
+   "na_kusochek_s": 1.8
+  },
+  {
+   "sila_smoly": 50,
+   "mlrd": 1.0,
+   "zasvetov": 6666,
+   "oshibka_pomehi": 0.013,
+   "oshibka_mut": 0.01,
+   "vspyshka_s": 0.025,
+   "na_kusochek_s": 1.8
+  },
+  {
+   "sila_smoly": 50,
+   "mlrd": 3.0,
+   "zasvetov": 20000,
+   "oshibka_pomehi": 0.023,
+   "oshibka_mut": 0.03,
+   "vspyshka_s": 0.025,
+   "na_kusochek_s": 1.8
+  },
+  {
+   "sila_smoly": 50,
+   "mlrd": 6.0,
+   "zasvetov": 40000,
+   "oshibka_pomehi": 0.033,
+   "oshibka_mut": 0.06,
+   "vspyshka_s": 0.032,
+   "na_kusochek_s": 3.1
+  },
+  {
+   "sila_smoly": 50,
+   "mlrd": 30.0,
+   "zasvetov": 200000,
+   "oshibka_pomehi": 0.074,
+   "oshibka_mut": 0.302,
+   "vspyshka_s": 0.8,
+   "na_kusochek_s": 77.0
+  }
+ ],
+ "skolko_kubov_na_30": {
+  "10": 26,
+  "25": 11,
+  "50": 6
+ }
+}

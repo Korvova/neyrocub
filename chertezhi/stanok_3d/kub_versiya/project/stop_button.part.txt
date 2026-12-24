@@ -1,0 +1,11 @@
+partdown 2
+part "Кнопка «стоп»" {
+  material "ABS"
+  mass 40 g
+  color "#d1392b"
+  bought
+  designation "Грибок «стоп» 22 мм с фиксацией, контакт с принудительным размыканием"
+  sketch half on xz { half = polygon([[0, -12], [10.8, -12], [10.8, 0], [14, 0], [14, 4], [9, 5], [9, 10], [16, 11], [16, 16], [12, 20], [0, 21]]) }
+  body = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

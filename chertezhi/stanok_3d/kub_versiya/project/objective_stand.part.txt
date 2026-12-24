@@ -1,0 +1,21 @@
+partdown 2
+part "Стойка микрообъектива" {
+  material "PETG"
+  color "#4b535e"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  or made by machine, material "6061-T6"
+  param beam: length = 65 in 60..80 "Высота луча"
+  sketch foot_plan on xy {
+    foot = rect(26, 66, center: [6, 0], corner: 8)
+    s0 = slot(from: [3, -24], to: [9, -24], width: 6.6)
+    s1 = slot(from: [3, 24], to: [9, 24], width: 6.6)
+    outline = foot - s0 - s1
+  }
+  foot = extrude(foot_plan, 8)
+  // The ring grips the objective.
+  sketch body_side on yz(-7) { body = circle(d: 38, center: [0, beam]) + polygon([[-15, 0], [15, 0], [10, beam], [-10, beam]]) - circle(d: 24.2, center: [0, beam]) }
+  body = extrude(body_side, 14)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame bore = place(origin: [0, 0, beam], z: [0, 0, 1])
+}

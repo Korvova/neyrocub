@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T09:30:00Z"
+ },
+ "title": "Сигорий: станок для умного куба",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "safetyCheck": {
+  "risks": [
+   "injury"
+  ],
+  "outcome": "done",
+  "at": "2026-12-24T09:50:59.613Z"
+ }
+}

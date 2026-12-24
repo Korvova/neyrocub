@@ -1,0 +1,29 @@
+partdown 2
+part "Подставка лазера" {
+  material "6061-T6"
+  color "#b9bec5"
+  made by machine
+  or made by cast, material "6061-T6"
+  // Lifts the laser to the common beam height and cools it.
+  sketch foot_plan on xy {
+    foot = rect(200, 50, corner: 6)
+    s0 = slot(from: [-88, -4], to: [-88, 4], width: 6.6)
+    s1 = slot(from: [88, -21], to: [88, -13], width: 6.6)
+    s2 = slot(from: [88, 13], to: [88, 21], width: 6.6)
+    outline = foot - s0 - s1 - s2
+  }
+  foot = extrude(foot_plan, 8)
+  sketch block_plan on xy { block = rect(150, 50) }
+  block = extrude(block_plan, 40)
+  // Side ears take the long screws of the two clamp bars.
+  sketch ear_plan on xy { ears = rect(14, 76, center: [-45, 0], corner: 2) + rect(14, 76, center: [45, 0], corner: 2) }
+  ears = extrude(ear_plan, 40)
+  sketch tunnel_plan on xz(25) { tunnels = repeat(rect(18, 20, center: [0, 22], corner: 3), at: row(from: [-54, 0], to: [54, 0], count: 5)) }
+  tunnels = cut(tunnel_plan)
+  clamp_taps = hole(ears.top, at: [[-45, -31], [-45, 31], [45, -31], [45, 31]], thread: "M4", depth: 20)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame clamp_a = place(origin: [-45, 0, 90], z: [0, 0, 1])
+  frame clamp_b = place(origin: [45, 0, 90], z: [0, 0, 1])
+  frame clamp_screws = axis(clamp_taps, at: ears.top)
+  frame top_seat = place(origin: [0, 0, 40], z: [0, 0, 1])
+}

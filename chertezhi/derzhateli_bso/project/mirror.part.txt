@@ -1,0 +1,12 @@
+partdown 2
+part "Зеркало" {
+  use core = part("core.part")
+  let thick = core.mirror_t
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#dfe7ec"
+  bought
+  designation "Зеркало с передним покрытием 30 × 30 × {thick} мм"
+  sketch plan on xy { outline = rect(30, 30) }
+  body = extrude(plan, thick)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

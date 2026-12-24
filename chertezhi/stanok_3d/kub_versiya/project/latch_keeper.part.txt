@@ -1,0 +1,15 @@
+partdown 2
+part "Крючок защёлки" {
+  material "304 stainless"
+  color "#d4d7db"
+  bought
+  designation ""
+  // Screwed to the front edge of the plate, comes with the latch.
+  sketch side on yz(-8) { hook = polygon([[0, -9.5], [0, -0.5], [-10, -0.5], [-10, -5.5], [-8, -5.5], [-8, -2.5], [-2, -2.5], [-2, -9.5]]) }
+  hook = extrude(side, 16)
+  sketch ear_side on xz { ears = rect(44, 9, center: [0, -5]) - circle(d: 4.5, center: [-16, -5]) - circle(d: 4.5, center: [16, -5]) }
+  ears = extrude(ear_side, 2)
+  frame screw_l = place(origin: [-16, -2, -5], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_r = place(origin: [16, -2, -5], z: [0, -1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

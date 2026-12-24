@@ -1,0 +1,221 @@
+{
+ "title": "Ход лучей",
+ "about": "Куда идёт свет при записи и при ответе",
+ "show": "model",
+ "format": "3.154",
+ "headline": "{plates.count * 16:0} мест: {plates.count:0} пластин по 16",
+ "note": "Весь свет зелёный. Цвета здесь только для понятности: зелёный несёт слово, оранжевый веса или ответ, синий боковой.",
+ "look": [
+  0.55,
+  -1,
+  0.75
+ ],
+ "hide": [
+  "hood_back",
+  "hood_top",
+  "hood_front",
+  "hood_left",
+  "hood_right",
+  "corner_a",
+  "corner_b",
+  "hood_handle",
+  "magnet_a",
+  "door_key",
+  "leaf_a",
+  "leaf_b",
+  "hood_bar_out",
+  "hood_bar_in",
+  "hood_bolt_0",
+  "hood_bolt_1",
+  "hood_bolt_2",
+  "hood_bolt_3",
+  "hood_bolt_4",
+  "hood_bolt_5",
+  "hood_bolt_6",
+  "hood_nut_0",
+  "hood_nut_1",
+  "hood_nut_2",
+  "hood_nut_3",
+  "hood_nut_4",
+  "hood_nut_5",
+  "hood_nut_6"
+ ],
+ "faint": [
+  "screen_stand",
+  "portal_stand",
+  "col_stand",
+  "l1_stand",
+  "screen",
+  "comb_stand"
+ ],
+ "let": {
+  "shutter_turn": "70",
+  "place_w": "0.000532 / 0.019 * 150",
+  "place_h": "0.000532 / 0.014 * 150",
+  "words": "floor(25 / (0.000532 / (plates.thick * 25 / 150) * 150)) * floor(36 / (sqrt(2 * 0.000532 / (1.49 * plates.thick)) * 150))"
+ },
+ "rows": [
+  {
+   "name": "Запись 0, ответ 1",
+   "slider": "mode",
+   "range": [
+    0,
+    1
+   ],
+   "start": 1,
+   "step": 1,
+   "value": "{mode:0}"
+  },
+  {
+   "name": "Какое слово горит",
+   "slider": "word",
+   "range": [
+    -25,
+    -1
+   ],
+   "start": -25,
+   "step": 1,
+   "value": "{word + 26:0} из 25",
+   "play": true
+  },
+  {
+   "name": "Какая пластина",
+   "slider": "turn",
+   "range": [
+    -180,
+    180
+   ],
+   "start": 0,
+   "step": 60,
+   "value": "{turn:0}°"
+  },
+  {
+   "name": "Высота колеса",
+   "slider": "lift",
+   "range": [
+    -17,
+    18
+   ],
+   "start": 0,
+   "step": 1,
+   "value": "{lift:0} мм"
+  },
+  {
+   "name": "Одно место",
+   "value": "{place_w:1} × {place_h:1} мм",
+   "parts": [
+    "mask_stand"
+   ]
+  },
+  {
+   "name": "Слов на место, предел",
+   "value": "{words:0}",
+   "parts": [
+    "plates"
+   ],
+   "note": "Сколько слов толщина пластины различит по углу. Смола может насытиться раньше."
+  },
+  {
+   "name": "Боковой луч",
+   "value": "второй этап",
+   "parts": [
+    "m3_mirror",
+    "m4_mirror",
+    "combiner"
+   ],
+   "note": "Нужен для чтения сдвига волны. По краю кадра полосы мельче двух пикселей, поэтому снимать 4 кадра со сдвигом зеркала."
+  }
+ ],
+ "flows": [
+  {
+   "path": [
+    "if(t < 0.2500, -166 + (t * 4 - 0) * (-66), if(t < 0.5000, -232 + (t * 4 - 1) * (-64), if(t < 0.7500, -296 + (t * 4 - 2) * (0), -296 + (t * 4 - 3) * (18))))",
+    "if(t < 0.2500, 130 + (t * 4 - 0) * (0), if(t < 0.5000, 130 + (t * 4 - 1) * (0), if(t < 0.7500, 130 + (t * 4 - 2) * (-130), 0 + (t * 4 - 3) * (0))))",
+    "65 + 3 * (u - 0.5)"
+   ],
+   "lines": 4,
+   "speed": 150,
+   "color": "#25c463"
+  },
+  {
+   "path": [
+    "if(t < 0.3333, -232 + (t * 3 - 0) * (0), if(t < 0.6667, -232 + (t * 3 - 1) * (501), 269 + (t * 3 - 2) * (0)))",
+    "if(t < 0.3333, 130 + (t * 3 - 0) * (55), if(t < 0.6667, 185 + (t * 3 - 1) * (0), 185 + (t * 3 - 2) * (-107)))",
+    "65 + 2 * (u - 0.5)"
+   ],
+   "lines": 3,
+   "speed": 150,
+   "color": "#2a8cff"
+  },
+  {
+   "path": [
+    "-251 + 175 * t",
+    "min(1, t * 175 / 150) * (mod(floor(u * 23.99), 6) - 2.5) * 9.6",
+    "65 + min(1, t * 175 / 150) * (floor(floor(u * 23.99) / 6) - 1.5) * 11"
+   ],
+   "lines": 24,
+   "speed": 150,
+   "color": "#25c463"
+  },
+  {
+   "path": [
+    "-76 + 300 * t",
+    "word * min(1, 2 - 2 * t) + min(1, 2 * t) * cos(360 * u) * 2 * min(1, 7 * u)",
+    "65 + 5 * min(1, 2 - 2 * t) + min(1, 2 * t) * sin(360 * u) * 2.7 * min(1, 7 * u)"
+   ],
+   "lines": 8,
+   "speed": 150,
+   "color": "#25c463"
+  },
+  {
+   "path": [
+    "224 + 68 * t",
+    "-word * t * 68 / 150 + cos(360 * u) * 2 * min(1, 7 * u)",
+    "65 - 5 * t * 68 / 150 + sin(360 * u) * 2.7 * min(1, 7 * u)"
+   ],
+   "lines": 4,
+   "speed": 150,
+   "color": "#25c463"
+  },
+  {
+   "path": [
+    "if(mode < 0.5, -76 + 300 * t)",
+    "(1 + mod(floor(u * 14.99), 5)) * 4.4 * min(1, 2 - 2 * t)",
+    "65 + (floor(floor(u * 14.99) / 5) - 1) * 13 * min(1, 2 - 2 * t)"
+   ],
+   "lines": 15,
+   "speed": 150,
+   "color": "#ff9a1f"
+  },
+  {
+   "path": [
+    "if(mode > 0.5, 224 + 68 * t)",
+    "-(1 + mod(floor(u * 14.99), 5)) * 4.4 * t * 68 / 150",
+    "65 - (floor(floor(u * 14.99) / 5) - 1) * 13 * t * 68 / 150"
+   ],
+   "lines": 15,
+   "speed": 150,
+   "color": "#ff9a1f"
+  },
+  {
+   "path": [
+    "269 + t * 9.6 * cos(360 * u)",
+    "51 - 48 * t",
+    "65 + t * 9.6 * sin(360 * u)"
+   ],
+   "lines": 10,
+   "speed": 150,
+   "color": "#2a8cff"
+  },
+  {
+   "path": [
+    "271 + 21 * t",
+    "(9.6 + 4.2 * t) * cos(360 * u)",
+    "65 + (9.6 + 4.2 * t) * sin(360 * u)"
+   ],
+   "lines": 10,
+   "speed": 150,
+   "color": "#2a8cff"
+  }
+ ]
+}

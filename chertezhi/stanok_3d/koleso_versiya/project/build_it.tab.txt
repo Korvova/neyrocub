@@ -1,0 +1,1183 @@
+{
+ "title": "Build it",
+ "about": "Что купить и как собрать",
+ "show": "build",
+ "format": "3.154",
+ "flexible": [
+  "hood_back"
+ ],
+ "inputs": [
+  "base.thick = 10 mm",
+  "wheel.thick = 10 mm",
+  "plate.side = 50 mm"
+ ],
+ "buy": [
+  {
+   "name": "{material} пруток, тёмно-серый матовый",
+   "parts": [
+    "mirror_post.part",
+    "splitter_stand.part",
+    "objective_stand.part",
+    "lens_stand.part",
+    "lens_ring.part",
+    "screen_frame.part",
+    "portal.part",
+    "mask.part",
+    "combiner_stand.part",
+    "camera_stand.part",
+    "beam_dump.part",
+    "shutter_post.part",
+    "tray.part",
+    "panel_box.part",
+    "pointer_cradle.part"
+   ],
+   "note": "Около {grams as mass}: {parts}",
+   "inputs": [
+    "material = PETG or ABS"
+   ]
+  },
+  {
+   "name": "Алюминиевая плита Д16Т или 6061, 760 × 460 × {base.thick:0} мм",
+   "parts": [
+    "base.part"
+   ],
+   "count": 1
+  },
+  {
+   "name": "Алюминий под фрезеровку",
+   "parts": [
+    "wheel.part",
+    "carriage.part",
+    "laser_stand.part",
+    "laser_bar.part"
+   ],
+   "note": "Проще заказать готовые детали по файлам отсюда"
+  },
+  {
+   "name": "Оранжевый защитный акрил 3 мм, с паспортом OD 4+ на 532 нм",
+   "parts": [
+    "hood_top.part",
+    "hood_front.part",
+    "hood_back.part",
+    "hood_side.part"
+   ],
+   "note": "Простой оранжевый акрил может пропускать зелёный. Нужен именно с паспортом."
+  },
+  {
+   "name": "Чёрная плёнка ПЭТ 0,3 мм",
+   "parts": [
+    "plate_mask.part"
+   ],
+   "count": 1
+  },
+  {
+   "name": "Алюминиевый уголок чёрный",
+   "parts": [
+    "hood_corner.part"
+   ],
+   "count": 1
+  },
+  {
+   "name": "Зелёная указка класса 2, до 1 мВт",
+   "note": "Для настройки вместо большого лазера"
+  },
+  {
+   "name": "Защитные очки для 532 нм, OD 4+"
+  },
+  {
+   "name": "Отливка смолы PQ/PMMA в химлаборатории",
+   "note": "Первая: 50 × 50 × 1,5 мм. Состав по статье PMC11174760: MMA 20 г, PQ 0,2 г, AIBN 0,2 г, PETA 2 г. Толщину 8 мм ещё никто здесь не проверял."
+  },
+  {
+   "name": "Чёрный мягкий уплотнитель 5 мм, 3 м"
+  },
+  {
+   "name": "Блоки питания 5 В 5 А и 24 В 3 А",
+   "note": "Закрытые, готовые, с сертификатом. Предохранители по току каждого потребителя."
+  },
+  {
+   "name": "Фильтр OD 2 или темнее на 532 нм, держит 100 мВт"
+  },
+  {
+   "name": "Измеритель мощности лазера от 0,1 мВт"
+  },
+  {
+   "name": "Очки для настройки 532 нм"
+  },
+  {
+   "name": "Наклейки «Лазерное излучение»"
+  },
+  {
+   "name": "Алюминиевые полосы 700 × 28 мм: 4 мм и 3 мм",
+   "parts": [
+    "hinge_bar_out.part",
+    "hinge_bar_in.part"
+   ],
+   "count": 1
+  },
+  {
+   "name": "Винты M3 × 8, 40 шт., и вплавляемые гайки M3"
+  },
+  {
+   "name": "Провода 0,5 мм², клеммы"
+  }
+ ],
+ "tools": [
+  "Шестигранники 2, 2,5 и 4 мм",
+  "Метчики M6, M5 и M3",
+  "Индикатор 0,01 мм",
+  "Красный фонарь"
+ ],
+ "making": [
+  {
+   "parts": [
+    "base.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Отрежьте и просверлите плиту",
+     "note": "Лучше заказать по файлу.\nСами: сверло 5 мм под M6, 4,2 мм под M5, 3,3 мм под M4, коронка 20 мм под кабели. Торец сверлите дрелью.",
+     "do": [
+      {
+       "tool": "cutoff_band_saw",
+       "on": "outline"
+      },
+      {
+       "tool": "drill_press",
+       "on": "holes + feet_holes + small_taps + cable_holes"
+      },
+      {
+       "tool": "drill",
+       "on": "hinge_taps",
+       "in": "vise",
+       "up": "+y"
+      }
+     ]
+    },
+    {
+     "title": "Нарежьте резьбу",
+     "note": "M6 и четыре M4 сверху, M5 снизу, четыре M4 в задний торец. Капля масла на каждое.",
+     "do": {
+      "tool": "tap",
+      "on": "holes + feet_holes + small_taps + hinge_taps"
+     }
+    },
+    {
+     "title": "Снимите острую кромку",
+     "note": "Напильником по верхнему краю.",
+     "do": {
+      "tool": "file",
+      "on": "rim"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "wheel.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "steps": [
+    {
+     "title": "Закажите фрезеровку колеса",
+     "note": "Важно не красота, а плоскость: качание края до 0,01 мм.",
+     "do": {
+      "tool": "cnc_mill",
+      "from": "+z"
+     }
+    },
+    {
+     "title": "Нарежьте резьбу M3",
+     "note": "Двенадцать глухих отверстий со стороны камеры.",
+     "do": {
+      "tool": "tap",
+      "on": "clip_taps + inner_taps"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "carriage.part",
+    "laser_stand.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "steps": [
+    {
+     "title": "Закажите фрезеровку",
+     "note": "Обычная точность 0,1 мм.",
+     "do": {
+      "tool": "cnc_mill",
+      "from": "+z"
+     }
+    },
+    {
+     "title": "Нарежьте резьбу под прижим",
+     "note": "Четыре резьбы M4 сверху в подставке лазера.",
+     "do": {
+      "tool": "tap",
+      "on": "laser_stand.part.clamp_taps"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "plate.part",
+    "word_cube.part"
+   ],
+   "inputs": [
+    "method = Cast"
+   ],
+   "steps": [
+    {
+     "title": "Закажите отливку в лаборатории",
+     "note": "Жидкая смола горюча и летуча, дома не варим.\nЛьют между двумя стёклами, греют 2 часа при 60 °C.",
+     "do": {
+      "tool": "jug",
+      "does": "cast",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Отполируйте торцы",
+     "note": "Большие стороны не трогайте: их гладкость дало стекло.\nРаботать при красном свете.",
+     "do": {
+      "tool": "lapping_board",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "hinge_bar_out.part",
+    "hinge_bar_in.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Отпилите полосы и просверлите вместе",
+     "note": "Сложите обе полосы и сверлите насквозь сверлом 4,5 мм, тогда отверстия совпадут.",
+     "do": [
+      {
+       "tool": "hacksaw",
+       "on": "outline",
+       "in": "vise"
+      },
+      {
+       "tool": "drill_press",
+       "on": "holes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "laser_bar.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Сделайте две планки",
+     "note": "Отпилите и просверлите два отверстия 4,5 мм.",
+     "do": [
+      {
+       "tool": "hacksaw",
+       "on": "outline",
+       "in": "vise"
+      },
+      {
+       "tool": "drill_press",
+       "on": "screw_holes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "din_rail.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Отпилите рейку",
+     "note": "Кусок 130 мм, два отверстия 4,5 мм.",
+     "do": [
+      {
+       "tool": "hacksaw",
+       "on": "ends",
+       "in": "vise"
+      },
+      {
+       "tool": "drill",
+       "on": "holes",
+       "in": "vise"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "hood_corner.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Отпилите уголок",
+     "note": "Два куска по {hood_corner.zsize as length}.",
+     "do": {
+      "tool": "hacksaw",
+      "on": "outline + ends",
+      "in": "vise"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Вставьте зеркала в держатели",
+   "note": "Берите стекло только за край, в перчатках.\nЗеркало ложится с лицевой стороны, сбоку его держит винтик.",
+   "moves": [
+    {
+     "add": "m1_mount",
+     "on": "m1_stand",
+     "from": "+z"
+    },
+    {
+     "add": "m1_mirror",
+     "on": "m1_mount",
+     "from": "+z",
+     "slide": [
+      10,
+      -10,
+      0
+     ]
+    },
+    {
+     "add": "m2_mount",
+     "on": "m2_stand",
+     "from": "+z"
+    },
+    {
+     "add": "m2_mirror",
+     "on": "m2_mount",
+     "from": "+z",
+     "slide": [
+      10,
+      10,
+      0
+     ]
+    },
+    {
+     "add": "m3_mount",
+     "on": "m3_stand",
+     "from": "+z"
+    },
+    {
+     "add": "m3_mirror",
+     "on": "m3_mount",
+     "from": "+z",
+     "slide": [
+      10,
+      -10,
+      0
+     ]
+    },
+    {
+     "add": "m4_mount",
+     "on": "m4_stand",
+     "from": "+z"
+    },
+    {
+     "add": "m4_mirror",
+     "on": "m4_mount",
+     "from": "+z",
+     "slide": [
+      -10,
+      -10,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Вставьте делители света",
+   "note": "Делитель 90:10 идёт на тонкую открытую стойку.\nБольшой 50:50 идёт в рамку, она встанет перед камерой.",
+   "moves": [
+    {
+     "add": "b1_split",
+     "on": "b1_stand",
+     "from": [
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "add": "combiner",
+     "on": "comb_stand",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Вставьте линзы и микрообъективы",
+   "note": "Линза ложится на буртик, кольцо её прижимает.\nНе затягивайте: стекло должно лежать, а не скрипеть.",
+   "moves": [
+    {
+     "add": "col_lens",
+     "on": "col_stand",
+     "from": "+x"
+    },
+    {
+     "add": "col_ring",
+     "on": "col_stand",
+     "from": "+x"
+    },
+    {
+     "add": "l1_lens",
+     "on": "l1_stand",
+     "from": "+x"
+    },
+    {
+     "add": "l1_ring",
+     "on": "l1_stand",
+     "from": "+x"
+    },
+    {
+     "add": "obj1_glass",
+     "on": "obj1_stand",
+     "from": "-x"
+    },
+    {
+     "add": "obj2_glass",
+     "on": "obj2_stand",
+     "from": "+y"
+    },
+    {
+     "add": "pinhole",
+     "on": "obj1_stand",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Вставьте камеру в стойку",
+   "note": "Она входит сзади, объективом вперёд.\nНа объективе зелёный светофильтр 532 нм.",
+   "moves": [
+    {
+     "add": "camera",
+     "on": "cam_stand",
+     "from": [
+      0.9965,
+      -0.0832,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Прикрутите рельсы к порталу",
+   "note": "Восемь винтов M3.\nПроверьте уголком, что рельсы параллельны.",
+   "moves": [
+    {
+     "add": [
+      "rail_a",
+      "rail_b"
+     ],
+     "on": "portal_stand",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "block_a",
+     "on": "rail_a",
+     "from": "+x"
+    },
+    {
+     "add": "block_b",
+     "on": "rail_b",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Прикрутите гайку и подъёмную плиту",
+   "note": "Сначала гайка снизу к плечу плиты.\nПотом плита на каретки. Она должна ездить без усилия.",
+   "moves": [
+    {
+     "add": "nut",
+     "on": "carriage",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "carriage",
+     "on": "block_a",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Вверните винт мотора снизу",
+   "note": "Портал ещё не на плите, снизу свободно.\nВведите винт в гайку и крутите рукой, пока мотор не дойдёт до полки. Потом четыре винта M3.",
+   "moves": [
+    {
+     "add": "lift_motor",
+     "on": "portal_stand",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Прикрутите мотор колеса",
+   "note": "Четыре винта M3. Выход редуктора смотрит на камеру.",
+   "moves": [
+    {
+     "add": "wheel_motor",
+     "on": "carriage",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Вверните ножки в плиту",
+   "note": "Переверните плиту, вверните ножки рукой, поставьте обратно.\nЖёлтую колодку для указки положите рядом: она нужна только при настройке.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "-z"
+    },
+    {
+     "add": "feet",
+     "on": "base",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "on": "base",
+     "up": "+z"
+    },
+    {
+     "add": "cradle",
+     "on": "base",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Поставьте портал и заслонку",
+   "note": "Два винта портала лежат под рельсами, два винта заслонки под полкой.\nНужен короткий Г-образный ключ 4 мм.",
+   "moves": [
+    {
+     "add": "portal_stand",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "mask_stand",
+     "on": "base",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "screws[28]",
+      "screws[29]"
+     ],
+     "on": "portal_stand",
+     "from": "+x",
+     "slide": [
+      0,
+      0,
+      18
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "screws[30]",
+      "screws[31]"
+     ],
+     "on": "mask_stand",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      18
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Расставьте стойки по ходу луча",
+   "note": "Винты пока только наживите: стойки ещё сдвинете.",
+   "moves": [
+    {
+     "add": [
+      "las_stand",
+      "sh_stand",
+      "b1_stand",
+      "m1_stand",
+      "m2_stand",
+      "m3_stand",
+      "obj1_stand",
+      "col_stand",
+      "screen_stand",
+      "l1_stand"
+     ],
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "comb_stand",
+      "obj2_stand",
+      "m4_stand",
+      "cam_stand",
+      "tray_stand"
+     ],
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "screws[4]",
+      "screws[32]"
+     ],
+     "on": "base",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      18
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "dump_stand",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "screws[0]",
+      "screws[1]",
+      "screws[2]",
+      "screws[3]",
+      "screws[5]",
+      "screws[6]",
+      "screws[7]",
+      "screws[8]",
+      "screws[9]",
+      "screws[10]",
+      "screws[11]",
+      "screws[12]",
+      "screws[13]",
+      "screws[14]",
+      "screws[15]",
+      "screws[16]",
+      "screws[17]",
+      "screws[18]",
+      "screws[19]",
+      "screws[20]",
+      "screws[21]",
+      "screws[22]",
+      "screws[23]",
+      "screws[24]",
+      "screws[25]",
+      "screws[26]",
+      "screws[27]",
+      "screws[33]",
+      "screws[34]",
+      "screws[35]",
+      "screws[36]",
+      "screws[37]",
+      "screws[38]",
+      "screws[39]",
+      "screws[40]",
+      "screws[41]",
+      "screws[42]",
+      "screws[43]",
+      "screws[44]",
+      "screws[45]",
+      "screws[46]"
+     ],
+     "on": "base",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Опустите экран в рамку",
+   "note": "Снимите с панели подсветку, оставьте голое стекло.\nШлейф сверху. Держите за края.",
+   "moves": [
+    {
+     "add": "screen",
+     "on": "screen_stand",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Прикрутите платы, реле и предохранители",
+   "note": "Провода уложите вдоль переднего края, подальше от лучей.\nРейку прикрутите, реле и клеммы на неё защёлкиваются.",
+   "moves": [
+    {
+     "add": [
+      "screen_board",
+      "brain",
+      "drive_board"
+     ],
+     "on": "tray_stand",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "din",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "din_screws",
+     "on": "din",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "relay",
+      "fuses"
+     ],
+     "on": "din",
+     "from": "+z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Прикрутите затвор",
+   "note": "Магнит держат два винта M3. Без питания пружина держит флажок в луче.\nПроверьте рукой: отпустили, и луч закрыт.",
+   "moves": [
+    {
+     "add": "shutter",
+     "on": "sh_stand",
+     "from": "+z"
+    },
+    {
+     "add": "shutter_screws",
+     "on": "shutter",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "flag",
+     "on": "shutter",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Повесьте пульт и датчики крышки",
+   "note": "Датчик с магнитом слева приклейте, концевик с ключом справа прикрутите.\nКлюч концевика встанет на крышку позже.",
+   "moves": [
+    {
+     "add": "panel",
+     "on": "base",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "stop",
+      "key",
+      "lamp_power",
+      "lamp_laser",
+      "reset"
+     ],
+     "on": "panel",
+     "from": "+z"
+    },
+    {
+     "add": "switch_a",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "door",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "door_screw_l",
+      "door_screw_r"
+     ],
+     "on": "door",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Соедините защиту",
+   "note": "Только 24 В. Шнур 230 В не резать и в пульт не заводить.\nСтоп, ключ, датчик и концевик идут подряд на вход реле, мимо программы. Синяя кнопка идёт на вход сброса.\nПервый контакт реле рвёт питание лазера, второй питание моторов.\nПосле любого разрыва всё включается только синей кнопкой.",
+   "show": [
+    "relay",
+    "fuses",
+    "stop",
+    "key",
+    "reset",
+    "switch_a",
+    "door"
+   ]
+  },
+  {
+   "title": "Выведите кабели вниз",
+   "note": "Все провода выходят через три резиновых ввода в плите.\nВ крышке щелей нет, свет наружу не идёт.",
+   "moves": [
+    {
+     "add": "cable_ports",
+     "on": "base",
+     "from": "+z",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Прикрутите колесо",
+   "note": "Опустите сверху и прижмите к редуктору. Шесть винтов M3.\nПоверните рукой и проверьте край индикатором: качание больше 0,01 мм убирайте прокладками.",
+   "moves": [
+    {
+     "add": "wheel",
+     "on": "wheel_motor",
+     "from": "+z",
+     "slide": [
+      2,
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Настройте свет указкой 1 мВт",
+   "note": "Большой лазер ещё не ставьте. Указка зелёная, класса 2, до 1 мВт.\nВставьте её в жёлтую колодку, колодку зажмите на подставке двумя планками. Высота луча сама выйдет как у лазера.\nВинтами зеркал ведите пятно по центрам. Поверните колесо на пустое окошко: камера должна видеть экран.\nЗатяните стойки.",
+   "do": {
+    "tool": "hex_key",
+    "on": "screws.head"
+   },
+   "show": [
+    "cradle",
+    "las_stand"
+   ]
+  },
+  {
+   "title": "Поставьте чёрные накладки и пластины",
+   "note": "При красном свете: смола боится зелёного и синего.\nПоворачивайте колесо, чтобы гнездо было сверху.\nСначала накладка, потом пластина, потом винты с шайбами.",
+   "moves": [
+    {
+     "add": "plate_masks",
+     "on": "wheel",
+     "from": "+z",
+     "slide": [
+      14,
+      0,
+      0
+     ]
+    },
+    {
+     "add": "plates",
+     "on": "wheel",
+     "from": "+z",
+     "slide": [
+      14,
+      0,
+      0
+     ]
+    },
+    {
+     "add": "word_cube",
+     "on": "wheel",
+     "from": "+z",
+     "slide": [
+      14,
+      0,
+      0
+     ]
+    },
+    {
+     "add": [
+      "outer_clips",
+      "inner_clips"
+     ],
+     "on": "wheel",
+     "from": "+z",
+     "slide": [
+      12,
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Прикрутите петли и зад крышки",
+   "note": "Вдвоём: один держит, второй крутит.\nПластик зажат между двумя алюминиевыми полосами, семь болтов насквозь. Затягивайте до упора и ещё четверть оборота, не сильнее: акрил трескается.",
+   "moves": [
+    {
+     "add": [
+      "hinge_a",
+      "hinge_b"
+     ],
+     "on": "base",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "hinge_screw_al",
+      "hinge_screw_ar"
+     ],
+     "on": "hinge_a",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "hinge_screw_bl",
+      "hinge_screw_br"
+     ],
+     "on": "hinge_b",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "hood_back",
+     "on": "base",
+     "from": [
+      0,
+      0.0872,
+      -0.9962
+     ]
+    },
+    {
+     "add": "hood_bar_out",
+     "on": "hood_back",
+     "from": [
+      0,
+      0.0872,
+      -0.9962
+     ]
+    },
+    {
+     "add": "hood_bar_in",
+     "on": "hood_back",
+     "from": [
+      0,
+      -0.0872,
+      0.9962
+     ]
+    },
+    {
+     "add": [
+      "leaf_a",
+      "leaf_b"
+     ],
+     "on": "hood_bar_out",
+     "from": [
+      0,
+      0.0872,
+      -0.9962
+     ]
+    },
+    {
+     "add": [
+      "hood_bolt_0",
+      "hood_bolt_1",
+      "hood_bolt_2",
+      "hood_bolt_3",
+      "hood_bolt_4",
+      "hood_bolt_5",
+      "hood_bolt_6"
+     ],
+     "on": "hood_bar_out",
+     "from": [
+      0,
+      0.0872,
+      -0.9962
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "hood_nut_0",
+      "hood_nut_1",
+      "hood_nut_2",
+      "hood_nut_3",
+      "hood_nut_4",
+      "hood_nut_5",
+      "hood_nut_6"
+     ],
+     "on": "hood_bar_in",
+     "from": [
+      0,
+      -0.0872,
+      0.9962
+     ],
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Склейте остальную крышку",
+   "note": "Уголки закрывают швы от света.\nПо нижнему краю пустите чёрный мягкий уплотнитель.\nКлюч концевика наклейте на перед: он должен входить в щель, не задевая краёв.",
+   "moves": [
+    {
+     "add": "hood_left",
+     "on": "hood_back",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "hood_right",
+     "on": "hood_back",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "hood_front",
+     "on": "hood_left",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "hood_top",
+     "on": "hood_back",
+     "from": [
+      0,
+      0.9962,
+      -0.0872
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "corner_a",
+      "corner_b"
+     ],
+     "on": "hood_front",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": [
+      "magnet_a",
+      "door_key"
+     ],
+     "on": "hood_front",
+     "from": [
+      0,
+      -0.0872,
+      -0.9962
+     ],
+     "glue": true
+    },
+    {
+     "add": "hood_handle",
+     "on": "hood_front",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Зажмите большой лазер",
+   "note": "Шнур вынут из розетки. Колодку с указкой снимите.\nПрижмите лазер двумя планками, четыре винта M4 × 70. Потяните за кабель: лазер не должен сдвинуться.\nНаклейте знак «Лазерное излучение».",
+   "moves": [
+    {
+     "add": "laser",
+     "on": "las_stand",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "laser_bar_a",
+      "laser_bar_b"
+     ],
+     "on": "laser",
+     "from": "+z"
+    },
+    {
+     "add": "laser_screws",
+     "on": "laser_bar_a",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Проверьте защиту по одной",
+   "note": "Очки для 532 нм надеты, крышка закрыта, лазер включён.\nПроверьте по очереди: стоп, ключ, крышка. От каждого лазер и моторы гаснут и сами не включаются.\nДатчик и концевик проверьте отдельно: второй на время пробы держите замкнутым. Потом всё уберите.\nНе гаснет, значит, дальше не идём."
+  },
+  {
+   "title": "Доведите луч с фильтром",
+   "note": "После указки большой лазер всё равно надо подправить.\nЛазер выключен: поставьте ему на выход фильтр OD 2 или темнее, рассчитанный на 100 мВт.\nИзмерителем убедитесь, что вышло не больше 1 мВт. В комнате только вы, в очках для настройки.\nПоймайте отверстие 10 мкм винтами зеркал. Выключите лазер, снимите фильтр, закройте крышку.\nДатчик и концевик не обманывать никогда."
+  },
+  {
+   "title": "Первый опыт на одной пластинке",
+   "note": "Одна пластинка 1,5 мм, одно место, 20 слов подряд.\nПрочитайте каждое и запишите яркость.\nПо ней узнаем силу смолы и поймём, сколько ума влезет.",
+   "show": [
+    "plates"
+   ]
+  }
+ ]
+}

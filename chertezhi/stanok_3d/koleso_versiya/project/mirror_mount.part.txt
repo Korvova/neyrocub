@@ -1,0 +1,20 @@
+partdown 2
+part "Держатель зеркала с винтами" {
+  material "6061-T6"
+  color "#23272d"
+  bought
+  designation "Кинематический держатель для оптики 25,4 мм"
+  // Two plates on springs: knobs tilt the front one.
+  sketch front_plan on yz(-11) { front = rect(40, 40, corner: 3) - circle(d: 25.6) }
+  front = extrude(front_plan, 10)
+  sketch back_plan on yz(-26) { back = rect(40, 40, corner: 3) - circle(d: 20) }
+  back = extrude(back_plan, 10)
+  let corners = [[-15, 15], [15, 15], [15, -15]]
+  sketch pin_plan on yz(-17) { pins = repeat(circle(d: 5), at: corners) }
+  pins = extrude(pin_plan, 7)
+  sketch knob_plan on yz(-38) { knobs = repeat(circle(d: 9), at: corners) }
+  knobs = extrude(knob_plan, 13)
+  color knobs.sides "#c9a24a"
+  color knobs.start "#c9a24a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

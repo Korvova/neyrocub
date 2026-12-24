@@ -1,0 +1,25 @@
+partdown 2
+part "Стойка камеры" {
+  material "PETG"
+  color "#4b535e"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  or made by machine, material "6061-T6"
+  param beam: length = 65 in 60..80 "Высота луча"
+  sketch foot_plan on xy {
+    foot = rect(74, 86, center: [50, 0], corner: 8)
+    s0 = slot(from: [25, -34], to: [35, -34], width: 6.6)
+    s1 = slot(from: [25, 34], to: [35, 34], width: 6.6)
+    s2 = slot(from: [67, -34], to: [77, -34], width: 6.6)
+    s3 = slot(from: [67, 34], to: [77, 34], width: 6.6)
+    outline = foot - s0 - s1 - s2 - s3
+  }
+  foot = extrude(foot_plan, 8)
+  // The front ring holds the lens, the rear block carries the camera.
+  sketch ring_side on yz(24) { ring = circle(d: 58, center: [0, beam]) + polygon([[-24, 0], [24, 0], [18, beam - 20], [-18, beam - 20]]) - circle(d: 46.3, center: [0, beam]) }
+  ring = extrude(ring_side, 12)
+  sketch block_side on yz(58) { block = rect(40, beam - 22.2, center: [0, (beam - 22.2) / 2]) }
+  block = extrude(block_side, 26)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame axis_point = place(origin: [0, 0, beam], z: [0, 0, 1])
+}

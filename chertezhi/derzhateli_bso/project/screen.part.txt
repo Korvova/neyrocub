@@ -1,0 +1,17 @@
+partdown 2
+part "Чёрный экран" {
+  // Light arrives along +y. Prints lying on its front.
+  material "PETG"
+  color "#1f2328"
+  made by print(walls: 3, infill: 20)
+  param width: length = 160 in 100..240 "Ширина экрана"
+  param height: length = 110 in 80..200 "Высота экрана"
+  sketch panel_plan on xz { panel = rect(width, height, center: [0, height / 2], corner: 3) }
+  panel = extrude(panel_plan, 3, down: true)
+  sketch foot_plan on xz { foot = rect(width - 6, 4, center: [0, 2]) }
+  foot = extrude(foot_plan, 55, down: true)
+  sketch rib_plan on yz { ribs = polygon([[2, 3], [53, 3], [2, 70]]) }
+  rib = extrude(rib_plan, 4, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(panel.front, at: [0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Полоса под петли, внутри" {
+  material "6061-T6"
+  color "#b9bec5"
+  made by saw then drill
+  or made by machine
+  // Spreads the pull of the hinges over the whole edge of the plastic.
+  sketch side on xz(6) { bar = rect(700, 28, center: [0, 17], corner: 3) - circle(d: 4.5, center: [-330, 17]) - circle(d: 4.5, center: [-222, 17]) - circle(d: 4.5, center: [-178, 17]) - circle(d: 4.5, center: [0, 17]) - circle(d: 4.5, center: [178, 17]) - circle(d: 4.5, center: [222, 17]) - circle(d: 4.5, center: [330, 17]) }
+  bar = extrude(side, 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "Мягкий контакт" {
+  // rough: drawn pressed to 4.5 mm, cut from 6 mm conductive foam
+  material "Conductive foam" (density: 0.00006 g/mm3)
+  color "#8d9096"
+  made by cut
+  sketch plan on yz { outline = rect(7, 7) }
+  body = extrude(plan, 4.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

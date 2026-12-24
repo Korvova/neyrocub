@@ -1,0 +1,11 @@
+partdown 2
+part "Матовое стекло" {
+  material "Glass" (density: 0.00251 g/mm3)
+  color "#e6eef0"
+  bought
+  designation "Матовое стекло 50 × 50 × 2 мм, рассеяние около 30°"
+  // Glued to the cube: it spreads every word over the whole block.
+  sketch plan on xy { pane = rect(50, 2) }
+  pane = extrude(plan, 50)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

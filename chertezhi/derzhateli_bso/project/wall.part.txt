@@ -1,0 +1,13 @@
+partdown 2
+part "Чёрная стенка" {
+  // A strip of matte black foam board. It stops light that the glass and the crystal throw back.
+  material "Foam board" (density: 0.00013 g/mm3)
+  color "#17191c"
+  made by cut
+  param length: length = 620 in 100..900 "Длина стенки"
+  param height: length = 100 in 80..150 "Высота стенки"
+  param card_t: length = 5 in 2..6 "Толщина пенокартона"
+  sketch plan on xz { outline = rect(length, height, center: [0, height / 2]) }
+  body = extrude(plan, card_t, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "Пластина под ручку и защёлку" {
+  material "6061-T6"
+  color "#b9bec5"
+  made by saw then drill
+  or made by machine
+  // Spreads the pull of the handle and the latch, so the plastic doesn't crack.
+  sketch side on xz(441) { plate = rect(150, 60, center: [0, 44], corner: 3) - circle(d: 4.5, center: [-60, 60]) - circle(d: 4.5, center: [60, 60]) - circle(d: 4.5, center: [-10, 28]) - circle(d: 4.5, center: [10, 28]) }
+  plate = extrude(side, 3)
+  frame screw_0 = place(origin: [-60, -441, 60], z: [0, 1, 0], x: [1, 0, 0])
+  frame screw_1 = place(origin: [60, -441, 60], z: [0, 1, 0], x: [1, 0, 0])
+  frame screw_2 = place(origin: [-10, -441, 28], z: [0, 1, 0], x: [1, 0, 0])
+  frame screw_3 = place(origin: [10, -441, 28], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

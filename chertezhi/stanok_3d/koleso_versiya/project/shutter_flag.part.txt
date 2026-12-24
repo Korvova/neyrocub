@@ -1,0 +1,11 @@
+partdown 2
+part "Флажок затвора" {
+  material "6061-T6"
+  color "#c8452f"
+  made by laser
+  or made by cut
+  // Covers the beam when the power is off.
+  sketch plan on xy { arm = slot(from: [0, 0], to: [14, -11], width: 7, end_width: 18) }
+  flag = extrude(plan, 1.5)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,23 @@
+partdown 2
+part "Чехол резистора" {
+  // Slides over the whole inner sleeve, so a spark would have to creep about 80 mm along the joint.
+  use inner = part("sleeve_inner.part")
+  material "PETG"
+  color "#e07b2c"
+  made by print(walls: 6, infill: 100)
+  let od = inner.od
+  let total = inner.total - 6 + 1 + 14
+  sketch plan on xy { outline = rect(od + 7, od + 7, corner: 3) }
+  body = extrude(plan, total)
+  sketch bore_plan on xy(total - 14) { hollow = circle(d: od + 0.5) }
+  bore = cut(bore_plan, depth: total - 14)
+  wire = hole(body.top, at: [0, 0], d: inner.wire_d)
+  frame lock_f = place(origin: [0, od / 2 + 3.5, 6], z: [0, 1, 0], x: [1, 0, 0])
+  lock = hole(lock_f, at: [0, 0], d: 4.4, depth: 4)
+  // Sunk lightning sign on the side that faces up.
+  sketch sign_plan on body.back { bolt = polygon([[-6, 48], [4, 54], [2, 49.5], [14, 51], [3, 44], [5, 48.5]]) }
+  sign = cut(sign_plan, depth: 0.6)
+  color sign.floor "#15171a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.top, at: [0, 0])
+}

@@ -1,0 +1,29 @@
+partdown 2
+part "Коробка ESP32" {
+  // Only 5 V from USB lives here. The USB hole is at -x, the servo cable leaves at +x.
+  material "PETG"
+  color "#343a43"
+  made by print(walls: 3, infill: 20)
+  param long: length = 58 in 54..80 "Длина коробки"
+  param wide: length = 36 in 32..50 "Ширина коробки"
+  param high: length = 30 in 28..45 "Высота коробки"
+  let t = 2.4
+  sketch plan on xy { outline = rect(long, wide, corner: 3) }
+  body = extrude(plan, high)
+  sketch room_plan on body.top { room = rect(long - 2 * t, wide - 2 * t, corner: 1) }
+  room = cut(room_plan, depth: high - 2)
+  // The board is taped on this pad and rests against the stop when a cable is pushed in.
+  sketch pad_plan on xy { pad = rect(20, 11, center: [-long / 2 + t + 11.8, 0]) }
+  pad = extrude(pad_plan, 5)
+  sketch stop_plan on xy { stop = rect(2, 11, center: [-long / 2 + t + 24, 0]) }
+  stop = extrude(stop_plan, 8)
+  frame usb_f = place(origin: [-long / 2, 0, 8], z: [-1, 0, 0], x: [0, 1, 0])
+  sketch usb_plan on usb_f { usb = rect(13, 8, corner: 1) }
+  usb = cut(usb_plan, depth: t + 0.2)
+  frame cable_f = place(origin: [long / 2, 0, 9], z: [1, 0, 0], x: [0, 1, 0])
+  cable = hole(cable_f, at: [0, 0], d: 6, depth: t + 1)
+  frame board_f = place(origin: [-long / 2 + t + 11.6, 0, 5], z: [0, 0, 1], x: [1, 0, 0])
+  frame lid_f = place(origin: [0, 0, high], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

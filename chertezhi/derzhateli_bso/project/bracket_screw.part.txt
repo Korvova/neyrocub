@@ -1,0 +1,12 @@
+partdown 2
+part "Винт держателя серво M3" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "Винт M3 × 8 мм, головка под шестигранник"
+  sketch head_plan on xy { head = circle(d: 5.5) }
+  head = extrude(head_plan, 3)
+  sketch rod_plan on xy { rod = circle(d: 3) }
+  rod = extrude(rod_plan, 8, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

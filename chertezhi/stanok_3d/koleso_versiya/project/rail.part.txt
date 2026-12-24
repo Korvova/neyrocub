@@ -1,0 +1,13 @@
+partdown 2
+part "Рельс MGN12" {
+  material "Bearing steel" (density: 0.0078 g/mm3)
+  color "#cdd1d6"
+  bought
+  designation "Рельс MGN12 × {length} мм с кареткой MGN12H"
+  param length: length = 105 in 80..150 "Длина рельса"
+  // Guides the lift without play.
+  sketch plan on xy { rail = rect(length, 12) }
+  rail = extrude(plan, 8)
+  screws = hole(rail.top, at: row(from: [-40, 0], to: [40, 0], count: 4), d: 3.5, counterbore_d: 6, counterbore_depth: 4.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

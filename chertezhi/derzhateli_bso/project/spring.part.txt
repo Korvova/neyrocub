@@ -1,0 +1,11 @@
+partdown 2
+part "Пружинка" {
+  use core = part("core.part")
+  let gap = core.gap
+  material "304 stainless"
+  color "#aeb4bb"
+  bought
+  designation "Пружина сжатия: проволока 0,5 мм, наружный Ø5 мм, длина 10 мм"
+  coil = tube(along: helix(d: 4.4, pitch: (gap - 0.6) / 4, turns: 4, about: place(origin: [0, 0, 0.3], z: [0, 0, 1], x: [1, 0, 0])), d: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

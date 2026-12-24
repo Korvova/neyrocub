@@ -1,0 +1,15 @@
+partdown 2
+part "Винт M3" {
+  material "304 stainless"
+  color "#d4d7db"
+  bought
+  designation "ISO 7380 M3 × 8"
+  // rough: thread simplified
+  sketch rod_plan on xy { rod = circle(d: 3) }
+  rod = extrude(rod_plan, 8, down: true)
+  sketch head_plan on xy { head = circle(d: 5.5) }
+  head = extrude(head_plan, 1.7)
+  sketch hex_plan on head.top { hex = ngon(6, across: 2) }
+  socket = cut(hex_plan, depth: 1.02)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

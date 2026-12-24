@@ -1,0 +1,13 @@
+partdown 2
+part "Гайка с накаткой M3" {
+  material "360 brass"
+  color "#c9a24b"
+  bought
+  designation "Гайка M3 с накаткой, Ø11 мм"
+  sketch plan on xy {
+    disc = circle(d: 11)
+    outline = disc - spin(circle(d: 1, center: [5.7, 0]), count: 20) - circle(d: 3.05)
+  }
+  body = extrude(plan, 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,30 @@
+partdown 2
+part "Стойка шторки" {
+  // x is across the beam, away from it; y points back toward the mirrors.
+  use plate = part("plate.part")
+  material "PETG"
+  color "#343a43"
+  made by print(walls: 3, infill: 25)
+  let h = plate.beam_h
+  sketch foot_plan on xy { foot = rect(45, 75, center: [15.5, -15.5], corner: 3) }
+  foot = extrude(foot_plan, 5)
+  sketch wall_plan on xz { wall = rect(26, h + 9, center: [11, (h + 9) / 2]) }
+  wall = extrude(wall_plan, 6, down: true)
+  // The arm of the flag comes to rest on this step.
+  sketch step_plan on xy { step = rect(6, 6, center: [3.5, -2.5]) }
+  step = extrude(step_plan, h - 6.1)
+  // why: a flag flipped over the top by hand leans on this post and stays open, 8 degrees past upright
+  sketch post_plan on xy { post = rect(4.4, 5, center: [20.8, -1.5]) }
+  post = extrude(post_plan, h + 9)
+  // The servo bracket is screwed on here.
+  mounts = hole(foot.end, at: [[32, -11], [16, -47]], thread: "M3")
+  sketch rib_plan on yz(8) { rib = polygon([[5, 4], [21, 4], [5, h - 9]]) }
+  rib = extrude(rib_plan, 5, both: true)
+  frame front_f = place(origin: [11, 0, h], z: [0, -1, 0], x: [1, 0, 0])
+  pivot = hole(front_f, at: [0, 0], d: 3.3, depth: 7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // z looks along the beam, so a positive turn lifts the flag.
+  frame pin = place(origin: [11, -0.3, h], z: [0, 1, 0], x: [1, 0, 0])
+  frame nut_side = place(origin: [11, 6.1, h], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(foot.bottom, at: [0, 0])
+}

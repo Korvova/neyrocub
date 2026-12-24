@@ -1,0 +1,12 @@
+partdown 2
+part "Гайка T8 без люфта" {
+  material "360 brass"
+  color "#c7a24b"
+  bought
+  designation "Гайка T8×2 безлюфтовая"
+  sketch plan on xy { flange = circle(d: 22) - circle(d: 8.3) }
+  flange = extrude(plan, 3.5)
+  sketch neck_plan on xy { neck = circle(d: 10.2) - circle(d: 8.3) }
+  neck = extrude(neck_plan, 10, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,69 @@
+partdown 2
+part "Блок делителя и зеркал" {
+  // Splitter seat and both mirror walls are one print, so the printer sets the equal paths, not the hands.
+  use plate = part("plate.part")
+  material "PETG"
+  color "#343a43"
+  made by print(walls: 4, infill: 30)
+  param cube: length = 20 in 15..20 "Кубик-делитель"
+  param mirror_t: length = 3 in 1..4 "Толщина зеркала"
+  param gap: length = 8 in 6..10 "Щель для пружин"
+  let h = plate.beam_h
+  let sm = plate.sm
+  let g = (45 deg + plate.cross / 2) / 2
+  let wall_y = -mirror_t - 5 - gap
+  let floor_t = 5
+
+  sketch floor_plan on xy {
+    outline = polygon([[-18, -36], [28, -46], [64, -30], [52, 14], [14, 52], [-30, 64], [-46, 28], [-36, -18]], corner: 5)
+  }
+  base = extrude(floor_plan, floor_t)
+
+  // Seat for the splitter cube, with low corners below the light.
+  sketch post_plan on xy(floor_t) { post = rect(cube + 3.6, cube + 3.6) }
+  post = extrude(post_plan, h - cube / 2 - floor_t)
+  sketch lip_plan on post.top {
+    ring = rect(cube + 3.6, cube + 3.6) - rect(cube + 0.4, cube + 0.4) - rect(cube - 6, 60) - rect(60, cube - 6)
+  }
+  lips = extrude(lip_plan, 2)
+
+  // Black wall that stops the light coming back from the crystal.
+  sketch trap_plan on xy(floor_t) { trap = rect(30, 3, center: [0, -30.5]) }
+  trap = extrude(trap_plan, h + 15 - floor_t)
+
+  frame m1 = place(origin: [sm, 0, floor_t], z: [0, 0, 1], x: [cos(g), sin(g), 0])
+  frame m2 = place(origin: [0, sm, floor_t], z: [0, 0, 1], x: [-sin(g), -cos(g), 0])
+  sketch wall_plan_1 on m1 { wall = rect(34, 6, center: [0, wall_y - 3]) }
+  wall_1 = extrude(wall_plan_1, h + 27 - floor_t)
+  sketch wall_plan_2 on m2 { wall = rect(34, 6, center: [0, wall_y - 3]) }
+  wall_2 = extrude(wall_plan_2, h + 27 - floor_t)
+
+  // Slanted ribs behind each wall.
+  let rib_shape = formula(is: polygon([[wall_y - 4, floor_t - 1], [wall_y - 20, floor_t - 1], [wall_y - 4, h + 2]]))
+  frame r1a = place(origin: [sm + 13 * cos(g), 13 * sin(g), 0], z: [cos(g), sin(g), 0], x: [-sin(g), cos(g), 0])
+  frame r1b = place(origin: [sm - 17 * cos(g), -17 * sin(g), 0], z: [cos(g), sin(g), 0], x: [-sin(g), cos(g), 0])
+  frame r2a = place(origin: [-13 * sin(g), sm - 13 * cos(g), 0], z: [-sin(g), -cos(g), 0], x: [cos(g), -sin(g), 0])
+  frame r2b = place(origin: [17 * sin(g), sm + 17 * cos(g), 0], z: [-sin(g), -cos(g), 0], x: [cos(g), -sin(g), 0])
+  sketch rs1a on r1a { rib = rib_shape() }
+  rib_1a = extrude(rs1a, 4)
+  sketch rs1b on r1b { rib = rib_shape() }
+  rib_1b = extrude(rs1b, 4)
+  sketch rs2a on r2a { rib = rib_shape() }
+  rib_2a = extrude(rs2a, 4)
+  sketch rs2b on r2b { rib = rib_shape() }
+  rib_2b = extrude(rs2b, 4)
+
+  // Three adjusting screws go through each wall.
+  let screw_at = [[-11, 21.5], [11, 21.5], [0, -21.5]]
+  let back_y = wall_y - 6
+  frame b1 = place(origin: [sm - back_y * sin(g), back_y * cos(g), h], z: [sin(g), -cos(g), 0], x: [cos(g), sin(g), 0])
+  frame b2 = place(origin: [back_y * cos(g), sm - back_y * sin(g), h], z: [-cos(g), sin(g), 0], x: [-sin(g), -cos(g), 0])
+  screws_1 = hole(b1, at: screw_at, d: 3.6, depth: 7)
+  screws_2 = hole(b2, at: screw_at, d: 3.6, depth: 7)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame splitter_seat = place(origin: [0, 0, h], z: [0, 0, 1], x: [1, 0, 0])
+  frame face_1 = place(origin: [sm, 0, h], z: [-sin(g), cos(g), 0], x: [-cos(g), -sin(g), 0])
+  frame face_2 = place(origin: [0, sm, h], z: [cos(g), -sin(g), 0], x: [sin(g), cos(g), 0])
+  frame print_bed = place(base.bottom, at: [0, 0])
+}

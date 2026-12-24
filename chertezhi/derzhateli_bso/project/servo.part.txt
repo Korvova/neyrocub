@@ -1,0 +1,19 @@
+partdown 2
+part "Серво MG90S, 180°" {
+  // rough: copies differ by about 1 mm. The bracket has room for that. z is the shaft, and z = 0 is the shaft side of the ears.
+  material "Nylon"
+  color "#2f63b8"
+  bought
+  designation "Серво MG90S на 180° (не «360°»), с качалками и винтиками"
+  sketch body_plan on xy(-18.6) { outline = rect(22.8, 12.2, center: [5.4, 0]) }
+  body = extrude(body_plan, 22.8)
+  sketch ears_plan on xy(-2.5) { ears = rect(32.4, 12.2, center: [5.4, 0]) - repeat(circle(d: 2.2), at: [[-8.4, 0], [19.2, 0]]) }
+  ears = extrude(ears_plan, 2.5)
+  sketch boss_plan on xy(4.2) { boss = circle(d: 11.8) }
+  boss = extrude(boss_plan, 4)
+  sketch shaft_plan on xy(8.2) { spline = circle(d: 4.6) }
+  spline = extrude(shaft_plan, 3)
+  color spline "#c9a545"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shaft = place(origin: [0, 0, 11.3], z: [0, 0, 1], x: [1, 0, 0])
+}

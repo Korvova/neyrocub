@@ -1,0 +1,31 @@
+partdown 2
+part "Основание" {
+  material "6061-T6"
+  color "#a9afb7"
+  made by saw then drill then thread
+  or made by machine
+  or made by waterjet then thread
+  param thick: length = 10 in 8..15 "Толщина плиты"
+  // A stiff plate keeps every mount where it was tuned.
+  sketch plan on xy { outline = rect(750, 450, center: [25, 37.5], corner: 12) }
+  plate = extrude(plan, thick, down: true)
+  // One tapped hole for each mount screw.
+  let spots = [[-320.04, 154.04], [-306.61, 113.74], [-279.74, 140.61], [-320.04, -24.04], [-279.74, -10.61], [-306.61, 16.26], [-256, -24], [-256, 24], [-101, -50], [-101, 50], [90, -37.5], [90, 62.5], [-91, -80], [-91, 80], [-61, -80], [-61, 80], [250, -21.5], [250, 46.5], [292, -21.5], [292, 46.5], [-167, 130], [9, 113], [9, 147], [-192, 104], [-192, 156], [-112, -146], [172, -146], [-42, 31], [42, 31], [-20, -61.5], [26, -61.5], [-40, 78], [40, 78]]
+  holes = hole(plate.top, at: spots, thread: "M6")
+  // Rubber feet screw in from below.
+  feet_holes = hole(plate.bottom, at: [[-320, 157.5], [25, 157.5], [370, 157.5], [-320, -232.5], [25, -232.5], [370, -232.5]], thread: "M5", depth: 8)
+  // Tapped holes in the back edge for the hinges.
+  frame back_edge = place(origin: [25, 262.5, -6], z: [0, 1, 0], x: [1, 0, 0])
+  hinge_taps = hole(back_edge, at: [[-220, 0], [-180, 0], [180, 0], [220, 0]], thread: "M4", depth: 15)
+  frame front_edge = place(origin: [25, -187.5, -5], z: [0, -1, 0], x: [1, 0, 0])
+  latch_taps = hole(front_edge, at: [[-16, 0], [16, 0]], thread: "M4", depth: 15)
+  frame panel_edge = place(origin: [310, -187.5, -6], z: [0, -1, 0], x: [1, 0, 0])
+  panel_taps = hole(panel_edge, at: [[-24, 0], [50, 0]], thread: "M4", depth: 13)
+  small_taps = hole(plate.top, at: [[-287, -105], [-173, -105], [361, -142], [379, -142], [-327, 189], [-327, 205], [-320, -61], [-272, -61]], thread: "M4")
+  // Cables leave downward, so the hood needs no openings.
+  cable_holes = hole(plate.top, at: [[-60, 235], [110, 235], [215, -160]], d: 20)
+  rim = chamfer(edges(plate.top, plate.sides), 1)
+  frame taps = axis(holes, at: plate.top)
+  frame cables = axis(cable_holes, at: plate.top)
+  frame feet = axis(feet_holes, at: plate.bottom)
+}

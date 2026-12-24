@@ -1,0 +1,12 @@
+partdown 2
+part "Прижим лазера" {
+  material "6061-T6"
+  color "#b9bec5"
+  made by saw then drill
+  or made by machine
+  // Two of these hold the laser down, so a tug on its cable can't turn it.
+  sketch plan on xy { bar = rect(14, 74, corner: 2) }
+  bar = extrude(plan, 5)
+  screw_holes = hole(bar.top, at: [[0, -31], [0, 31]], d: 4.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

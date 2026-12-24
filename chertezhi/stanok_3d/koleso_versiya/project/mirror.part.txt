@@ -1,0 +1,12 @@
+partdown 2
+part "Зеркало 25 мм" {
+  material "Glass" (density: 0.00251 g/mm3)
+  color "#cfe3ee"
+  bought
+  designation "Зеркало плоское 25,4 × 6 мм, для 532 нм"
+  // The front face is the mirror.
+  sketch plan on yz(-6) { disc = circle(d: 25.4) }
+  disc = extrude(plan, 6)
+  rim = chamfer(edges(disc.end, disc.sides), 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

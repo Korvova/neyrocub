@@ -1,0 +1,29 @@
+partdown 2
+part "Держатель линзы" {
+  use plate = part("plate.part")
+  material "PETG"
+  color "#343a43"
+  made by print(walls: 3, infill: 25)
+  param lens_d: length = 25 in 8..30 "Диаметр линзы"
+  param lens_t: length = 3 in 1..6 "Толщина края линзы"
+  let h = plate.beam_h
+  // The back of the plate lies on the printer bed. The lens drops in from the front side.
+  sketch side on yz {
+    ring = circle(d: 42, center: [0, h])
+    leg = rect(24, h, center: [0, h / 2])
+    foot = rect(60, 5, center: [0, 2.5])
+    outline = offset(offset(ring + leg + foot, 3), -3)
+  }
+  body = extrude(side, 9)
+  sketch foot_plan on yz { foot = rect(60, 5, center: [0, 2.5]) }
+  foot = extrude(foot_plan, 32)
+  sketch rib_plan on xz { rib = polygon([[8, 4], [30, 4], [8, 24]]) }
+  rib = extrude(rib_plan, 5, both: true)
+  sketch seat_plan on yz(9) { seat = circle(d: lens_d + 0.4, center: [0, h]) }
+  pocket = cut(seat_plan, depth: lens_t + 1)
+  sketch eye_plan on yz { eye = circle(d: lens_d - 2, center: [0, h]) }
+  eye = cut(eye_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lens_seat = place(origin: [8 - lens_t, 0, h], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(body.left, at: [0, 0])
+}

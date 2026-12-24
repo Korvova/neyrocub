@@ -1,0 +1,27 @@
+partdown 2
+part "Подставка куба" {
+  material "PETG"
+  color "#4b535e"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  or made by machine, material "6061-T6"
+  // The four sides of the cube stay open for the light.
+  sketch foot_plan on xy {
+    foot = rect(100, 63, center: [0, 4.5], corner: 6)
+    s0 = slot(from: [-42, 2], to: [-42, 8], width: 6.6)
+    s1 = slot(from: [42, 2], to: [42, 8], width: 6.6)
+    outline = foot - s0 - s1
+  }
+  foot = extrude(foot_plan, 8)
+  sketch column_plan on xy { column = rect(50, 52, center: [0, -1]) }
+  column = extrude(column_plan, 40)
+  // Two posts behind the cube carry the clamp plate.
+  sketch post_plan on xy { posts = rect(11, 10, center: [-32, 31]) + rect(11, 10, center: [32, 31]) }
+  posts = extrude(post_plan, 90)
+  frame post_top = place(origin: [0, 31, 90], z: [0, 0, 1], x: [1, 0, 0])
+  clamp_taps = hole(post_top, at: [[-32, 0], [32, 0]], thread: "M4", depth: 14)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame cube_seat = place(origin: [0, 0, 40], z: [0, 0, 1])
+  frame glass_seat = place(origin: [0, -26, 40], z: [0, 0, 1])
+  frame clamp_seat = place(origin: [0, 0, 90], z: [0, 0, 1])
+}

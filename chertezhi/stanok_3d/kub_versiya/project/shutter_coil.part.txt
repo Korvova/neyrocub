@@ -1,0 +1,15 @@
+partdown 2
+part "Магнит затвора" {
+  material "1018 steel"
+  mass 45 g
+  color "#8d6a2f"
+  bought
+  designation "Поворотный соленоид 5 В с возвратной пружиной, включение 100% времени, с ушками"
+  // rough: simple body, the spring that shuts it is inside
+  sketch plan on xy { body = rect(12, 24, corner: 2) }
+  body = extrude(plan, 10)
+  sketch ears_plan on xy { ears = rect(12, 39, corner: 2) - circle(d: 3.4, center: [0, -15.2]) - circle(d: 3.4, center: [0, 15.2]) }
+  ears = extrude(ears_plan, 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame shaft = place(origin: [-6, 11, 5], z: [-1, 0, 0], x: [0, 0, 1])
+}

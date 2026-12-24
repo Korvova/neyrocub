@@ -1,0 +1,37 @@
+partdown 2
+part "Колесо с пластинами" {
+  material "6061-T6"
+  color "#d6dade"
+  made by machine
+  or made by print(walls: 5, infill: 60), material "PETG", warning "Напечатанное колесо может вести от тепла"
+  param d: length = 226 in 220..240 "Диаметр колеса"
+  param reach: length = 75 in 72..80 "Центр пластины от оси"
+  param plate_side: length = 50 in 40..50 "Сторона пластины"
+  param thick: length = 10 in 10..14 "Толщина колеса"
+  // Turning this disc chooses the plate, lifting it chooses the row.
+  sketch plan on xy { disc = circle(d: d) }
+  disc = extrude(plan, thick)
+  // Pockets from the camera side, with a thin lip below.
+  sketch pocket_plan on disc.top { pockets = spin(rect(plate_side + 0.4, plate_side + 0.4, center: [reach, 0], corner: 2), count: 6) }
+  pockets = cut(pocket_plan, depth: thick - 1.7)
+  sketch light_plan on disc.top { lights = spin(rect(plate_side - 6, plate_side - 6, center: [reach, 0], corner: 3), count: 6) }
+  lights = cut(light_plan)
+  // Seat of the small word cube, and an empty window for tuning.
+  let word_at = [88 * cos(30 deg), 88 * sin(30 deg)]
+  sketch word_plan on disc.top { word = rect(10.3, 10.3, center: word_at, corner: 1, turn: 30 deg) }
+  word = cut(word_plan, depth: thick - 1.5)
+  sketch word_light_plan on disc.top { word_light = rect(8, 8, center: word_at, corner: 1, turn: 30 deg) + circle(d: 10, center: [88 * cos(90 deg), 88 * sin(90 deg)]) }
+  word_light = cut(word_light_plan)
+  // Bolts onto the slow gearbox.
+  hub_bolts = hole(disc.top, at: ring(center: [0, 0], d: 20, count: 6), d: 3.4, counterbore_d: 6, counterbore_depth: 4)
+  // Washers under these screws hold the plates in.
+  clip_taps = hole(disc.top, at: ring(center: [0, 0], d: 212, count: 6), thread: "M3", depth: 7)
+  inner_taps = hole(disc.top, at: ring(center: [0, 0], d: 92, count: 6), thread: "M3", depth: 7)
+  rim = fillet(edges(disc.top + disc.bottom, disc.sides), 1.5)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame plate_seats = spin(place(origin: [reach, 0, 2], z: [0, 0, 1], x: [1, 0, 0]), count: 6, about: z)
+  frame mask_seats = spin(place(origin: [reach, 0, 1.7], z: [0, 0, 1], x: [1, 0, 0]), count: 6, about: z)
+  frame word_seat = place(origin: [word_at[0], word_at[1], 1.5], z: [0, 0, 1], x: [cos(30 deg), sin(30 deg), 0])
+  frame clips = axis(clip_taps, at: disc.top)
+  frame inner_clips = axis(inner_taps, at: disc.top)
+}

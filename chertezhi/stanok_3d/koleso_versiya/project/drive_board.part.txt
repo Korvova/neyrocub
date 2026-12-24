@@ -1,0 +1,18 @@
+partdown 2
+part "Плата моторов и затвора" {
+  material "FR4" (density: 0.00185 g/mm3)
+  mass 60 g
+  color "#6b2f7a"
+  bought
+  designation "Плата ESP32 с двумя драйверами TMC2209"
+  // rough: a typical board of this kind
+  sketch plan on xy { board = rect(76, 54, corner: 2) }
+  board = extrude(plan, 1.6)
+  sketch chips_plan on board.top { chips = rect(18, 16, center: [-24, 8]) + rect(18, 16, center: [0, 8]) + rect(18, 24, center: [25, 6]) }
+  chips = extrude(chips_plan, 9)
+  color chips "#24272b"
+  sketch plugs_plan on board.top { plugs = rect(60, 8, center: [0, -21]) }
+  plugs = extrude(plugs_plan, 11)
+  color plugs "#3c9a5b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

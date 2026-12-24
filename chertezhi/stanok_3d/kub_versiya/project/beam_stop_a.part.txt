@@ -1,0 +1,15 @@
+partdown 2
+part "Упор луча за первым зеркалом" {
+  material "6061-T6"
+  color "#2b2f35"
+  made by saw then drill
+  or made by machine
+  // Black metal behind the mirror: a stray beam ends here, not on the plastic hood.
+  sketch wall_side on yz { wall = rect(116, 98, center: [0, 51]) }
+  wall = extrude(wall_side, 2, down: true)
+  sketch foot_plan on xy { foot = rect(25, 32, center: [10.5, 42]) - circle(d: 4.5, center: [12, 34]) - circle(d: 4.5, center: [12, 50]) }
+  foot = extrude(foot_plan, 2)
+  frame screw_l = place(origin: [12, 34, 2], z: [0, 0, 1])
+  frame screw_r = place(origin: [12, 50, 2], z: [0, 0, 1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

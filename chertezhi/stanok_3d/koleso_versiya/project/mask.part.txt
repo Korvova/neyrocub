@@ -1,0 +1,22 @@
+partdown 2
+part "Общая заслонка места" {
+  material "PETG"
+  color "#4b535e"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  or made by machine, material "6061-T6"
+  param beam: length = 65 in 60..80 "Высота луча"
+  param wide: length = 9.4 in 4..14 "Ширина окошка"
+  param tall: length = 9.6 in 4..14 "Высота окошка"
+  sketch foot_plan on xy {
+    foot = rect(22, 62, center: [-10, -17], corner: 6)
+    s0 = slot(from: [-11, -41], to: [-11, -35], width: 6.6)
+    s1 = slot(from: [-11, -1], to: [-11, 5], width: 6.6)
+    outline = foot - s0 - s1
+  }
+  foot = extrude(foot_plan, 8)
+  // Stops the light that would spill onto far places.
+  sketch wall_side on yz(-1.5) { wall = rect(36, 74, center: [0, 37]) - rect(wide, tall, center: [0, beam]) }
+  wall = extrude(wall_side, 3)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

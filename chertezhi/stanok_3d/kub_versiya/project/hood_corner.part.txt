@@ -1,0 +1,11 @@
+partdown 2
+part "Уголок крышки" {
+  material "6061-T6"
+  color "#2b2f35"
+  made by saw
+  // Closes the seams against light.
+  sketch plan on xy(1) { angle = polygon([[373.5, -448.5], [373.5, -430], [372, -430], [372, -447], [355, -447], [355, -448.5]]) }
+  angle = extrude(plan, 287)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame seat_back = place(origin: [0, -450, 0], z: [0, 0, 1])
+}

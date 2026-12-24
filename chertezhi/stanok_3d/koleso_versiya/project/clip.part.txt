@@ -1,0 +1,14 @@
+partdown 2
+part "Винт M3 с шайбой" {
+  material "304 stainless"
+  color "#c7a24b"
+  bought
+  designation "M3 × 6 с широкой шайбой 9 мм"
+  sketch washer_plan on xy { washer = circle(d: 9) }
+  washer = extrude(washer_plan, 0.8)
+  sketch rod_plan on xy { rod = circle(d: 2.4) }
+  rod = extrude(rod_plan, 5, down: true)
+  sketch head_plan on xy(0.8) { head = circle(d: 5.5) }
+  head = extrude(head_plan, 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

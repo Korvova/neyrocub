@@ -1,0 +1,12 @@
+partdown 2
+part "Прижимное кольцо линзы" {
+  material "PETG"
+  color "#4b535e"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  or made by machine, material "6061-T6"
+  // Keeps the lens on its lip.
+  sketch plan on yz(4) { ring = circle(d: 75) - circle(d: 69) }
+  ring = extrude(plan, 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

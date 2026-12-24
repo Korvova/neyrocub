@@ -1,0 +1,27 @@
+partdown 2
+part "Основание" {
+  material "6061-T6"
+  color "#a9afb7"
+  made by saw then drill then thread
+  or made by machine
+  or made by waterjet then thread
+  param thick: length = 10 in 8..15 "Толщина плиты"
+  // A stiff plate keeps every mount where it was tuned.
+  sketch plan on xy { outline = rect(750, 450, center: [25, 37.5], corner: 12) }
+  plate = extrude(plan, thick, down: true)
+  // One tapped hole for each mount screw.
+  let spots = [[-320.04, 154.04], [-306.61, 113.74], [-279.74, 140.61], [-320.04, -24.04], [-279.74, -10.61], [-306.61, 16.26], [-214.32, 108.08], [-253.92, 147.68], [-256.04, 209.04], [-242.61, 168.74], [-215.74, 195.61], [293.04, 209.04], [252.74, 195.61], [279.61, 168.74], [-256, -24], [-256, 24], [245, 56], [293, 56], [-101, -50], [-101, 50], [74, -50], [74, 50], [-91, -80], [-91, 80], [-61, -80], [-61, 80], [155, -78], [155, 78], [208, -78], [208, 78], [200.5, -38], [200.5, 2], [294.46, -28.28], [240.72, 25.46], [321.07, -42.22], [326.72, 25.55], [362.92, -45.71], [368.58, 22.06], [-167, 130], [9, 113], [9, 147], [-192, 104], [-192, 156], [234, -72], [304, -72], [-112, -146], [172, -146]]
+  holes = hole(plate.top, at: spots, thread: "M6")
+  // Rubber feet screw in from below.
+  feet_holes = hole(plate.bottom, at: [[-320, 157.5], [25, 157.5], [370, 157.5], [-320, -232.5], [25, -232.5], [370, -232.5]], thread: "M5", depth: 8)
+  // Tapped holes in the back edge for the hinges.
+  frame back_edge = place(origin: [25, 262.5, -6], z: [0, 1, 0], x: [1, 0, 0])
+  hinge_taps = hole(back_edge, at: [[-220, 0], [-180, 0], [180, 0], [220, 0]], thread: "M4", depth: 15)
+  small_taps = hole(plate.top, at: [[-287, -120], [-173, -120], [361, -142], [379, -142]], thread: "M4")
+  // Cables leave downward, so the hood needs no openings.
+  cable_holes = hole(plate.top, at: [[-60, 235], [110, 235], [215, -160]], d: 20)
+  rim = chamfer(edges(plate.top, plate.sides), 1)
+  frame taps = axis(holes, at: plate.top)
+  frame cables = axis(cable_holes, at: plate.top)
+  frame feet = axis(feet_holes, at: plate.bottom)
+}

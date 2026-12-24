@@ -1,0 +1,32 @@
+{
+ "kristall": [
+  {
+   "M": 2,
+   "zasvetov": 2545,
+   "mln_vesov": 212,
+   "pomehi": 0.016
+  },
+  {
+   "M": 5,
+   "zasvetov": 6364,
+   "mln_vesov": 530,
+   "pomehi": 0.025
+  },
+  {
+   "M": 10,
+   "zasvetov": 12728,
+   "mln_vesov": 1061,
+   "pomehi": 0.035
+  }
+ ],
+ "pervaja_reshetka_1mVt": [
+  {
+   "S_cm_J": 0.02,
+   "sek": 250
+  },
+  {
+   "S_cm_J": 0.14,
+   "sek": 36
+  }
+ ]
+}

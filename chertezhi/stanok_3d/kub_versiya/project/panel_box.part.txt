@@ -1,0 +1,32 @@
+partdown 2
+part "Пульт" {
+  material "PETG"
+  color "#e8e4da"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // Stands on the table beside the plate: room for the stop button's full depth.
+  sketch side on yz(-70) { body = polygon([[0, -30], [0, 0], [-5, 0], [-5, 42], [-60, 34], [-60, -30]]) }
+  body = extrude(side, 140)
+  sketch hollow_side on yz(67) { hollow = polygon([[-8, -31], [-8, 38.5], [-57, 31.4], [-57, -31]]) }
+  hollow = cut(hollow_side, depth: 134)
+  frame lid = place(origin: [0, -32.5, 38], z: [0, -0.14394, 0.98959], x: [1, 0, 0])
+  stop_hole = hole(lid, at: [[-45, 0]], d: 22.5, depth: 8)
+  key_hole = hole(lid, at: [[-8, 0]], d: 16.3, depth: 8)
+  lamp_holes = hole(lid, at: [[20, 0], [40, 0]], d: 8.2, depth: 8)
+  reset_hole = hole(lid, at: [[58, 0]], d: 10.3, depth: 8)
+  // Two screws reach through the front into the edge of the plate.
+  sketch back_side on xz(10) { screw_holes = circle(d: 4.5, center: [-24, -6]) + circle(d: 4.5, center: [50, -6]) }
+  screw_holes = cut(back_side, depth: 11)
+  sketch front_side on xz(61) { key_ports = circle(d: 9, center: [-24, -6]) + circle(d: 9, center: [50, -6]) }
+  key_ports = cut(front_side, depth: 6)
+  sketch wires_side on xz(10) { wires = circle(d: 12, center: [-55, -20]) }
+  wires = cut(wires_side, depth: 11)
+  frame stop_seat = place(origin: [-45, -32.5, 38], z: [0, -0.14394, 0.98959], x: [1, 0, 0])
+  frame key_seat = place(origin: [-8, -32.5, 38], z: [0, -0.14394, 0.98959], x: [1, 0, 0])
+  frame lamp_a = place(origin: [20, -32.5, 38], z: [0, -0.14394, 0.98959], x: [1, 0, 0])
+  frame lamp_b = place(origin: [40, -32.5, 38], z: [0, -0.14394, 0.98959], x: [1, 0, 0])
+  frame reset_seat = place(origin: [58, -32.5, 38], z: [0, -0.14394, 0.98959], x: [1, 0, 0])
+  frame screw_l = place(origin: [-24, -8, -6], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_r = place(origin: [50, -8, -6], z: [0, -1, 0], x: [1, 0, 0])
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

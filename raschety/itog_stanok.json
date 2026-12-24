@@ -1,0 +1,37 @@
+{
+ "mesto_mm": [
+  4.2,
+  5.7
+ ],
+ "krug_na_linze_mm": 33.7,
+ "linza_radius_mm": 36.5,
+ "kadr_mm": [
+  12.0,
+  8.3
+ ],
+ "matrica_mm": [
+  13.2,
+  8.8
+ ],
+ "zrachok_nuzhen_mm": 14.3,
+ "zrachok_est_mm": 17.9,
+ "plastina_8_mm": {
+  "shag_slova_x_mm": 0.06,
+  "shag_y_mm": 1.42,
+  "slov_na_mesto": 10425,
+  "x96": 1000800
+ },
+ "plastina_1.5_mm": {
+  "shag_slova_x_mm": 0.319,
+  "shag_y_mm": 3.27,
+  "slov_na_mesto": 780,
+  "x96": 74880
+ },
+ "naklon_koleso_mrad": 0.1,
+ "bienie_na_R100_mkm": 10.0,
+ "polosy_tretij_luch_mkm": 3.9,
+ "piksel_mkm": 2.4,
+ "mW_na_mesto": 0.563,
+ "dzh_na_cm2_za_1s": 0.00235,
+ "obshchaya_doza_1s_x_2083_dzh_cm2": 4.9
+}

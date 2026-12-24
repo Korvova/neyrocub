@@ -1,0 +1,11 @@
+partdown 2
+part "Мягкая прокладка" {
+  use crystal = part("crystal.part")
+  let size = crystal.size
+  material "Silicone rubber" (density: 0.00115 g/mm3)
+  color "#e9edf0"
+  made by cut
+  sketch plan on xy { outline = rect(size, size) }
+  body = extrude(plan, 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

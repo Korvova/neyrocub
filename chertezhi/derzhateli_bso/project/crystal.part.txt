@@ -1,0 +1,14 @@
+partdown 2
+part "Кристалл BSO" {
+  material "BSO" (density: 0.0092 g/mm3)
+  color "#f2c94c"
+  bought
+  designation "Кристалл BSO 10 × 10 × 10 мм (есть)"
+  param size: length = 10 in 9.5..10.5 "Сторона кристалла"
+  sketch plan on xy { outline = rect(size, size) }
+  body = extrude(plan, size, both: true)
+  // The two gold faces look left and right.
+  color body.left "#d9a441"
+  color body.right "#d9a441"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

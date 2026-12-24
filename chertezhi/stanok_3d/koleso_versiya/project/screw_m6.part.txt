@@ -1,0 +1,18 @@
+partdown 2
+part "Винт M6" {
+  material "304 stainless"
+  color "#d4d7db"
+  bought
+  designation "ISO 7380 M6 × 16 с шайбой"
+  // rough: thread and hex socket simplified
+  sketch rod_plan on xy(8) { rod = circle(d: 6) }
+  rod = extrude(rod_plan, 16, down: true)
+  sketch washer_plan on xy(8) { washer = circle(d: 12) }
+  washer = extrude(washer_plan, 1.2)
+  sketch head_plan on xy(9.2) { head = circle(d: 10.5) }
+  head = extrude(head_plan, 3.3)
+  soft = fillet(edges(head.top, head.sides), 2)
+  sketch hex_plan on head.top { hex = ngon(6, across: 4) }
+  socket = cut(hex_plan, depth: 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

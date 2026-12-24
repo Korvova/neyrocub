@@ -1,0 +1,12 @@
+partdown 2
+part "Контакты кнопки «стоп»" {
+  material "ABS"
+  mass 30 g
+  color "#33373d"
+  bought
+  designation ""
+  // Snaps on from below, comes with the button.
+  sketch plan on xy(-55) { body = rect(24, 26, corner: 2) }
+  body = extrude(plan, 43)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

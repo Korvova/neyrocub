@@ -1,0 +1,16 @@
+partdown 2
+part "Пластиковый винт M4" {
+  material "PA66" (density: 0.00114 g/mm3)
+  color "#f3f1ea"
+  bought
+  param length: length = 10 in 6..16 "Длина винта"
+  designation "Винт M4 × {length} мм из нейлона"
+  sketch head_plan on xy { head = circle(d: 8) - rect(1, 9) }
+  sketch base_plan on xy { base = circle(d: 8) }
+  base = extrude(base_plan, 1.4)
+  sketch top_plan on base.end { head = circle(d: 8) - rect(1, 9) }
+  top = extrude(top_plan, 1.4)
+  sketch rod_plan on xy { rod = circle(d: 4) }
+  rod = extrude(rod_plan, length, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Крышка: перед" {
+  material "PMMA" (density: 0.00119 g/mm3)
+  color "#f0702a"
+  made by laser
+  or made by saw
+  // Orange plastic stops green light but lets you look in.
+  sketch plan on xz(444) { outline = rect(744, 284, center: [0, 143.0]) }
+  sheet = extrude(plan, 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

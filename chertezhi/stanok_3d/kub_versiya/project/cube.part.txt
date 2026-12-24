@@ -1,0 +1,12 @@
+partdown 2
+part "Куб-память 5 см" {
+  material "PMMA" (density: 0.00119 g/mm3)
+  color "#f2a51e"
+  made by cast then grind
+  or made by saw then grind
+  param side: length = 50 in 40..50 "Сторона куба"
+  // All weights live in this one block. It never moves.
+  sketch plan on xy { block = rect(side, side) }
+  block = extrude(plan, side)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

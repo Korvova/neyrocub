@@ -1,0 +1,17 @@
+partdown 2
+part "Качалка серво" {
+  // Comes with the servo. z = 0 is the lower side of its arm.
+  material "Nylon"
+  color "#f1f1ee"
+  bought
+  designation ""
+  sketch arm_plan on xy {
+    hub = circle(d: 7)
+    arm = polygon([[0, -2.9], [-16, -2], [-16, 2], [0, 2.9]])
+    outline = hub + arm - circle(d: 2.4)
+  }
+  arm = extrude(arm_plan, 1.6)
+  sketch hub_plan on xy(-1.9) { ring = circle(d: 7) - circle(d: 4.7) }
+  hub = extrude(hub_plan, 1.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

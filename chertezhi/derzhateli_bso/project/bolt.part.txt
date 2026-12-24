@@ -1,0 +1,13 @@
+partdown 2
+part "Болт M3 зеркала" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  param length: length = 25 in 22..30 "Длина болта"
+  designation "Болт M3 × {length} мм, шестигранная головка"
+  sketch head_plan on xy { head = ngon(6, across: 5.5) }
+  head = extrude(head_plan, 2)
+  sketch rod_plan on xy { rod = circle(d: 3) }
+  rod = extrude(rod_plan, length, down: true)
+  frame seat = place(origin: [0, 0, -2.7], z: [0, 0, -1], x: [1, 0, 0])
+}

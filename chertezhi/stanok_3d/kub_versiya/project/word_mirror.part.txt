@@ -1,0 +1,11 @@
+partdown 2
+part "Зеркало слова" {
+  material "Glass" (density: 0.00251 g/mm3)
+  color "#cfe3ee"
+  bought
+  designation "Зеркало плоское 34 × 40 × 4 мм, напыление спереди, для 532 нм"
+  // The face toward the cube is the mirror.
+  sketch plan on xy { pane = polygon([[-12.02, -12.02], [12.02, 12.02], [14.85, 9.19], [-9.19, -14.85]]) }
+  pane = extrude(plan, 40)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

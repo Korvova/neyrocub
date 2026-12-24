@@ -1,0 +1,14 @@
+partdown 2
+part "Точечное отверстие" {
+  material "304 stainless"
+  color "#50565e"
+  bought
+  designation "Диафрагма 10 мкм в оправе 25 мм"
+  // Cleans the beam. The real hole is 0.01 mm, drawn larger.
+  // rough: hole drawn as 1 mm to be seen
+  sketch plan on yz { disc = circle(d: 25) - circle(d: 1) }
+  disc = extrude(plan, 2)
+  sketch rim_plan on yz(-4) { ring = circle(d: 34) - circle(d: 24.6) }
+  ring = extrude(rim_plan, 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

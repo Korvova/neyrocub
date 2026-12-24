@@ -1,0 +1,11 @@
+partdown 2
+part "Ключ концевика" {
+  material "304 stainless"
+  color "#c8452f"
+  bought
+  designation ""
+  // Fixed to the hood front, comes with the switch.
+  sketch side on yz(-6) { key = polygon([[-444, 40], [-441.5, 40], [-441.5, 72.5], [-425.5, 72.5], [-425.5, 39], [-423.5, 39], [-423.5, 75], [-444, 75]]) }
+  key = extrude(side, 12)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

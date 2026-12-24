@@ -1,0 +1,16 @@
+partdown 2
+part "Колодка для указки" {
+  material "PETG"
+  color "#f0b429"
+  made by print(walls: 4, infill: 40)
+  param d: length = 14 in 8..24 "Диаметр указки"
+  // As tall as the laser, so the same two bars clamp it and the beam runs at the same height.
+  sketch side on yz(-60) { block = rect(50, 50, center: [0, 25], corner: 2) - circle(d: d + 0.6, center: [0, 25]) }
+  block = extrude(side, 120)
+  // Reaches the pointer's button.
+  sketch window_plan on xy(50) { window = rect(24, 12) }
+  window = cut(window_plan, depth: 25)
+  // Four screws center the pointer.
+  top_screws = hole(block.side(block.top), at: [[-25, 0], [25, 0]], thread: "M3", depth: 24)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

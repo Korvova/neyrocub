@@ -1,0 +1,17 @@
+partdown 2
+part "Петля с торможением" {
+  material "304 stainless"
+  color "#8f969f"
+  bought
+  designation "Фрикционная петля 60 мм, момент 6 Н·м, нержавейка"
+  // rough: this half stays on the base, the other half moves with the hood
+  sketch leaf_side on xz(0) { leaf = rect(60, 9, center: [0, -5.5]) - rect(20.6, 4, center: [0, -2]) - circle(d: 4.4, center: [-20, -6]) - circle(d: 4.4, center: [20, -6]) }
+  leaf = extrude(leaf_side, 2.5, down: true)
+  sketch pin_side on yz(-30) { pin = circle(d: 6, center: [4, 1]) }
+  pin = extrude(pin_side, 60)
+  sketch gap_plan on yz(10.3) { gap = circle(d: 7, center: [4, 1]) }
+  gap = cut(gap_plan, depth: 20.6)
+  frame screw_l = place(origin: [-20, 2.5, -6], z: [0, 1, 0], x: [1, 0, 0])
+  frame screw_r = place(origin: [20, 2.5, -6], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

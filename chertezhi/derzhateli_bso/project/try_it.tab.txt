@@ -1,0 +1,583 @@
+{
+ "title": "Try it",
+ "about": "Как кнопка открывает второй луч и где искать след записи. Свет и пятна нарисованы, это не расчёт",
+ "show": "world",
+ "format": "3.154",
+ "physics": 8,
+ "result": "illustrated",
+ "floor": {
+  "z": "-plate.thick",
+  "material": "wood",
+  "color": "#7d6a55"
+ },
+ "design": {
+  "fixed": true,
+  "finish": {
+   "mirrors": "metal",
+   "splitter": "glass",
+   "small_lens": "glass",
+   "big_lens": "glass",
+   "crystal": "gloss",
+   "window_glasses": "glass"
+  }
+ },
+ "joints": {
+  "shutter": {
+   "friction": "0.0002 N·m"
+  },
+  "lever": {
+   "friction": "0.002 N·m"
+  }
+ },
+ "let": {
+  "sx": "main.sx",
+  "sy": "main.sy",
+  "cx": "main.cx",
+  "cy": "main.cy",
+  "sm": "plate.sm",
+  "h": "plate.beam_h",
+  "half": "plate.cross / 2",
+  "f": "110 / plate.reach",
+  "sa": "280 * sin(half)",
+  "ca": "280 * cos(half)"
+ },
+ "props": {
+  "paper": {
+   "on": "screen",
+   "at": [
+    0,
+    -0.25,
+    "h + plate.thick"
+   ],
+   "shapes": [
+    {
+     "box": [
+      120,
+      0.3,
+      70
+     ],
+     "color": "#f7f7f2",
+     "material": "paper",
+     "ghost": true
+    }
+   ]
+  },
+  "ray_wide": {
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0.45,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "sx - 144.5",
+       "sy",
+       "h"
+      ],
+      [
+       "sx - 54.5",
+       "sy",
+       "h"
+      ]
+     ],
+     "d": [
+      1.4,
+      11
+     ],
+     "finish": "glow",
+     "color": "#35ff5a",
+     "ghost": true
+    }
+   ]
+  },
+  "ray_in": {
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0.4,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "sx - 54.5",
+       "sy",
+       "h"
+      ],
+      [
+       "sx",
+       "sy",
+       "h"
+      ]
+     ],
+     "d": 11,
+     "finish": "glow",
+     "color": "#35ff5a",
+     "ghost": true
+    }
+   ]
+  },
+  "ray_1a": {
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0.4,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "sx",
+       "sy",
+       "h"
+      ],
+      [
+       "sx + sm",
+       "sy",
+       "h"
+      ]
+     ],
+     "d": 11,
+     "finish": "glow",
+     "color": "#35ff5a",
+     "ghost": true
+    }
+   ]
+  },
+  "ray_1b": {
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0.4,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "sx + sm",
+       "sy",
+       "h"
+      ],
+      [
+       "cx",
+       "cy",
+       "h"
+      ]
+     ],
+     "d": 11,
+     "finish": "glow",
+     "color": "#35ff5a",
+     "ghost": true
+    }
+   ]
+  },
+  "ray_1c": {
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0.3,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "cx",
+       "cy",
+       "h"
+      ],
+      [
+       "cx + 0.70711 * (ca - sa)",
+       "cy + 0.70711 * (ca + sa)",
+       "h"
+      ]
+     ],
+     "d": 10,
+     "finish": "glow",
+     "color": "#35ff5a",
+     "ghost": true
+    }
+   ]
+  },
+  "ray_2a": {
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0.4,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "sx",
+       "sy",
+       "h"
+      ],
+      [
+       "sx",
+       "sy + sm",
+       "h"
+      ]
+     ],
+     "d": 11,
+     "finish": "glow",
+     "color": "#35ff5a",
+     "ghost": true
+    }
+   ]
+  },
+  "ray_2b": {
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0.4,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "sx",
+       "sy + sm",
+       "h"
+      ],
+      [
+       "sx + (cx - sx) * f",
+       "sy + sm + (cy - sy - sm) * f",
+       "h"
+      ]
+     ],
+     "d": 11,
+     "finish": "glow",
+     "color": "#35ff5a",
+     "ghost": true
+    }
+   ]
+  },
+  "ray_2c": {
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "sx + (cx - sx) * f",
+       "sy + sm + (cy - sy - sm) * f",
+       "h"
+      ],
+      [
+       "cx",
+       "cy",
+       "h"
+      ]
+     ],
+     "d": 11,
+     "finish": "glow",
+     "color": "#35ff5a",
+     "ghost": true
+    }
+   ]
+  },
+  "ray_2d": {
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "cx",
+       "cy",
+       "h"
+      ],
+      [
+       "cx + 0.70711 * (ca + sa)",
+       "cy + 0.70711 * (ca - sa)",
+       "h"
+      ]
+     ],
+     "d": 10,
+     "finish": "glow",
+     "color": "#35ff5a",
+     "ghost": true
+    }
+   ]
+  },
+  "memory_ray": {
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "cx",
+       "cy",
+       "h"
+      ],
+      [
+       "cx + 0.70711 * (ca + sa)",
+       "cy + 0.70711 * (ca - sa)",
+       "h"
+      ]
+     ],
+     "d": 10,
+     "finish": "glow",
+     "color": "#35ff5a",
+     "ghost": true
+    }
+   ]
+  },
+  "spot_1": {
+   "on": "screen",
+   "at": [
+    "-sa",
+    -0.8,
+    "h + plate.thick"
+   ],
+   "opacity": 1,
+   "shapes": [
+    {
+     "cylinder": [
+      11,
+      0.6
+     ],
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "finish": "glow",
+     "color": "#35ff5a",
+     "ghost": true
+    }
+   ]
+  },
+  "spot_2": {
+   "on": "screen",
+   "at": [
+    "sa",
+    -0.8,
+    "h + plate.thick"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      11,
+      0.6
+     ],
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "finish": "glow",
+     "color": "#35ff5a",
+     "ghost": true
+    }
+   ]
+  },
+  "memory_spot": {
+   "on": "screen",
+   "at": [
+    "sa",
+    -0.8,
+    "h + plate.thick"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      11,
+      0.6
+     ],
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "finish": "glow",
+     "color": "#35ff5a",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "materials": {
+  "BSO": {
+   "like": "glass"
+  }
+ },
+ "camera": {
+  "from": [
+   -12,
+   52
+  ],
+  "at": [
+   20,
+   60,
+   10
+  ],
+  "span": 1040
+ },
+ "scenes": [
+  {
+   "title": "Запись",
+   "seconds": 12,
+   "expect": [
+    "joint of shutter under 3"
+   ],
+   "inputs": [
+    "370 mm <= plate.reach <= 390 mm",
+    "small_lens.focus = -10",
+    "big_lens.focus = 100"
+   ],
+   "steps": [
+    {
+     "t": 0.3,
+     "for": 0.3,
+     "change": "push_button",
+     "color": "#ff8a70",
+     "button": "Нажать кнопку"
+    },
+    {
+     "t": 0.6,
+     "for": 0.4,
+     "change": "push_button",
+     "color": "#c9483a"
+    },
+    {
+     "t": 0.4,
+     "for": 0.6,
+     "change": "crystal_lid",
+     "opacity": 0.25
+    },
+    {
+     "t": 0.4,
+     "for": 0.6,
+     "change": "crystal_box",
+     "opacity": 0.35
+    },
+    {
+     "t": 2.4,
+     "for": 0.5,
+     "drive": "lever",
+     "to": 65,
+     "most": "0.15 N·m"
+    },
+    {
+     "t": 2.7,
+     "for": 0.2,
+     "change": "ray_2c",
+     "opacity": 0.4
+    },
+    {
+     "t": 2.7,
+     "for": 0.2,
+     "change": "ray_2d",
+     "opacity": 0.3
+    },
+    {
+     "t": 2.7,
+     "for": 0.2,
+     "change": "spot_2",
+     "opacity": 1
+    },
+    {
+     "t": 2.9,
+     "for": 1.2,
+     "change": "crystal",
+     "glow": 0.8,
+     "color": "#8dff6a"
+    },
+    {
+     "t": 4.1,
+     "for": 0.5,
+     "drive": "lever",
+     "to": -3,
+     "most": "0.15 N·m"
+    },
+    {
+     "t": 4.4,
+     "for": 0.2,
+     "change": "ray_2c",
+     "opacity": 0
+    },
+    {
+     "t": 4.4,
+     "for": 0.2,
+     "change": "ray_2d",
+     "opacity": 0
+    },
+    {
+     "t": 4.4,
+     "for": 0.2,
+     "change": "spot_2",
+     "opacity": 0
+    },
+    {
+     "t": 4.4,
+     "for": 0.2,
+     "change": "memory_ray",
+     "opacity": 0.12
+    },
+    {
+     "t": 4.4,
+     "for": 0.2,
+     "change": "memory_spot",
+     "opacity": 0.45
+    },
+    {
+     "t": 8,
+     "for": 1.2,
+     "change": "memory_ray",
+     "opacity": 0,
+     "button": "Стереть"
+    },
+    {
+     "t": 8,
+     "for": 1.2,
+     "change": "memory_spot",
+     "opacity": 0
+    },
+    {
+     "t": 8,
+     "for": 1.2,
+     "change": "crystal",
+     "glow": 0,
+     "color": "#f2c94c"
+    },
+    {
+     "t": 9.6,
+     "for": 0.4,
+     "change": "crystal_lid",
+     "opacity": 1
+    },
+    {
+     "t": 9.6,
+     "for": 0.4,
+     "change": "crystal_box",
+     "opacity": 1
+    }
+   ]
+  }
+ ]
+}

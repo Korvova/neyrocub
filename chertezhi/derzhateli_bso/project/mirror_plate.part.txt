@@ -1,0 +1,20 @@
+partdown 2
+part "Площадка зеркала" {
+  use core = part("core.part")
+  material "PETG"
+  color "#4b5461"
+  made by print(walls: 4, infill: 50)
+  sketch plan on xy { outline = rect(30, 54, corner: 2) }
+  body = extrude(plan, 5)
+  // Low ledge under the mirror.
+  sketch ledge_plan on body.top { ledge = rect(30, 1.6, center: [0, -16]) }
+  ledge = extrude(ledge_plan, 1.4)
+  holes = hole(body.top, at: [[-11, 21.5], [11, 21.5], [0, -21.5]], d: 3.3)
+  // Hex pockets keep the bolt heads from turning.
+  sketch hex_plan on body.top { hexes = repeat(ngon(6, across: 5.8), at: [[-11, 21.5], [11, 21.5], [0, -21.5]]) }
+  hexes = cut(hex_plan, depth: 2.3)
+  frame face = place(origin: [0, 0, 5 + core.mirror_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame mirror_seat = place(origin: [0, 0, 5], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolts = axis(holes, at: body.bottom)
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

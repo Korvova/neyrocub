@@ -1,0 +1,11 @@
+partdown 2
+part "Светоделитель 50 мм" {
+  material "Glass" (density: 0.00251 g/mm3)
+  color "#9fd8c0"
+  bought
+  designation "Светоделитель 50 × 50 × 3 мм, 50:50, 45°, 532 нм"
+  // Brings the side beam and the answer together.
+  sketch side on yz(-3) { glass = rect(50, 50) }
+  glass = extrude(side, 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

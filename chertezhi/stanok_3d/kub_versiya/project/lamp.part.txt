@@ -1,0 +1,11 @@
+partdown 2
+part "Лампочка" {
+  material "ABS"
+  mass 5 g
+  color "#f0b429"
+  bought
+  designation "Светодиод 8 мм в оправе, 5 В"
+  sketch half on xz { half = polygon([[0, 0], [6, 0], [6, 2], [4, 2], [4, 5], [2.5, 7], [0, 7.5]]) }
+  body = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

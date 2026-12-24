@@ -1,0 +1,38 @@
+partdown 2
+part "Держатель лазера" {
+  use plate = part("plate.part")
+  use laser = part("laser.part")
+  material "PETG"
+  color "#343a43"
+  made by print(walls: 4, infill: 30)
+  param long: length = 46 in 36..60 "Длина держателя"
+  param screw: length = 20 in 16..25 "Длина винтов M3"
+  let h = plate.beam_h
+  // why: the lower screws lean only 15 degrees, so a hex key clears the plate
+  let low = 15 deg
+  // One outline, pulled along the beam. It prints standing on its end, so nothing overhangs.
+  sketch side on yz {
+    ring = circle(d: 45, center: [0, h])
+    leg = rect(26, h - 16, center: [0, (h - 16) / 2])
+    foot = rect(60, 6, center: [0, 3])
+    bore = circle(d: 28, center: [0, h])
+    outline = offset(offset(ring + leg + foot, 3), -3) - bore
+  }
+  body = extrude(side, long, both: true)
+  // Three centering screws at each end hold any laser from 8 to 24 mm.
+  frame top_f = place(origin: [long / 2 - 9, 0, h + 22.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame left_f = place(origin: [long / 2 - 9, 22.5 * cos(low), h - 22.5 * sin(low)], z: [0, cos(low), -sin(low)], x: [1, 0, 0])
+  frame right_f = place(origin: [long / 2 - 9, -22.5 * cos(low), h - 22.5 * sin(low)], z: [0, -cos(low), -sin(low)], x: [1, 0, 0])
+  top_h = hole(top_f, at: [[0, 0], [18 - long, 0]], thread: "M3", depth: 10)
+  left_h = hole(left_f, at: [[0, 0], [18 - long, 0]], thread: "M3", depth: 10)
+  right_h = hole(right_f, at: [[0, 0], [18 - long, 0]], thread: "M3", depth: 10)
+  let r = laser.d / 2
+  frame tips_a = place(origin: [long / 2 - 9, 0, h + r], z: [0, 0, 1], x: [1, 0, 0])
+  frame tips_b = place(origin: [9 - long / 2, 0, h + r], z: [0, 0, 1], x: [1, 0, 0])
+  frame tips_c = place(origin: [long / 2 - 9, r * cos(low), h - r * sin(low)], z: [0, cos(low), -sin(low)], x: [1, 0, 0])
+  frame tips_d = place(origin: [9 - long / 2, r * cos(low), h - r * sin(low)], z: [0, cos(low), -sin(low)], x: [1, 0, 0])
+  frame tips_e = place(origin: [long / 2 - 9, -r * cos(low), h - r * sin(low)], z: [0, -cos(low), -sin(low)], x: [1, 0, 0])
+  frame tips_f = place(origin: [9 - long / 2, -r * cos(low), h - r * sin(low)], z: [0, -cos(low), -sin(low)], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.left, at: [0, 0])
+}

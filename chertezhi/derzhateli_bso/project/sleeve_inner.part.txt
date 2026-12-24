@@ -1,0 +1,26 @@
+partdown 2
+part "Гильза резистора" {
+  // The axis is z. The closed end stands on the printer bed. One resistor and both glued joints lie inside.
+  material "PETG"
+  color "#e07b2c"
+  made by print(walls: 6, infill: 100)
+  param bore: length = 12 in 11..14 "Место внутри"
+  param room: length = 76 in 60..90 "Длина места внутри"
+  param wire_d: length = 3.6 in 2..5 "Отверстие под провод"
+  let od = bore + 6
+  let solid = 18
+  let total = solid + room
+  sketch flange_plan on xy { flange = rect(od + 7, od + 7, corner: 3) }
+  flange = extrude(flange_plan, 6)
+  sketch tube_plan on xy { tube = circle(d: od) }
+  tube = extrude(tube_plan, total)
+  sketch bore_plan on tube.end { hollow = circle(d: bore) }
+  cavity = cut(bore_plan, depth: room)
+  wire = hole(flange.bottom, at: [0, 0], d: wire_d)
+  frame lock_f = place(origin: [0, od / 2, 12], z: [0, 1, 0], x: [1, 0, 0])
+  lock = hole(lock_f, at: [0, 0], thread: "M4", depth: od / 2 - 4.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame resistor_seat = place(origin: [0, 0, solid + room / 2], z: [0, 1, 0], x: [1, 0, 0])
+  frame shoulder = place(origin: [0, 0, 6], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(flange.bottom, at: [0, 0])
+}

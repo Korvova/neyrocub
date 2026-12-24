@@ -1,0 +1,15 @@
+partdown 2
+part "Шторка" {
+  material "PETG"
+  color "#c9483a"
+  made by print(walls: 3, infill: 100)
+  sketch plan on xz {
+    arm = slot(from: [0, 0], to: [-30, 0], width: 12)
+    blade = rect(24, 24, center: [-32, 0], corner: 2)
+    outline = arm + blade - circle(d: 3.4)
+  }
+  body = extrude(plan, 3)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame outside = place(origin: [0, -3, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(body.back, at: [0, 0])
+}

@@ -1,0 +1,26 @@
+partdown 2
+part "Крышка: зад" {
+  material "PMMA" (density: 0.00119 g/mm3)
+  color "#f0702a"
+  made by laser
+  or made by saw
+  // Orange plastic stops green light but lets you look in.
+  sketch plan on xz(3) { outline = rect(744, 284, center: [0, 143.0]) - circle(d: 4.5, center: [-330, 17]) - circle(d: 4.5, center: [-222, 17]) - circle(d: 4.5, center: [-178, 17]) - circle(d: 4.5, center: [0, 17]) - circle(d: 4.5, center: [178, 17]) - circle(d: 4.5, center: [222, 17]) - circle(d: 4.5, center: [330, 17]) }
+  sheet = extrude(plan, 3)
+  frame pivot = place(origin: [0, 4, 1], z: [-1, 0, 0], x: [0, 0, 1])
+  frame bolt_0 = place(origin: [-330, 1, 17], z: [0, 1, 0], x: [1, 0, 0])
+  frame nut_0 = place(origin: [-330, -9, 17], z: [0, -1, 0], x: [1, 0, 0])
+  frame bolt_1 = place(origin: [-222, 3, 17], z: [0, 1, 0], x: [1, 0, 0])
+  frame nut_1 = place(origin: [-222, -9, 17], z: [0, -1, 0], x: [1, 0, 0])
+  frame bolt_2 = place(origin: [-178, 3, 17], z: [0, 1, 0], x: [1, 0, 0])
+  frame nut_2 = place(origin: [-178, -9, 17], z: [0, -1, 0], x: [1, 0, 0])
+  frame bolt_3 = place(origin: [0, 1, 17], z: [0, 1, 0], x: [1, 0, 0])
+  frame nut_3 = place(origin: [0, -9, 17], z: [0, -1, 0], x: [1, 0, 0])
+  frame bolt_4 = place(origin: [178, 3, 17], z: [0, 1, 0], x: [1, 0, 0])
+  frame nut_4 = place(origin: [178, -9, 17], z: [0, -1, 0], x: [1, 0, 0])
+  frame bolt_5 = place(origin: [222, 3, 17], z: [0, 1, 0], x: [1, 0, 0])
+  frame nut_5 = place(origin: [222, -9, 17], z: [0, -1, 0], x: [1, 0, 0])
+  frame bolt_6 = place(origin: [330, 1, 17], z: [0, 1, 0], x: [1, 0, 0])
+  frame nut_6 = place(origin: [330, -9, 17], z: [0, -1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

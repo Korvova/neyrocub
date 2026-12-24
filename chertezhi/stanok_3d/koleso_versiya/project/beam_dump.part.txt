@@ -1,0 +1,22 @@
+partdown 2
+part "Ловушка света" {
+  material "PETG"
+  color "#4b535e"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  or made by machine, material "6061-T6"
+  param beam: length = 65 in 60..80 "Высота луча"
+  sketch foot_plan on xy {
+    foot = rect(88, 22, corner: 6)
+    s0 = slot(from: [-38, 0], to: [-32, 0], width: 6.6)
+    s1 = slot(from: [32, 0], to: [38, 0], width: 6.6)
+    outline = foot - s0 - s1
+  }
+  foot = extrude(foot_plan, 8)
+  sketch body_plan on xy { body = rect(54, 22, corner: 3) }
+  body = extrude(body_plan, beam + 26)
+  // A deep pocket swallows the leftover light.
+  sketch mouth_side on body.back { mouth = rect(48, 46, center: [0, beam]) }
+  mouth = cut(mouth_side, depth: 19)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

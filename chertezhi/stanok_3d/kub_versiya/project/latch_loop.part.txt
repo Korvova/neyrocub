@@ -1,0 +1,11 @@
+partdown 2
+part "Петля защёлки" {
+  material "304 stainless"
+  color "#d4d7db"
+  bought
+  designation ""
+  // Drawn latched. A hand swings it off the hook before the hood lifts.
+  sketch side on xz(5) { hoop = rect(24, 21.4, center: [0, 4.9]) - rect(18, 15.4, center: [0, 4.9]) }
+  hoop = extrude(side, 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

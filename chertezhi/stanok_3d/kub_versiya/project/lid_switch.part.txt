@@ -1,0 +1,12 @@
+partdown 2
+part "Выключатель крышки" {
+  material "ABS"
+  mass 8 g
+  color "#e8e4da"
+  bought
+  designation "Магнитный датчик крышки (геркон с ответной частью)"
+  // Cuts laser power as soon as the hood lifts.
+  sketch plan on xy { body = rect(28, 11, corner: 1) }
+  body = extrude(plan, 17)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

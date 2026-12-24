@@ -1,0 +1,23 @@
+partdown 2
+part "Стойка зеркала слова" {
+  material "PETG"
+  color "#4b535e"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  or made by machine, material "6061-T6"
+  // Turns the word half of the light into the side of the cube.
+  sketch foot_plan on xy {
+    foot = rect(64, 40, center: [4, -44], corner: 6)
+    s0 = slot(from: [-19, -51], to: [-19, -45], width: 6.6)
+    s1 = slot(from: [27, -51], to: [27, -45], width: 6.6)
+    outline = foot - s0 - s1
+  }
+  foot = extrude(foot_plan, 8)
+  sketch column_plan on xy { column = polygon([[-9.19, -14.85], [14.85, 9.19], [18, 9.19], [18, -36], [-9.19, -36]]) }
+  column = extrude(column_plan, 86)
+  // A small shelf under the glass.
+  sketch shelf_plan on xy(40) { shelf = polygon([[-12.02, -12.02], [12.02, 12.02], [14.85, 9.19], [-9.19, -14.85]]) }
+  shelf = extrude(shelf_plan, 5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame glass_seat = place(origin: [0, 0, 45], z: [0, 0, 1])
+}

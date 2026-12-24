@@ -1,0 +1,22 @@
+partdown 2
+part "Мотор колеса с редуктором" {
+  material "Steel" (density: 0.007 g/mm3)
+  mass 650 g
+  color "#2a2d32"
+  bought
+  designation "NEMA17 с волновым редуктором 50:1 или 100:1"
+  // rough: outline of a small harmonic gearmotor, check yours
+  sketch gear_plan on xy { box = rect(42, 42, corner: 5) }
+  gear = extrude(gear_plan, 33, down: true)
+  sketch motor_plan on xy(-34) { motor = rect(42, 42, corner: 4) }
+  motor = extrude(motor_plan, 34, down: true)
+  sketch neck_plan on xy(-35) { neck = circle(d: 36) }
+  neck = extrude(neck_plan, 3)
+  color gear "#9aa1aa"
+  // The slow output that turns the wheel.
+  sketch out_plan on xy { out = circle(d: 28) }
+  out = extrude(out_plan, 11)
+  taps = hole(out.end, at: ring(center: [0, 0], d: 20, count: 6), thread: "M3", depth: 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame out_face = place(origin: [0, 0, 11], z: [0, 0, 1], x: [1, 0, 0])
+}

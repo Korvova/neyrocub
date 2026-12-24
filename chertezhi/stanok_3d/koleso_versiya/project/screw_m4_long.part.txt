@@ -1,0 +1,15 @@
+partdown 2
+part "Винт M4 длинный" {
+  material "304 stainless"
+  color "#d4d7db"
+  bought
+  designation "ISO 7380 M4 × 70"
+  // rough: thread simplified
+  sketch rod_plan on xy { rod = circle(d: 4) }
+  rod = extrude(rod_plan, 70, down: true)
+  sketch head_plan on xy { head = circle(d: 7.6) }
+  head = extrude(head_plan, 2.2)
+  sketch hex_plan on head.top { hex = ngon(6, across: 2.5) }
+  socket = cut(hex_plan, depth: 1.32)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Кнопка сброса" {
+  material "ABS"
+  mass 6 g
+  color "#2a6fd6"
+  bought
+  designation "Кнопка 10 мм без фиксации, синяя"
+  sketch half on xz { half = polygon([[0, 0], [5.5, 0], [5.5, 2], [4, 2], [4, 4], [0, 4]]) }
+  body = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

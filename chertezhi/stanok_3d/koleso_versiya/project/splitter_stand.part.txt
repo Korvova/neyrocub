@@ -1,0 +1,23 @@
+partdown 2
+part "Стойка делителя 90 на 10" {
+  material "PETG"
+  color "#4b535e"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  or made by machine, material "6061-T6"
+  param beam: length = 65 in 60..80 "Высота луча"
+  sketch foot_plan on xy {
+    foot = rect(18, 72, center: [-3, 0], corner: 6)
+    s0 = slot(from: [-3, -30], to: [-3, -26], width: 6.6)
+    s1 = slot(from: [-3, 26], to: [-3, 30], width: 6.6)
+    outline = foot - s0 - s1
+  }
+  foot = extrude(foot_plan, 8)
+  // Thin and open behind, so most of the light goes straight on.
+  sketch wall_side on yz(-6) { wall = rect(34, 84, center: [0, 42], corner: 3) - circle(d: 22, center: [0, beam]) }
+  wall = extrude(wall_side, 6)
+  sketch seat_side on yz { seat_cut = circle(d: 25.6, center: [0, beam]) }
+  seat_cut = cut(seat_side, depth: 3)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame head = place(origin: [0, 0, beam], z: [0, 0, 1])
+}

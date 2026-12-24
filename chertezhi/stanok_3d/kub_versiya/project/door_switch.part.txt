@@ -1,0 +1,18 @@
+partdown 2
+part "Концевик крышки с ключом" {
+  material "ABS"
+  mass 120 g
+  color "#d8b21f"
+  bought
+  designation "Концевик безопасности с ключом-язычком, принудительное размыкание"
+  // rough: pulling the key out forces the contacts apart, even if they stuck
+  sketch foot_plan on xy { foot = rect(30, 40, center: [0, 7], corner: 2) - circle(d: 4.5, center: [-9, 20]) - circle(d: 4.5, center: [9, 20]) }
+  foot = extrude(foot_plan, 6)
+  sketch plan on xy { body = rect(30, 26, corner: 2) }
+  body = extrude(plan, 50)
+  sketch slot_plan on xy(50) { slit = rect(16, 7) }
+  slit = cut(slot_plan, depth: 14)
+  frame screw_l = place(origin: [-9, 20, 6], z: [0, 0, 1])
+  frame screw_r = place(origin: [9, 20, 6], z: [0, 0, 1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

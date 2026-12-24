@@ -1,0 +1,31 @@
+partdown 2
+part "Чёрная накладка с окошками" {
+  material "PET film" (density: 0.00138 g/mm3)
+  color "#202226"
+  made by laser
+  or made by cut
+  param side: length = 50 in 40..50 "Сторона"
+  // One window for each place, turned to face the wheel's axle.
+  sketch plan on xy {
+    sheet = rect(side, side, corner: 2.5)
+    w00 = rect(5.7, 4.2, center: [-16.5, -16.5], turn: -15.75 deg)
+    w01 = rect(5.7, 4.2, center: [-16.5, -5.5], turn: -5.37 deg)
+    w02 = rect(5.7, 4.2, center: [-16.5, 5.5], turn: 5.37 deg)
+    w03 = rect(5.7, 4.2, center: [-16.5, 16.5], turn: 15.75 deg)
+    w10 = rect(5.7, 4.2, center: [-5.5, -16.5], turn: -13.36 deg)
+    w11 = rect(5.7, 4.2, center: [-5.5, -5.5], turn: -4.52 deg)
+    w12 = rect(5.7, 4.2, center: [-5.5, 5.5], turn: 4.52 deg)
+    w13 = rect(5.7, 4.2, center: [-5.5, 16.5], turn: 13.36 deg)
+    w20 = rect(5.7, 4.2, center: [5.5, -16.5], turn: -11.58 deg)
+    w21 = rect(5.7, 4.2, center: [5.5, -5.5], turn: -3.91 deg)
+    w22 = rect(5.7, 4.2, center: [5.5, 5.5], turn: 3.91 deg)
+    w23 = rect(5.7, 4.2, center: [5.5, 16.5], turn: 11.58 deg)
+    w30 = rect(5.7, 4.2, center: [16.5, -16.5], turn: -10.22 deg)
+    w31 = rect(5.7, 4.2, center: [16.5, -5.5], turn: -3.44 deg)
+    w32 = rect(5.7, 4.2, center: [16.5, 5.5], turn: 3.44 deg)
+    w33 = rect(5.7, 4.2, center: [16.5, 16.5], turn: 10.22 deg)
+    outline = sheet - w00 - w01 - w02 - w03 - w10 - w11 - w12 - w13 - w20 - w21 - w22 - w23 - w30 - w31 - w32 - w33
+  }
+  sheet = extrude(plan, 0.3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

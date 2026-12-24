@@ -1,0 +1,1002 @@
+{
+ "title": "Try it",
+ "about": "Как станок отвечает на вопрос",
+ "show": "world",
+ "format": "3.154",
+ "physics": 8,
+ "result": "illustrated",
+ "place": "workbench",
+ "scaleProp": false,
+ "design": {
+  "fixed": true
+ },
+ "joints": {
+  "hood": {
+   "start": 0,
+   "friction": "12 N·m"
+  },
+  "shutter_turn": {
+   "start": 0,
+   "sound": "plain"
+  },
+  "turn": {
+   "friction": "1 N·m",
+   "sound": "motor"
+  },
+  "lift": {
+   "friction": "60 N",
+   "sound": "motor"
+  }
+ },
+ "props": {
+  "beam": {
+   "on": "base",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       -166,
+       130,
+       65
+      ],
+      [
+       -296,
+       130,
+       65
+      ]
+     ],
+     "d": 6,
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    },
+    {
+     "tube": [
+      [
+       -296,
+       130,
+       65
+      ],
+      [
+       -296,
+       0,
+       65
+      ]
+     ],
+     "d": 6,
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    },
+    {
+     "tube": [
+      [
+       -296,
+       0,
+       65
+      ],
+      [
+       -278,
+       0,
+       65
+      ]
+     ],
+     "d": 6,
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    },
+    {
+     "tube": [
+      [
+       -232,
+       130,
+       65
+      ],
+      [
+       -232,
+       185,
+       65
+      ]
+     ],
+     "d": 4,
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    },
+    {
+     "tube": [
+      [
+       -232,
+       185,
+       65
+      ],
+      [
+       269,
+       185,
+       65
+      ]
+     ],
+     "d": 4,
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    },
+    {
+     "tube": [
+      [
+       269,
+       185,
+       65
+      ],
+      [
+       269,
+       78,
+       65
+      ]
+     ],
+     "d": 4,
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    }
+   ]
+  },
+  "halo": {
+   "on": "base",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       -250,
+       0,
+       65
+      ],
+      [
+       -104,
+       0,
+       65
+      ]
+     ],
+     "d": [
+      2,
+      60
+     ],
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    },
+    {
+     "tube": [
+      [
+       -96,
+       0,
+       65
+      ],
+      [
+       -84,
+       0,
+       65
+      ]
+     ],
+     "d": 60,
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    }
+   ]
+  },
+  "flash0": {
+   "on": "base",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       -74,
+       -20,
+       73
+      ],
+      [
+       68,
+       -20,
+       73
+      ]
+     ],
+     "d": [
+      3,
+      7
+     ],
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    },
+    {
+     "tube": [
+      [
+       80,
+       -19.2,
+       72.68
+      ],
+      [
+       214,
+       -1.34,
+       65.536
+      ]
+     ],
+     "d": 7,
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    },
+    {
+     "tube": [
+      [
+       226,
+       -0.1,
+       64.8
+      ],
+      [
+       291,
+       -2.2666666666666666,
+       60.46666666666667
+      ]
+     ],
+     "d": 4,
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    },
+    {
+     "tube": [
+      [
+       226,
+       -0.28,
+       65.08
+      ],
+      [
+       291,
+       -6.346666666666667,
+       66.81333333333333
+      ]
+     ],
+     "d": 4,
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    },
+    {
+     "tube": [
+      [
+       226,
+       -0.4,
+       64.76
+      ],
+      [
+       291,
+       -9.066666666666666,
+       59.56
+      ]
+     ],
+     "d": 4,
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    }
+   ]
+  },
+  "flash1": {
+   "on": "base",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       -74,
+       -9,
+       55
+      ],
+      [
+       68,
+       -9,
+       55
+      ]
+     ],
+     "d": [
+      3,
+      7
+     ],
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    },
+    {
+     "tube": [
+      [
+       80,
+       -8.64,
+       55.4
+      ],
+      [
+       214,
+       -0.603,
+       64.33
+      ]
+     ],
+     "d": 7,
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    },
+    {
+     "tube": [
+      [
+       226,
+       -0.16,
+       65.24
+      ],
+      [
+       291,
+       -3.6266666666666665,
+       70.44
+      ]
+     ],
+     "d": 4,
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    },
+    {
+     "tube": [
+      [
+       226,
+       -0.34,
+       64.88
+      ],
+      [
+       291,
+       -7.706666666666667,
+       62.28
+      ]
+     ],
+     "d": 4,
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    }
+   ]
+  },
+  "flash2": {
+   "on": "base",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       -74,
+       -15,
+       67
+      ],
+      [
+       68,
+       -15,
+       67
+      ]
+     ],
+     "d": [
+      3,
+      7
+     ],
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    },
+    {
+     "tube": [
+      [
+       80,
+       -14.399999999999999,
+       66.92
+      ],
+      [
+       214,
+       -1.0050000000000001,
+       65.134
+      ]
+     ],
+     "d": 7,
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    },
+    {
+     "tube": [
+      [
+       226,
+       -0.08,
+       64.96
+      ],
+      [
+       291,
+       -1.8133333333333332,
+       64.09333333333333
+      ]
+     ],
+     "d": 4,
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    },
+    {
+     "tube": [
+      [
+       226,
+       -0.22,
+       64.72
+      ],
+      [
+       291,
+       -4.986666666666666,
+       58.653333333333336
+      ]
+     ],
+     "d": 4,
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    },
+    {
+     "tube": [
+      [
+       226,
+       -0.44,
+       65.16
+      ],
+      [
+       291,
+       -9.973333333333333,
+       68.62666666666667
+      ]
+     ],
+     "d": 4,
+     "finish": "glow",
+     "ghost": true,
+     "color": "#39ff7a"
+    }
+   ]
+  },
+  "monitor": {
+   "at": [
+    -215,
+    -320,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    18
+   ],
+   "grams": "2 kg",
+   "material": "ABS",
+   "shapes": [
+    {
+     "box": [
+      230,
+      150,
+      8
+     ],
+     "at": [
+      0,
+      30,
+      118
+     ],
+     "turn": [
+      78,
+      0,
+      0
+     ],
+     "round": 4,
+     "color": "#20242a"
+    },
+    {
+     "box": [
+      214,
+      134,
+      1
+     ],
+     "at": [
+      0,
+      25.9,
+      118.9
+     ],
+     "turn": [
+      78,
+      0,
+      0
+     ],
+     "color": "#eef4ee"
+    },
+    {
+     "box": [
+      120,
+      90,
+      8
+     ],
+     "at": [
+      0,
+      30,
+      4
+     ],
+     "round": 3,
+     "color": "#20242a"
+    },
+    {
+     "box": [
+      30,
+      8,
+      60
+     ],
+     "at": [
+      0,
+      40,
+      34
+     ],
+     "color": "#20242a"
+    }
+   ]
+  },
+  "ask": {
+   "on": "monitor",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 1,
+   "shapes": [
+    {
+     "box": [
+      200,
+      30,
+      0.6
+     ],
+     "at": [
+      0,
+      32.6788,
+      157.2
+     ],
+     "turn": [
+      78,
+      0,
+      0
+     ],
+     "color": "#eef4ee",
+     "ink": "#20242a",
+     "text": "Привет! Как дела?",
+     "ghost": true
+    }
+   ]
+  },
+  "say0": {
+   "on": "monitor",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "box": [
+      200,
+      30,
+      0.6
+     ],
+     "at": [
+      0,
+      23.3244,
+      113.2
+     ],
+     "turn": [
+      78,
+      0,
+      0
+     ],
+     "color": "#eef4ee",
+     "ink": "#12803c",
+     "text": "Хорошо,",
+     "ghost": true
+    }
+   ]
+  },
+  "say1": {
+   "on": "monitor",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "box": [
+      200,
+      30,
+      0.6
+     ],
+     "at": [
+      0,
+      23.3244,
+      113.2
+     ],
+     "turn": [
+      78,
+      0,
+      0
+     ],
+     "color": "#eef4ee",
+     "ink": "#12803c",
+     "text": "Хорошо, а у",
+     "ghost": true
+    }
+   ]
+  },
+  "say2": {
+   "on": "monitor",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "box": [
+      200,
+      30,
+      0.6
+     ],
+     "at": [
+      0,
+      23.3244,
+      113.2
+     ],
+     "turn": [
+      78,
+      0,
+      0
+     ],
+     "color": "#eef4ee",
+     "ink": "#12803c",
+     "text": "Хорошо, а у тебя?",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   34,
+   24
+  ],
+  "at": [
+   30,
+   -30,
+   100
+  ],
+  "span": 980
+ },
+ "scenes": [
+  {
+   "title": "Спросить куб",
+   "seconds": 14.4,
+   "expect": [],
+   "inputs": [
+    "55 mm <= mirror_post.beam <= 75 mm"
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "hood_back",
+     "opacity": 0.15,
+     "color": "#ffe2c0"
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "hood_top",
+     "opacity": 0.15,
+     "color": "#ffe2c0"
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "hood_front",
+     "opacity": 0.15,
+     "color": "#ffe2c0"
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "hood_left",
+     "opacity": 0.15,
+     "color": "#ffe2c0"
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "hood_right",
+     "opacity": 0.15,
+     "color": "#ffe2c0"
+    },
+    {
+     "t": 0.4,
+     "for": 0.4,
+     "drive": "shutter_turn",
+     "to": 70,
+     "button": "Спросить куб"
+    },
+    {
+     "t": 0.4,
+     "for": 0.05,
+     "change": "say0",
+     "opacity": 0
+    },
+    {
+     "t": 0.4,
+     "for": 0.05,
+     "change": "say1",
+     "opacity": 0
+    },
+    {
+     "t": 0.4,
+     "for": 0.05,
+     "change": "say2",
+     "opacity": 0
+    },
+    {
+     "t": 0.8,
+     "for": 0.3,
+     "change": "beam",
+     "opacity": 1
+    },
+    {
+     "t": 0.8,
+     "for": 0.3,
+     "change": "halo",
+     "opacity": 0.4
+    },
+    {
+     "t": 1.2000000000000002,
+     "for": 0.8,
+     "drive": "turn",
+     "to": 0,
+     "most": "4 N·m",
+     "steady": true
+    },
+    {
+     "t": 1.2000000000000002,
+     "for": 0.8,
+     "drive": "lift",
+     "to": 0,
+     "most": 200,
+     "steady": true
+    },
+    {
+     "t": 2.1,
+     "for": 0.25,
+     "change": "flash0",
+     "opacity": 1
+    },
+    {
+     "t": 2.7,
+     "for": 0.2,
+     "change": "say0",
+     "opacity": 1
+    },
+    {
+     "t": 3.2,
+     "for": 0.25,
+     "change": "flash0",
+     "opacity": 0
+    },
+    {
+     "t": 3.6,
+     "for": 0.8,
+     "drive": "turn",
+     "to": 60,
+     "most": "4 N·m",
+     "steady": true
+    },
+    {
+     "t": 3.6,
+     "for": 0.8,
+     "drive": "lift",
+     "to": 12,
+     "most": 200,
+     "steady": true
+    },
+    {
+     "t": 4.5,
+     "for": 0.25,
+     "change": "flash1",
+     "opacity": 1
+    },
+    {
+     "t": 5.1,
+     "for": 0.2,
+     "change": "say1",
+     "opacity": 1
+    },
+    {
+     "t": 5.1,
+     "for": 0.05,
+     "change": "say0",
+     "opacity": 0
+    },
+    {
+     "t": 5.6,
+     "for": 0.25,
+     "change": "flash1",
+     "opacity": 0
+    },
+    {
+     "t": 6.0,
+     "for": 0.8,
+     "drive": "turn",
+     "to": 120,
+     "most": "4 N·m",
+     "steady": true
+    },
+    {
+     "t": 6.0,
+     "for": 0.8,
+     "drive": "lift",
+     "to": -10,
+     "most": 200,
+     "steady": true
+    },
+    {
+     "t": 6.9,
+     "for": 0.25,
+     "change": "flash2",
+     "opacity": 1
+    },
+    {
+     "t": 7.5,
+     "for": 0.2,
+     "change": "say2",
+     "opacity": 1
+    },
+    {
+     "t": 7.5,
+     "for": 0.05,
+     "change": "say1",
+     "opacity": 0
+    },
+    {
+     "t": 8.0,
+     "for": 0.25,
+     "change": "flash2",
+     "opacity": 0
+    },
+    {
+     "t": 8.4,
+     "for": 0.3,
+     "change": "beam",
+     "opacity": 0
+    },
+    {
+     "t": 8.4,
+     "for": 0.3,
+     "change": "halo",
+     "opacity": 0
+    },
+    {
+     "t": 8.4,
+     "for": 0.4,
+     "drive": "shutter_turn",
+     "to": 0
+    },
+    {
+     "t": 8.6,
+     "for": 0.8,
+     "drive": "turn",
+     "to": 0,
+     "most": "4 N·m",
+     "steady": true
+    },
+    {
+     "t": 8.6,
+     "for": 0.8,
+     "drive": "lift",
+     "to": 0,
+     "most": 200,
+     "steady": true
+    },
+    {
+     "t": 9.8,
+     "for": 1.8,
+     "drive": "hood",
+     "to": 95,
+     "most": "40 N·m",
+     "steady": true,
+     "button": "Открыть крышку"
+    },
+    {
+     "t": 9.8,
+     "for": 0.1,
+     "change": "beam",
+     "opacity": 0
+    },
+    {
+     "t": 9.8,
+     "for": 0.1,
+     "change": "halo",
+     "opacity": 0
+    },
+    {
+     "t": 9.8,
+     "for": 0.1,
+     "change": "flash0",
+     "opacity": 0
+    },
+    {
+     "t": 9.8,
+     "for": 0.1,
+     "change": "flash1",
+     "opacity": 0
+    },
+    {
+     "t": 9.8,
+     "for": 0.1,
+     "change": "flash2",
+     "opacity": 0
+    },
+    {
+     "t": 9.8,
+     "for": 0.2,
+     "drive": "shutter_turn",
+     "to": 0
+    },
+    {
+     "t": 12.200000000000001,
+     "for": 1.8,
+     "drive": "hood",
+     "to": 0,
+     "most": "40 N·m",
+     "steady": true,
+     "button": "Закрыть крышку"
+    }
+   ]
+  }
+ ]
+}

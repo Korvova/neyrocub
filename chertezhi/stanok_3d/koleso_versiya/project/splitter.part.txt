@@ -1,0 +1,11 @@
+partdown 2
+part "Делитель луча 90 на 10" {
+  material "Glass" (density: 0.00251 g/mm3)
+  color "#9fd8c0"
+  bought
+  designation "Светоделитель 25,4 мм, 90:10, 45°, 532 нм"
+  // Sends a tenth of the light around the cube.
+  sketch plan on yz(-3) { disc = circle(d: 25.4) }
+  disc = extrude(plan, 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,17 @@
+partdown 2
+part "ESP32-C3 SuperMini" {
+  // rough: sellers give about 22.5 x 18 mm. The USB socket looks along -x.
+  material "FR4"
+  color "#1f2a44"
+  bought
+  designation "Плата ESP32-C3 SuperMini, без припаянных ножек"
+  sketch plan on xy { pcb = rect(22.5, 18, corner: 1) }
+  pcb = extrude(plan, 1.2)
+  sketch usb_plan on xy(1.2) { usb = rect(7.3, 9, center: [-8.6, 0]) }
+  usb = extrude(usb_plan, 3.2)
+  color usb "#c9ccd1"
+  sketch chip_plan on xy(1.2) { chip = rect(5, 5, center: [1.5, 0]) }
+  chip = extrude(chip_plan, 0.9)
+  color chip "#101216"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

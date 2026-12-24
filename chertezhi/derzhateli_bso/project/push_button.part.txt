@@ -1,0 +1,15 @@
+partdown 2
+part "Кнопка Ø12" {
+  // rough: a common panel button. z = 0 is the top of the lid.
+  material "Nylon"
+  color "#c9483a"
+  bought
+  designation "Кнопка без фиксации на панель, резьба 12 мм, с гайкой"
+  sketch collar_plan on xy { collar = circle(d: 14) }
+  collar = extrude(collar_plan, 2)
+  sketch cap_plan on xy(2) { cap = circle(d: 9) }
+  cap = extrude(cap_plan, 4)
+  sketch rod_plan on xy { rod = circle(d: 11.7) }
+  rod = extrude(rod_plan, 18, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
