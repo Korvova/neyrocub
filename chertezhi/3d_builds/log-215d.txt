@@ -23,3 +23,4 @@ CAD: CORRECTION - ignore my two holder lines above. The grower takes the reader'
 CAD: The rework builds with no overlaps in a quick look; strength tests are running.
 CAD: SAVED version 1798122827-c0b2 : real sizes, open cube frame, safety changes; strength tests: fork holds 8.4 / 0.58 mm, fork peel 10.2 / 0.53 mm, bridge 12.7 / 0.08 mm (estimated passes). Now motion, tipping, light and print checks.
 CAD: Tipping measured 13-15 degrees with feet at the corners, so I am adding four printed shoes that carry the feet outward (aim over 16).
+CAD: SAVED version 1798123701-e647 (safety record included). 140 bodies, no overlaps as drawn. Tests (estimated passes): fork hold 8.45 / 0.58 mm, fork peel 10.2 / 0.53 mm, bridge 12.7 / 0.08 mm. Tips at 17.1 degrees or more. Build it and Try it updated. Source: cad-215d/mk.py + tabs.py make gen.py and the tabs from gen_old.py.

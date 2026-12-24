@@ -1,0 +1,11 @@
+partdown 2
+part "Датчик колпака" {
+  material "ABS"
+  color "#f4f4f1"
+  bought
+  designation "Геркон с магнитом, как на дверь (MC-38)"
+  sketch plan on xy { outline = rect(9, 28, corner: 1) }
+  body = extrude(plan, 15)
+  soft = chamfer(edges(body.top, body.sides), 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

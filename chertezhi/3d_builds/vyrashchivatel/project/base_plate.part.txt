@@ -1,0 +1,46 @@
+partdown 2
+part "Основание на экран" {
+  material "PETG"
+  color "#1f9e94"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param stop_h: length = 46 in 40..60 "Высота упоров"
+  // Two aluminium posts stand behind the vat. In front there is only 18 mm up to the cover, so slim tubes stand there.
+  let back_posts = [[-80, 80], [80, 80]]
+  let front_posts = [[-80, -75.5], [80, -75.5]]
+  sketch plan on xy {
+    // The notch behind lets the lead screw through.
+    outline = rect(192, 176.5, center: [0, 5.75], corner: 8) - rect(156, 72, corner: 3) - rect(64, 50, center: [0, 80], corner: 3)
+  }
+  plate = extrude(plan, 8)
+  // Sleeves hold the four posts. They are also stops:
+  // why: the fork lands on them before the vat's film can touch the prism
+  sketch sleeve_plan on xy {
+    r1 = rect(28.5, 27.2, center: [80.75, 80.4], corner: 3)
+    r2 = rect(17, 24, center: [83.5, 60], corner: 2)
+    r3 = rect(28.5, 28, center: [80.75, -68.5], corner: 3)
+    half = r1 + r2 + r3
+    outline = half + mirror(half, across: y)
+  }
+  sleeves = extrude(sleeve_plan, stop_h)
+  sketch bore_plan on xy(stop_h) { outline = repeat(rect(20.3, 20.3), at: back_posts) }
+  post_bores = cut(bore_plan, depth: stop_h - 5)
+  rod_bores = hole(sleeves.top, at: front_posts, d: 6.4, depth: stop_h - 8)
+  // M6 nuts slide into these slots from the front.
+  sketch nut_plan on xy(17) { outline = repeat(rect(10.3, 14.6, center: [0, -1.2]), at: front_posts) }
+  nut_slots = cut(nut_plan, depth: 5.6)
+  // The prism stands in this pocket.
+  sketch pocket_plan on plate.top { outline = rect(168.6, 92.6, corner: 3) }
+  prism_pocket = cut(pocket_plan, depth: 5)
+  prism_threads = hole(plate.top, at: [[-56, -50.5], [56, -50.5], [-56, 50.5], [56, 50.5]], d: 3.5, depth: 7)
+  // why: spare points for a shrinking lens later, chosen by the user as step two
+  spare_threads = hole(plate.top, at: [[-61, -57.5], [61, -57.5], [-61, 57.5], [61, 57.5]], d: 5.6, depth: 7)
+  plate_screws = hole(plate.top, at: [[-50, -68], [50, -68], [-50, 68], [50, 68]], d: 5.6)
+  // Two more screws go into the threads of the vat's own thumb screws.
+  vat_thread_screws = hole(plate.top, at: [[-90, 0], [90, 0]], d: 6)
+  // One screw into the groove of each aluminium post.
+  clamp_right = hole(sleeves.right, at: [[80, 26]], d: 5.5, depth: 8)
+  clamp_left = hole(sleeves.left, at: [[-80, 26]], d: 5.5, depth: 8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.start, at: [0, 0])
+}

@@ -1,0 +1,30 @@
+partdown 2
+part "Башмак" {
+  // why: with the feet right under the corners the tall tower tipped at about 13 degrees
+  material "PETG"
+  color "#1f9e94"
+  made by print(walls: 5, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+  param reach: length = 18 in 10..30 "Вылет ножки"
+  // The corner of the tower is at 0, 0 and the same shoe fits all four corners.
+  sketch plan on xy(-12) {
+    toe = slot(from: [-17, -17], to: [reach, reach], width: 34)
+    heel = rect(39.3, 39.3, center: [-15.35, -15.35], corner: 4)
+    outline = round(toe + heel, 6)
+  }
+  body = extrude(plan, 12)
+  // Two lips hold the tower's corner, so the shoe can't turn.
+  sketch lip_plan on xy {
+    side = rect(4, 20, center: [2.3, -25], corner: 1)
+    outline = side + turn(mirror(side, across: y), -90 deg)
+  }
+  lips = extrude(lip_plan, 10)
+  rod_hole = hole(body.top, at: [-12, -12], d: 5.6)
+  sketch nut_plan on xy(-6.2) { outline = circle(d: 12.4, center: [-12, -12]) }
+  nut_pocket = cut(nut_plan, depth: 6)
+  // why: this narrow slot lets the pocket roof print as a bridge without supports
+  sketch bridge_plan on xy(-5.8) { outline = rect(5.6, 11, center: [-12, -12]) }
+  bridge_help = cut(bridge_plan, depth: 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, 0])
+}

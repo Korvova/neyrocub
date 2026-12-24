@@ -1,0 +1,77 @@
+partdown 2
+part "Башня: середина с платой" {
+  material "PETG"
+  color "#ece7db"
+  made by print(walls: 4, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  param tall: length = 162 in 120..200 "Высота секции"
+  // rough: the window fits a 3.5 inch touch screen; measure the donor's own
+  param screen_w: length = 74 in 50..90 "Окно экрана, ширина"
+  param screen_h: length = 46 in 30..60 "Окно экрана, высота"
+  // The tower follows the outline of the printer it carries.
+  let w = 230
+  let d = 235
+  let my = 29.5
+  let wall = 3.4
+  let rods = [[-103, -76], [103, -76], [-103, 135], [103, 135]]
+  let ribs_l = row(from: [-115.7, -51], to: [-115.7, 110], count: 24)
+  let ribs_r = row(from: [115.7, -51], to: [115.7, 110], count: 24)
+
+  sketch plan on xy(-244) {
+    edge = rect(w, d, center: [0, my], corner: 14)
+    inside = rect(w - 2 * wall, d - 2 * wall, center: [0, my], corner: 14 - wall)
+    posts = repeat(circle(d: 16), at: rods)
+    flutes_l = repeat(circle(r: 1.7), at: ribs_l)
+    flutes_r = repeat(circle(r: 1.7), at: ribs_r)
+    outline = edge - inside - flutes_l - flutes_r + (posts & edge)
+  }
+  shell_wall = extrude(plan, tall)
+  // Pegs hold the printer's own board on the right wall and its touch screen in front.
+  sketch board_peg_plan on yz(103.6) { outline = repeat(circle(d: 9), at: [[-50, -133], [65, -132], [-43, -186], [109, -194]]) }
+  board_pegs = extrude(board_peg_plan, 9)
+  // Slopes under the pegs let them print without supports.
+  sketch board_slope_plan_1 on xz(45.5) { outline = polygon([[113, -146.9], [103.6, -137.5], [103.6, -133], [113, -133]]) }
+  board_slope_1 = extrude(board_slope_plan_1, 9)
+  sketch board_slope_plan_2 on xz(-69.5) { outline = polygon([[113, -145.9], [103.6, -136.5], [103.6, -132], [113, -132]]) }
+  board_slope_2 = extrude(board_slope_plan_2, 9)
+  sketch board_slope_plan_3 on xz(38.5) { outline = polygon([[113, -199.9], [103.6, -190.5], [103.6, -186], [113, -186]]) }
+  board_slope_3 = extrude(board_slope_plan_3, 9)
+  sketch board_slope_plan_4 on xz(-113.5) { outline = polygon([[113, -207.9], [103.6, -198.5], [103.6, -194], [113, -194]]) }
+  board_slope_4 = extrude(board_slope_plan_4, 9)
+  sketch touch_peg_plan on xz(78.6) { outline = repeat(circle(d: 9), at: grid(center: [0, -162], count: [2, 2], step: [84, 52])) }
+  touch_pegs = extrude(touch_peg_plan, 7)
+  sketch touch_slope_plan_left on yz(-46.5) { outline = polygon([[-85.6, -147.5], [-78.6, -140.5], [-78.6, -136], [-85.6, -136]]) + polygon([[-85.6, -199.5], [-78.6, -192.5], [-78.6, -188], [-85.6, -188]]) }
+  touch_slope_left = extrude(touch_slope_plan_left, 9)
+  sketch touch_slope_plan_right on yz(37.5) { outline = polygon([[-85.6, -147.5], [-78.6, -140.5], [-78.6, -136], [-85.6, -136]]) + polygon([[-85.6, -199.5], [-78.6, -192.5], [-78.6, -188], [-85.6, -188]]) }
+  touch_slope_right = extrude(touch_slope_plan_right, 9)
+  // The board's holes are read off the maker's photos to about 3 mm; the touch screen's are
+  // rough: a guess. Lay both on a paper print first
+  board_pilots = hole(board_pegs.start, at: [[50, -133], [-65, -132], [43, -186], [-109, -194]], d: 2.5, depth: 8)
+  touch_pilots = hole(touch_pegs.start, at: grid(center: [0, -162], count: [2, 2], step: [84, 52]), d: 2.5, depth: 7.2)
+  sketch window_plan on shell_wall.front { outline = rect(screen_w, screen_h, center: [0, -162], corner: 3) }
+  window = cut(window_plan, depth: 6)
+  // The USB socket for the stick comes out beside the screen.
+  sketch usb_plan on shell_wall.front { outline = rect(8, 15, center: [82, -162], corner: 1) }
+  usb_window = cut(usb_plan, depth: 6)
+  usb_screws = hole(shell_wall.front, at: [[82, -176], [82, -148]], d: 3.4, depth: 6)
+  // The groove takes the lip of the section below, so no light gets out at the seam.
+  sketch notch_plan on xy(-240.6) {
+    big = rect(w - 3.4, d - 3.4, center: [0, my], corner: 12.3)
+    small = rect(w - 2 * wall - 1, d - 2 * wall - 1, center: [0, my], corner: 10)
+    outline = big - small
+  }
+  seam_groove = cut(notch_plan, depth: 3.4)
+  // The lip locks into the section above and blocks stray light.
+  sketch lip_plan on xy(-82) {
+    big = rect(w - 3.8, d - 3.8, center: [0, my], corner: 12.1)
+    small = rect(w - 2 * wall, d - 2 * wall, center: [0, my], corner: 14 - wall)
+    outline = big - small
+  }
+  seam_lip = extrude(lip_plan, 3)
+  rod_holes = hole(xy(-79), at: rods, d: 5.6)
+  frame touch_seat = place(origin: [0, -78.6, -162], z: [0, 1, 0], x: [1, 0, 0])
+  frame board_seat = place(origin: [103.6, 29.5, -163], z: [-1, 0, 0], x: [0, 1, 0])
+  frame usb_seat = place(origin: [82, -88, -162], z: [0, -1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(shell_wall.start, at: [0, 0])
+}

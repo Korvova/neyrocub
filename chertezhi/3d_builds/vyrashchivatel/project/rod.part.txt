@@ -1,0 +1,11 @@
+partdown 2
+part "Шпилька M5" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  param length: length = 345 in 200..700 "Длина шпильки"
+  designation "Шпилька M5, отрезать {length} мм"
+  sketch plan on xy { outline = circle(d: 5) }
+  rod = extrude(plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

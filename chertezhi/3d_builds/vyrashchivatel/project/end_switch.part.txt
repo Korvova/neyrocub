@@ -1,0 +1,16 @@
+partdown 2
+part "Концевик принтера" {
+  material "ABS"
+  color "#24272c"
+  bought
+  designation "Родной концевой выключатель принтера"
+  sketch plan on xy(211) { outline = rect(19.8, 6.4, center: [50.75, 102.75]) }
+  body = extrude(plan, 10)
+  sketch lever_plan on xy(209.6) { outline = rect(17, 4, center: [50, 102.7]) }
+  lever = extrude(lever_plan, 0.5)
+  sketch hinge_plan on xy(209.6) { outline = rect(1, 4, center: [58, 102.7]) }
+  hinge = extrude(hinge_plan, 2)
+  color lever.sides "#c7ccd1"
+  color lever.start "#c7ccd1"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

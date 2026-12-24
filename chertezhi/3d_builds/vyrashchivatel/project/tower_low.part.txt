@@ -1,0 +1,67 @@
+partdown 2
+part "Башня: низ с лазером" {
+  material "PETG"
+  color "#ece7db"
+  made by print(walls: 4, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  param tall: length = 162 in 120..200 "Высота секции"
+  // The tower follows the outline of the printer it carries.
+  let w = 230
+  let d = 235
+  let my = 29.5
+  let wall = 3.4
+  let rods = [[-103, -76], [103, -76], [-103, 135], [103, 135]]
+  let ribs_l = row(from: [-115.7, -51], to: [-115.7, 110], count: 24)
+  let ribs_r = row(from: [115.7, -51], to: [115.7, 110], count: 24)
+
+  sketch plan on xy(-406) {
+    edge = rect(w, d, center: [0, my], corner: 14)
+    inside = rect(w - 2 * wall, d - 2 * wall, center: [0, my], corner: 14 - wall)
+    posts = repeat(circle(d: 16), at: rods)
+    flutes_l = repeat(circle(r: 1.7), at: ribs_l)
+    flutes_r = repeat(circle(r: 1.7), at: ribs_r)
+    outline = edge - inside - flutes_l - flutes_r + (posts & edge)
+  }
+  shell_wall = extrude(plan, tall)
+  // The floor carries the laser from below.
+  sketch floor_plan on xy(-406) { outline = rect(w - 4, d - 4, center: [0, my], corner: 12) }
+  floor = extrude(floor_plan, 4)
+  sketch pad_plan on xy(-406) { outline = rect(72, 72, corner: 8) }
+  laser_pad = extrude(pad_plan, 10)
+  // This hole lets the peg of the laser holder reach its switch.
+  peg_hole = hole(laser_pad.top, at: [0, 28], d: 11)
+  // The laser's switch is screwed to this rib, above the peg.
+  sketch rib_plan on xy(-404) { outline = rect(30, 5, center: [0, 34.8], corner: 1) }
+  switch_rib = extrude(rib_plan, 26)
+  switch_pilots = hole(switch_rib.front, at: [[-4.75, -385], [4.75, -385]], d: 1.8, depth: 4.5)
+  laser_window = hole(laser_pad.top, at: [0, 0], d: 26)
+  // The laser holder shifts 2 mm any way, so the inserts sit in the pad and the play is in the holder.
+  laser_inserts = hole(laser_pad.top, at: grid(center: [0, 0], count: [2, 2], step: [50, 50]), d: 4.6, counterbore_d: 5.6, counterbore_depth: 7)
+  // The lip locks into the section above and blocks stray light.
+  sketch lip_plan on xy(-244) {
+    big = rect(w - 3.8, d - 3.8, center: [0, my], corner: 12.1)
+    small = rect(w - 2 * wall, d - 2 * wall, center: [0, my], corner: 14 - wall)
+    outline = big - small
+  }
+  seam_lip = extrude(lip_plan, 3)
+  rod_holes = hole(xy(-244 + 3), at: rods, d: 5.6)
+  // Air slots face the table, so light from the beam does not get out.
+  sketch slot_plan on xy(-402) {
+    one = slot(from: [-60, 0], to: [60, 0], width: 4)
+    outline = repeat(one, at: [[0, -65], [0, -55], [0, 89], [0, 99], [0, 109]])
+  }
+  air_slots = cut(slot_plan, depth: 4)
+  // Main switch, lamp and key switch in front, power socket behind.
+  main_switch_hole = hole(shell_wall.front, at: [[5, -364]], d: 20.2, depth: 6)
+  front_holes = hole(shell_wall.front, at: [[70, -364]], d: 12.3, depth: 6)
+  lamp_hole = hole(shell_wall.front, at: [[45, -364]], d: 8.2, depth: 6)
+  power_hole = hole(shell_wall.back, at: [[70, -379]], d: 12.3, depth: 6)
+  sketch word_plan on shell_wall.front { words = text("405 nm", height: 12, font: bold, at: [-92, -370]) }
+  words = cut(word_plan, depth: 0.8)
+  sketch name_plan on shell_wall.front { outline = text("СЕТЬ", height: 5, font: serif, at: [-3.5, -383]) + text("ЛАЗЕР", height: 5, font: serif, at: [59, -383]) }
+  switch_names = cut(name_plan, depth: 0.8)
+  soft_edge = chamfer(edges(shell_wall.start, shell_wall.side(edge)), 0.8)
+  frame seat_foot = place(origin: [0, 0, -406], z: [0, 0, -1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(floor.start, at: [0, 0])
+}

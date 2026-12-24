@@ -1,0 +1,76 @@
+partdown 2
+part "Поднос большой линзы" {
+  material "PETG"
+  color "#ece7db"
+  made by print(walls: 4, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  param lens_d: length = 160 in 150..165 "Диаметр линзы"
+  param lens_edge: length = 3 in 2..8 "Край линзы"
+  // The tower follows the outline of the printer it carries.
+  let w = 230
+  let d = 235
+  let my = 29.5
+  let wall = 3.4
+  let rods = [[-103, -76], [103, -76], [-103, 135], [103, 135]]
+  let ribs_l = row(from: [-115.7, -51], to: [-115.7, 110], count: 24)
+  let ribs_r = row(from: [115.7, -51], to: [115.7, 110], count: 24)
+
+  // The printer's own six screws, read off the maker's photos to about 3 mm. Each hole is a window
+  // 10 mm long, so a screw may sit 3 mm off along the edge, or 3 mm inward.
+  let end_screws = [[-74, -78], [74, -78], [-76, 136], [76, 136]]
+  let side_screws = [[-105.2, 54], [105.2, 54]]
+  let clips = ring(center: [0, 0], d: 170, count: 4, start: 45 deg)
+  sketch plan on xy(-82) {
+    edge = rect(w, d, center: [0, my], corner: 14)
+    inside = rect(w - 2 * wall, d - 2 * wall, center: [0, my], corner: 14 - wall)
+    posts = repeat(circle(d: 16), at: rods)
+    flutes_l = repeat(circle(r: 1.7), at: ribs_l)
+    flutes_r = repeat(circle(r: 1.7), at: ribs_r)
+    outline = edge - inside - flutes_l - flutes_r + (posts & edge)
+  }
+  rim = extrude(plan, 68)
+  sketch plate_plan on xy(-82) { outline = rect(w - 4, d - 4, center: [0, my], corner: 12) }
+  plate = extrude(plate_plan, 4)
+  // The ring keeps the lens in the centre.
+  sketch ring_plan on xy(-82) {
+    ring_body = circle(d: lens_d + 9)
+    ears = repeat(circle(d: 12), at: clips)
+    outline = ring_body + ears
+  }
+  lens_ring = extrude(ring_plan, 2 + lens_edge + 0.7)
+  sketch boss_plan on xy(-82) {
+    round_ones = repeat(rect(23, 21, corner: 3), at: end_screws) + repeat(rect(20.6, 23, corner: 3), at: side_screws)
+    limit = rect(w - 3, d - 3, center: [0, my], corner: 12)
+    outline = round_ones & limit
+  }
+  bosses = extrude(boss_plan, 68)
+  light_window = hole(xy(-80), at: [0, 0], d: lens_d - 6)
+  sketch seat_plan on xy(-79.3 + lens_edge) { outline = circle(d: lens_d + 0.8) }
+  lens_seat = cut(seat_plan, depth: lens_edge + 0.7)
+  // The cables of the screen and the motor go down through here.
+  sketch cable_plan on xy(-78) { outline = rect(50, 22, center: [0, 111], corner: 2) }
+  cable_window = cut(cable_plan, depth: 4)
+  sketch case_hole_plan on xy(-14) { outline = repeat(rect(10, 8.2, corner: 2), at: end_screws) + repeat(rect(7.8, 10, corner: 2), at: side_screws) }
+  case_holes = cut(case_hole_plan)
+  sketch head_plan on xy(-41) { outline = repeat(rect(18.4, 16.4, corner: 2), at: end_screws) + repeat(rect(16, 18.4, corner: 2), at: side_screws) }
+  head_pockets = cut(head_plan, depth: 41)
+  // why: this narrow slot lets the pocket roof print as a bridge without supports
+  sketch bridge_plan on xy(-40.6) { outline = repeat(rect(10, 16), at: end_screws) + repeat(rect(7.8, 18), at: side_screws) }
+  bridge_help = cut(bridge_plan, depth: 0.4)
+  clip_holes = hole(xy(-76.3), at: clips, d: 3.4)
+  // The groove takes the lip of the section below, so no light gets out at the seam.
+  sketch notch_plan on xy(-78.6) {
+    big = rect(w - 3.4, d - 3.4, center: [0, my], corner: 12.3)
+    small = rect(w - 2 * wall - 1, d - 2 * wall - 1, center: [0, my], corner: 10)
+    outline = big - small
+  }
+  seam_groove = cut(notch_plan, depth: 3.4)
+  rod_holes = hole(xy(-14), at: rods, d: 5.6)
+  sketch nut_plan on xy(-14) { outline = repeat(circle(d: 12.4), at: rods) }
+  nut_pockets = cut(nut_plan, depth: 64)
+  frame lens_seat_frame = place(origin: [0, 0, -80], z: [0, 0, 1], x: [1, 0, 0])
+  frame clip_seats = spin(place(origin: [60.104, 60.104, -76.3], z: [0, 0, 1], x: [1, 0, 0]), count: 4, about: z)
+  frame case_seat_1 = place(origin: [-74, -79, -41], z: [0, 0, -1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.start, at: [0, 0])
+}

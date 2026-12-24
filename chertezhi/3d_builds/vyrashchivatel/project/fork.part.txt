@@ -1,0 +1,42 @@
+partdown 2
+part "Вилка под ванну" {
+  material "PETG"
+  color "#1f9e94"
+  made by print(walls: 5, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+  param thick: length = 40 in 30..44 "Толщина лап"
+  // Both are measured on the printer's own arm once it is cut; the photos give 56 and 60, to about 3 and 6 mm.
+  param grip_w: length = 56 in 48..62 "Ширина каретки"
+  param saw_y: length = 60 in 54..68 "Место распила, назад от середины экрана"
+  let cheek = 14
+  let inner = grip_w / 2 + 0.3
+  sketch plan on xy {
+    frame_out = rect(205, 131, corner: 6)
+    // why: the light is only about 110 mm wide this high up
+    gap = rect(136, 112, center: [0, -18], corner: 5)
+    cheeks = rect(2 * inner + 2 * cheek, 66, center: [0, 73], corner: 2)
+    // What is left of the printer's arm sits between the cheeks, with its nut and lead screw.
+    stub_room = rect(2 * inner, 80, center: [0, saw_y + 39])
+    outline = round(frame_out - gap + cheeks, 3) - stub_room
+  }
+  arms = extrude(plan, thick, down: true)
+  // The film's edge lies in this shallow step, so the vat's frame sits flat on the rim.
+  sketch step_plan on arms.start { outline = rect(168, 104, corner: 7) }
+  film_step = cut(step_plan, depth: 0.6)
+  // Room for the heads of the film's screws.
+  film_screw_room = hole(arms.top, at: [[-52.7, 57], [-17.6, 57], [17.6, 57], [52.7, 57], [-90, -17.5], [-90, 17.5], [90, -17.5], [90, 17.5], [-86.5, -54], [86.5, -54], [-86.5, 54], [86.5, 54]], d: 8, depth: 2)
+  // The vat's own two screw holes hold it, and these lips keep it from turning.
+  sketch lip_plan on xy { outline = repeat(rect(3.4, 60, corner: 1), at: [[-100.8, 0], [100.8, 0]]) }
+  lips = extrude(lip_plan, 4)
+  vat_bolts = hole(arms.top, at: [[-90, 0], [90, 0]], d: 5.6)
+  sketch nut_plan on arms.bottom { outline = repeat(ngon(6, across: 8.2), at: [[-90, 0], [90, 0]]) }
+  nut_wells = cut(nut_plan, depth: thick - 12)
+  // This ear presses the end switch at the top of the travel.
+  sketch ear_plan on xy(10) { outline = rect(20, 6.4, center: [51, 102.8], corner: 1) }
+  ear = extrude(ear_plan, 10 + thick, down: true)
+  // Three screws a side go into the carriage. These holes also guide the drill.
+  sketch grip_plan on yz(60) { outline = repeat(circle(d: 5.4), at: [[87, -9], [87, -31], [95, -20]]) }
+  grip_holes = cut(grip_plan, depth: 120)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(arms.end, at: [0, 0])
+}

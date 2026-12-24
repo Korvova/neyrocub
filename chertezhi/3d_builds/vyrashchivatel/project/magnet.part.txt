@@ -1,0 +1,10 @@
+partdown 2
+part "Магнит 6 × 3" {
+  material "Neodymium" (density: 0.0075 g/mm3)
+  color "#c3c8cd"
+  bought
+  designation "Неодимовый магнит Ø6 × 3 мм"
+  sketch plan on xy { outline = circle(d: 6) }
+  disc = extrude(plan, 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

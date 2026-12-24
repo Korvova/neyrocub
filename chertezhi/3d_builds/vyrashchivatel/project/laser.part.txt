@@ -1,0 +1,19 @@
+partdown 2
+part "Лазер 405 нм" {
+  // rough: a common 12 mm module; its own small lens is turned until the light focuses just in front and then fans out
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  designation "Лазерный модуль 405 нм, около 100 мВт, Ø12 × 45 мм, с драйвером и настраиваемой линзой"
+  param d: length = 12 in 8..18 "Диаметр"
+  param length: length = 45 in 30..60 "Длина"
+  sketch plan on xy(-368) { outline = circle(d: d) }
+  body = extrude(plan, length, down: true)
+  sketch nose_plan on body.top { outline = circle(d: 8) }
+  nose = extrude(nose_plan, 3)
+  sketch eye_plan on nose.end { outline = circle(d: 5) }
+  eye = cut(eye_plan, depth: 1)
+  color eye.floor "#9f86ff"
+  tip = chamfer(edges(body.top, body.sides), 0.6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "Нижнее стекло призмы" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#cfeaf0"
+  bought
+  designation "Стекло 160 × 70 × 3 мм"
+  sketch plan on xy(4.5) { outline = rect(160, 70) }
+  glass = extrude(plan, 3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

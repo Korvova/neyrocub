@@ -1,0 +1,38 @@
+partdown 2
+part "Рамка призмы" {
+  material "PETG"
+  color "#1f9e94"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // why: this slope bends both halves of the beam by 15.3 degrees in oil with an index of 1.487, so they cross on the film
+  param slope: angle = 26.8 in 20..34 "Наклон крыши"
+  let foot = 9.5
+  let apex = foot + 78 * tan(slope)
+
+  sketch flange_plan on xy(3) { outline = rect(168, 92, corner: 3) - rect(152, 64) }
+  flange = extrude(flange_plan, 5)
+  // Two gable walls carry the glass roof.
+  sketch gable_plan on xz(39.3) { outline = polygon([[-84, 3], [84, 3], [84, 13], [80.3, 13], [78, foot], [0, apex], [-78, foot], [-80.3, 13], [-84, 13]]) }
+  gable = extrude(gable_plan, 4, down: true)
+  gable_back = mirror(gable, across: xz)
+  sketch rail_plan on xy(3) { outline = rect(168, 78.6) - rect(160.6, 78.7) }
+  side_rails = extrude(rail_plan, 10)
+  // The bottom glass is glued in this recess.
+  sketch glass_plan on xy(30) { outline = rect(160.6, 70.6) }
+  glass_recess = cut(glass_plan, depth: 25.5)
+  // This little tank in front, outside the light, is higher than the ridge, so the air bubble moves here and oil can swell.
+  let tank_top = apex + 12
+  sketch tank_plan on yz(-36) { outline = polygon([[-39.2, apex - 22], [-51, apex - 10.2], [-51, tank_top], [-39.2, tank_top]]) }
+  tank = extrude(tank_plan, 72)
+  sketch room_plan on xz(48.9) { outline = rect(67.6, 16, center: [0, apex + 2], corner: 1) }
+  tank_room = cut(room_plan, depth: 7.4)
+  sketch channel_plan on xz(42) { outline = circle(d: 3, center: [0, apex - 2.2]) }
+  channel = cut(channel_plan, depth: 8)
+  // Oil goes in here, and a nylon screw closes it. The small hole lets the tank breathe.
+  fill_hole = hole(xy(tank_top), at: [24, -45.2], d: 5, depth: 6)
+  breather = hole(xy(tank_top), at: [-24, -45.2], d: 1, depth: 6)
+  frame oy = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame plug_seat = place(origin: [24, -45.2, apex + 12], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(flange.start, at: [0, 0])
+}

@@ -1,0 +1,26 @@
+partdown 2
+part "Держатель лазера" {
+  material "PETG"
+  color "#1f9e94"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param laser_d: length = 12 in 8..18 "Диаметр лазера"
+  sketch flange_plan on xy(-418) { outline = rect(72, 72, corner: 8) }
+  flange = extrude(flange_plan, 12)
+  sketch tube_plan on xy(-407) { outline = circle(d: 21) }
+  tube = extrude(tube_plan, 27)
+  bore = hole(tube.top, at: [0, 0], d: laser_d + 0.2)
+  // The slit lets the side screw squeeze the laser.
+  sketch slit_plan on xy { outline = rect(1.6, 40, center: [0, -20]) }
+  slit = cut(slit_plan)
+  // This peg presses a switch inside the tower. Without the holder the switch opens, and the laser should lose its power.
+  sketch peg_plan on xy(-407) { outline = circle(d: 6, center: [0, 28]) }
+  peg = extrude(peg_plan, 12.4)
+  // Wide holes let the laser shift 2 mm until the light spot is in the middle.
+  floor_screws = hole(flange.bottom, at: grid(center: [0, 0], count: [2, 2], step: [50, 50]), d: 8)
+  clamp_hole = hole(flange.right, at: [-12, -412], d: 3.4)
+  clamp_head = hole(flange.right, at: [-12, -412], d: 6.6, depth: 26)
+  clamp_nut = hole(flange.left, at: [12, -412], d: 6.6, depth: 28)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(flange.start, at: [0, 0])
+}

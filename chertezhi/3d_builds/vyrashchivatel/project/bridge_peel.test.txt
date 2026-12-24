@@ -1,0 +1,90 @@
+{
+ "title": "Потянуть мост",
+ "format": "3.154",
+ "target": 2.5,
+ "maxDeflection_mm": 0.3,
+ "body": "bridge",
+ "inputs": [
+  "cube.size^2 * 0.02 MPa"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1ud23y62166136261;axis=z;parts=155qd,4,0 1bcgz,1,0 1t1zm,1,0 3bmeo,1,0 3iv3f,1,0 4v8hu,1,0 55hdj,1,0 5jfcp,1,0 5rywu,4,0 5zbdr,1,0 7hjmv,1,0 7p0sy,1,0 89jul,1,0 8cazj,1,0 92bsh,4,0 aidqj,1,0 b9v46,1,0 cie9w,4,0 deajd,1,0 dybfw,1,0 fh292,2,2 fond5,18,0 frt33,1,0 fy5xm,2,2 g07qy,1,0 gjc97,28,5 gr9li,1,0 gzcab,19,3 hfzdu,1,0 kftcc,1,0 kx05y,1,0 lg09o,2,0 lzv6u,1,1 o0121,4,2 qhine,1,0 qls5a,2,2 qtt36,1,0 qusya,1,0 sngxb,2,0 talwn,6,0 ui0ig,1,0 uoj94,1,0 uqcx4,1,0 vl0gx,1,0 xqa9a,1,0 xv9kv,1,0 yc25e,1,0 yqp1n,3,0 zaeei,1,0 zs1sa,1,0;fh292:contact=-91.9,92,-90,70,-70,90 -82,92,70,70,90,90 235,253,235,235,235,235;fy5xm:contact=-91.9,92,-83,77,-77,83 -82,92,-78.4,-78.4,-72.6,-72.6 235,253,235,235,252,252;gjc97:contact=-91.9,92,-84.3,-61.2,-61.2,52.8,75.8,-75.8,-52.8,-52.8,61.3,84.3 -82,92,-28.2,-4.2,19.8,75.8,75.8,-19.8,4.2,28.2,84.3,84.3 235,253,235,235,235,235,235,250,250,253,253,253;gzcab:contact=-91.9,92,-61.6,-61.6,52.4,-52.4,-52.4,61.6 -82,92,-28,-4,20,-20,4,28 235,253,235,235,235,235,235,235;lzv6u:contact=-91.9,92,-91.9,92 -82,92,-82,92 235,253,235,253;o0121:contact=-91.9,92,-85,75,-75,85 -82,92,-81.3,-81.3,-69.7,-69.7 235,253,245,245,250,250;qls5a:contact=-91.9,92,-86,74,-74,86 -82,92,-81.4,-81.4,-69.6,-69.6 235,253,235,235,235,235;lzv6u:material=6061-T6;fh292:material=6061-T6;gjc97:material=304 stainless;qls5a:material=6061-T6;fy5xm:material=304 stainless;cube.size^2 * 0.02 MPa=50;#=yjjsii",
+  "touches": "0=1;0:lzv6u=1;0:fh292=1;0:gjc97=0.29;1=1;1:lzv6u=1;1:fh292=1;1:gjc97=0.28;2=1;2:lzv6u=1;2:qls5a=1;2:fy5xm=0.35;3=1;3:lzv6u=1;3:qls5a=1;3:fy5xm=0.34;4=1;4:lzv6u=1;4:gjc97=1;5=1;5:lzv6u=1;5:gjc97=1;6=1;6:lzv6u=1;6:gjc97=1",
+  "strength": "formed=",
+  "answer": "source=d1ud23y62166136261;axis=z;solid=3630515404;strength=344675337;up=[0,0,1];asked=1500959723;seconds=18",
+  "edges": "1z138rx=x -90~-70 -91.98~91.98 middle min0:-82.75 max0:-77.25,y 70~90 -82~91.99 middle min0:77.25 max0:82.75|back_screws hole [0,0,1] from [-82.75,77.25,235] to [-77.25,82.75,245] 0t7z-lbb2-314-0804-o7nn-@u3l2;1mtk673=x 70~90 -91.98~91.98 middle min0:77.25 max0:82.75,y 70~90 -82~91.99 middle min0:77.25 max0:82.75|back_screws hole [0,0,1] from [77.25,77.25,235] to [82.75,82.75,245] 0t7z-em1k-314-o7nn-0804-@8xlp;1h5122y=x -86~-74 -91.98~91.98 middle min0:-83.3 max0:-76.7,y -81.5~-69.5 -82~91.99 middle min0:-78.8 max0:-72.2|front_holes hole [0,0,-1] from [-83.3,-78.8,235] to [-76.7,-72.2,245] 0t7z-m3x4-314-4fl6-@9l8g;1mfbu20=x 74~86 -91.98~91.98 middle min0:76.7 max0:83.3,y -81.5~-69.5 -82~91.99 middle min0:-78.8 max0:-72.2|front_holes hole [0,0,-1] from [76.7,-78.8,235] to [83.3,-72.2,245] 0t7z-s0yb-314-3htn-@6bmf"
+ },
+ "partBox": [
+  [-91.98,-82,235],
+  [91.98,91.99,253]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Стойка 1",
+   "faces": [
+    "body flat [0,0,-1] from [-91.98,-82,235] to [91.98,91.99,235] 0t7z-lpm3-50-@rkz7"
+   ],
+   "between": {
+    "x": [-90,-70],
+    "y": [70,90]
+   }
+  },
+  {
+   "name": "Стойка 2",
+   "faces": [
+    "body flat [0,0,-1] from [-91.98,-82,235] to [91.98,91.99,235] 0t7z-lpm3-50-@rkz7"
+   ],
+   "between": {
+    "x": [70,90],
+    "y": [70,90]
+   }
+  },
+  {
+   "name": "Трубка 3",
+   "faces": [
+    "body flat [0,0,-1] from [-91.98,-82,235] to [91.98,91.99,235] 0t7z-lpm3-50-@rkz7"
+   ],
+   "between": {
+    "x": [-86,-74],
+    "y": [-81.5,-69.5]
+   }
+  },
+  {
+   "name": "Трубка 4",
+   "faces": [
+    "body flat [0,0,-1] from [-91.98,-82,235] to [91.98,91.99,235] 0t7z-lpm3-50-@rkz7"
+   ],
+   "between": {
+    "x": [74,86],
+    "y": [-81.5,-69.5]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Винт справа",
+   "faces": [
+    "level_holes hole [0,0,1] from [54.25,-2.75,235] to [59.75,2.75,248] 0t7z-mzem-314-d7eh-cof5-@36wl"
+   ],
+   "newtons": [0,0,-25]
+  },
+  {
+   "name": "Винт слева сзади",
+   "faces": [
+    "level_holes hole [0,0,1] from [-59.75,21.25,235] to [-54.25,26.75,248] 0t7z-qo1k-314-qz8m-cof5-@rdtq"
+   ],
+   "newtons": [0,0,-12.5]
+  },
+  {
+   "name": "Винт слева спереди",
+   "faces": [
+    "level_holes hole [0,0,1] from [-59.75,-26.75,235] to [-54.25,-21.25,248] 0t7z-kip0-314-cof5-qz8m-@td13"
+   ],
+   "newtons": [0,0,-12.5]
+  }
+ ]
+}

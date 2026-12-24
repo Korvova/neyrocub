@@ -1,0 +1,17 @@
+partdown 2
+part "Винт M4 с шайбой" {
+  material "304 stainless"
+  color "#a9afb6"
+  bought
+  param length: length = 8 in 4..50 "Длина"
+  designation "Винт M4 × {length} с широкой шайбой Ø12"
+  sketch washer_plan on xy { outline = circle(d: 12) }
+  washer = extrude(washer_plan, 1)
+  sketch head_plan on xy(1) { outline = circle(d: 7) }
+  head = extrude(head_plan, 3)
+  sketch key_plan on head.end { outline = ngon(6, across: 3) }
+  key = cut(key_plan, depth: 1.8)
+  sketch rod_plan on xy { outline = circle(d: 4) }
+  rod = extrude(rod_plan, length, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 2
+part "Выключатель лазера под держателем" {
+  material "ABS"
+  color "#c23b2e"
+  bought
+  designation "Микровыключатель с рычажком, 20 × 6 × 10 мм, контакт замкнут при нажатии"
+  // Drawn pressed, as when the laser holder is in place.
+  sketch plan on xy(1.4) { outline = rect(19.8, 6.4) }
+  body = extrude(plan, 10)
+  sketch hole_plan on xz(4) { outline = repeat(circle(d: 2.2), at: [[-4.75, 9.6], [4.75, 9.6]]) }
+  screw_holes = cut(hole_plan, depth: 8)
+  sketch lever_plan on xy { outline = rect(17, 4, center: [-1, 0]) }
+  lever = extrude(lever_plan, 0.5)
+  sketch hinge_plan on xy { outline = rect(1, 4, center: [7, 0]) }
+  hinge = extrude(hinge_plan, 2)
+  color lever.sides "#c7ccd1"
+  color lever.start "#c7ccd1"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
