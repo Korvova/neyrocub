@@ -1,0 +1,16 @@
+partdown 2
+part "Большая линза" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#bfe3ea"
+  bought
+  designation "Плоско-выпуклая линза Ø160 мм, фокус 300 мм, стекло"
+  param d: length = 160 in 150..165 "Диаметр"
+  param edge: length = 3 in 2..8 "Край"
+  // rough: radius for ordinary glass and a focus of 300 mm
+  param r: length = 155 in 100..400 "Радиус выпуклой стороны"
+  let sag = r - sqrt(r * r - d * d / 4)
+  // The flat side looks down at the laser, which keeps the beam cleaner.
+  sketch half on xz { outline = path([0, 0], line([d / 2, 0]), line([d / 2, edge]), arc([0, edge + sag], radius: r, way: ccw)) }
+  body = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

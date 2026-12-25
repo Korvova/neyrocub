@@ -1,0 +1,10 @@
+partdown 2
+part "Нейрокуб" {
+  material "Cured clear resin" (density: 0.00118 g/mm3)
+  color "#b9a7f5"
+  made by print(process: "Resin")
+  param size: length = 50 in 10..50 "Сторона куба"
+  sketch plan on xy(199) { outline = rect(size, size) }
+  body = extrude(plan, size, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

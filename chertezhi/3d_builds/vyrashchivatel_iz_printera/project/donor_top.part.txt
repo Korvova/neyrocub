@@ -1,0 +1,39 @@
+partdown 2
+part "Верх принтера Photon Mono 4" {
+  // The outline is the maker's. Screws, screen, column and motor are read off the maker's photos: 3 mm, the motor and column 8 mm.
+  // rough: the plate's thickness and the motor's length
+  material "6061-T6"
+  color "#3b3f45"
+  bought
+  designation "Anycubic Photon Mono 4 (верх: плита, экран, колонна, мотор)"
+  let my = 29.5
+  // The axis of the lead screw and motor, and the column's front face.
+  param screw_y: length = 75 in 68..84 "Винт подъёма, назад от середины экрана"
+  let col_y = screw_y + 33
+  sketch plan on xy { outline = rect(230, 235, center: [0, my], corner: 14) }
+  plate = extrude(plan, 14, down: true)
+  rim = chamfer(edges(plate.top, plate.sides), 1.5)
+  sketch under_plan on plate.bottom { outline = rect(168, 103, corner: 4) }
+  under = cut(under_plan, depth: 9)
+  sketch seat on plate.top { outline = rect(175.4, 126.4, corner: 3) }
+  screen_seat = cut(seat, depth: 3)
+  sketch light_plan on xy { outline = rect(156, 90) }
+  light = cut(light_plan)
+  sketch column_plan on xy(-1) { outline = rect(43, 22, center: [0, col_y + 11], corner: 3) - rect(14, 6, center: [0, col_y + 2]) }
+  column = extrude(column_plan, 257)
+  column_rim = chamfer(edges(column.top, column.sides), 1.5)
+  // The lead screw stands free in front of the column.
+  sketch screw_plan on xy(-13) { outline = circle(d: 8, center: [0, screw_y]) }
+  lead_screw = extrude(screw_plan, 260)
+  sketch motor_plan on xy(-13) { outline = rect(42.3, 42.3, center: [0, screw_y], corner: 4) }
+  motor = extrude(motor_plan, 41, down: true)
+  case_threads = hole(plate.bottom, at: [[-74, 79], [74, 79], [-107, -54], [107, -54], [-76, -137], [76, -137]], thread: "M4", depth: 10)
+  // The threads of the vat's own two thumb screws.
+  vat_threads = hole(plate.top, at: [[-90, 0], [90, 0]], thread: "M5", depth: 10)
+  // Four new holes hold the printed base.
+  base_threads = hole(plate.top, at: [[-50, -68], [50, -68], [-50, 68], [50, 68]], thread: "M5", depth: 12)
+  color lead_screw.sides "#c3c8cd"
+  color lead_screw.end "#c3c8cd"
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

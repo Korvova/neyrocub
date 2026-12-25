@@ -1,0 +1,11 @@
+partdown 2
+part "Трубка стойки" {
+  material "6061-T6"
+  color "#c9ced3"
+  bought
+  param length: length = 189 in 100..400 "Длина трубки"
+  designation "Алюминиевая трубка Ø12 × 2 мм, отрезать ровно {length} мм"
+  sketch plan on xy { outline = circle(d: 12) - circle(d: 8) }
+  tube = extrude(plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

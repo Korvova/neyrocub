@@ -1,0 +1,12 @@
+partdown 2
+part "Гайка винта подъёма" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  designation "Родная гайка T8: фланец Ø22, четыре винта по кругу Ø16"
+  sketch flange_plan on xy { outline = circle(d: 22) - circle(d: 8.4) - repeat(circle(d: 3.4), at: ring(center: [0, 0], d: 16, count: 4, start: 45 deg)) }
+  flange = extrude(flange_plan, 3.5)
+  sketch neck_plan on xy { outline = circle(d: 10.2) - circle(d: 8.4) }
+  neck = extrude(neck_plan, 10, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

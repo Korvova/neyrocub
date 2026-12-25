@@ -1,0 +1,15 @@
+partdown 2
+part "Стекло крыши призмы" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#cfeaf0"
+  bought
+  // why: this slope bends both halves of the beam by 15.3 degrees in oil with an index of 1.487, so they cross on the film
+  param slope: angle = 26.8 in 20..34 "Наклон крыши"
+  let foot = 9.5
+  let apex = foot + 78 * tan(slope)
+  designation "Стекло 87 × 78 × 3 мм"
+  // The two panes meet at the ridge, and clear epoxy fills the gap, since vaseline oil can swell silicone.
+  sketch side on xz(39) { outline = polygon([[0.05, apex + 0.02], [78, foot + 0.05], [78 + 3 * sin(slope), foot + 0.05 + 3 * cos(slope)], [0.05 + 3 * sin(slope), apex + 0.02 + 3 * cos(slope)]]) }
+  pane = extrude(side, 78, down: true)
+  frame oy = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

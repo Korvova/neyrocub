@@ -1,0 +1,26 @@
+partdown 3
+part "Клин" {
+  // Pushes the sample against the block. The origin is the foot of the sloped wall that it slides on.
+  material "PETG"
+  color "#2b2e33"
+  made by print(walls: 3, infill: 100, supports: false)
+  use tray = part("tray.part")
+  use slide = part("slide.part")
+  use spacer = part("spacer.part")
+  let sample = 2 * slide.thick + spacer.thick
+  // why: 2.45 mm at the foot lets it clamp samples from 2.55 to 3.5 mm thick
+  param foot = 2.45 mm in 2..3 mm "Толщина внизу"
+  let taper = tray.taper
+  let drop_in = (foot - tray.gap + sample) / taper
+  let tall = 27 mm
+  let front_x = sample - tray.gap
+  sketch side_plan on xz {
+    outline = polygon([[front_x, drop_in], [front_x + foot, drop_in], [front_x + foot + taper * tall, drop_in + tall], [front_x, drop_in + tall]])
+  }
+  body = extrude(side_plan, 60 mm, both: true)
+  // why: the arch leaves the way free for the light
+  sketch arch_plan on yz(-10 mm) { arch = rect(24 mm, 40 mm, center: [0, drop_in + 20 mm - 20 mm], corner: 3 mm) }
+  arch = cut(arch_plan, depth: 30 mm, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.left, at: [0, 0])
+}

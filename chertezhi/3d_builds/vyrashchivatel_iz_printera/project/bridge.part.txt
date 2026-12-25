@@ -1,0 +1,36 @@
+partdown 2
+part "Мост над ванной" {
+  material "PETG"
+  color "#1f9e94"
+  made by print(walls: 5, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param thick: length = 18 in 14..26 "Толщина моста"
+  let back_posts = [[-80, 80], [80, 80]]
+  let front_posts = [[-80, -75.5], [80, -75.5]]
+  let level_at = [[57, 0], [-57, 24], [-57, -24]]
+  let hold_at = [[-39, 0], [39, 13], [39, -13]]
+  sketch plan on xy(235) {
+    hub = rect(136, 80, corner: 12)
+    back = slot(from: [30, 28.5], to: [80, 80], width: 38, end_width: 24)
+    front = slot(from: [30, -28.5], to: [80, -75.5], width: 38, end_width: 24)
+    half = back + front
+    shape = round(hub + half + mirror(half, across: y), 8)
+    // why: the shift table of step two will reach down through this opening
+    outline = (shape & rect(200, 180, center: [0, 8])) - circle(d: 46)
+  }
+  body = extrude(plan, thick)
+  soft = chamfer(edges(body.top, body.sides), 2)
+  back_screws = hole(body.top, at: back_posts, d: 5.5, counterbore_d: 11, counterbore_depth: thick - 10)
+  front_holes = hole(body.top, at: front_posts, d: 6.6)
+  // The front nuts sit in steps open to the front, since the cover is close.
+  sketch step_plan on xy(235 + thick) { outline = repeat(rect(12.6, 18, center: [0, -3]), at: front_posts) }
+  front_steps = cut(step_plan, depth: thick - 10)
+  // Sunk heads leave room under the cover.
+  level_holes = hole(body.top, at: level_at, d: 5.5, counterbore_d: 10, counterbore_depth: 5)
+  // A hex key reaches the three screws of the cube's frame through these.
+  key_holes = hole(body.top, at: hold_at, d: 10)
+  // why: spare points for the sideways-shift table, chosen by the user as step two
+  shift_points = hole(body.top, at: [[-50, -46], [50, -46], [-50, 46], [50, 46]], d: 6.4, depth: 10)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, 0])
+}

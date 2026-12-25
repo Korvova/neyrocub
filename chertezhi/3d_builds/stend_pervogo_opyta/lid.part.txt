@@ -1,0 +1,25 @@
+partdown 3
+part "Крышка" {
+  // The origin is at the height of the tray's rim
+  material "PETG"
+  color "#2b2e33"
+  made by print(walls: 3, infill: 25, supports: false)
+  use tray = part("tray.part")
+  param thick = 2 mm in 1.6..3 mm "Толщина"
+  let width = 2 * (tray.half + tray.wall)
+  let window_x = 92 mm
+  sketch plate_plan on xy { outline = rect(tray.long, width + 4 mm, center: [tray.mid_x, 0], corner: 3 mm) - rect(60 mm, 60 mm, center: [window_x, 0], corner: 2 mm) }
+  plate = extrude(plate_plan, thick)
+  // lets a hex key reach the screw that aims the light, with the lid on
+  key_hole = hole(plate.top, at: [tray.nose_x, 0], d: 6 mm)
+  // a lip inside the walls stops stray light and keeps the lid in place
+  let lip_x = tray.long - 2 * tray.wall - 1 mm
+  let lip_y = 2 * tray.half - 1 mm
+  sketch lip_plan on plate.bottom { lip = rect(lip_x, lip_y, center: [tray.mid_x, 0]) - rect(lip_x - 3.2 mm, lip_y - 3.2 mm, center: [tray.mid_x, 0]) }
+  lip = extrude(lip_plan, 5 mm)
+  sketch words_plan on plate.top { words = text("ЛАЗЕР 405 НМ", height: 9 mm, font: mono, at: [-8 mm, 8 mm], align: center) + text("НЕ СМОТРИ В ЛУЧ", height: 7 mm, font: mono, at: [-8 mm, -14 mm], align: center) }
+  words = cut(words_plan, depth: 0.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame window = place(origin: [window_x, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 0])
+}

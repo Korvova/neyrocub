@@ -1,0 +1,10 @@
+partdown 2
+part "Плёнка ванны" {
+  material "FEP" (density: 0.00215 g/mm3)
+  color "#dfe9ee"
+  bought
+  designation "Плёнка FEP 0,15 мм под ванну Photon Mono 4, около 197 × 131 мм с дырками"
+  sketch plan on xy { outline = rect(163.8, 99.8, corner: 6) }
+  film = extrude(plan, 0.15, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

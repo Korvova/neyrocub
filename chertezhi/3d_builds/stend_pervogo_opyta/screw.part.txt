@@ -1,0 +1,18 @@
+partdown 3
+part "Винт М3" {
+  material "304 stainless"
+  color "#a9afb6"
+  bought
+  param d = 3 mm in 3..3 mm "Резьба"
+  param length = 10 mm in 10..12 mm "Длина"
+  designation "Винт М{d:mm} × {length:mm} с цилиндрической головкой"
+  // the origin is at the tip
+  sketch rod_plan on xy { outline = circle(d: d) }
+  rod = extrude(rod_plan, length)
+  sketch head_plan on rod.top { head = circle(d: 5.5 mm) }
+  head = extrude(head_plan, d)
+  sketch key_plan on head.top { key = ngon(6, across: 2.5 mm) }
+  key = cut(key_plan, depth: 1.5 mm)
+  frame tip = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame axle = place(origin: [0, 0, 5 mm], z: [0, 0, -1], x: [0, 1, 0])
+}

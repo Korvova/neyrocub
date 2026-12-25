@@ -1,0 +1,18 @@
+partdown 2
+part "Каретка принтера с обрезком рычага" {
+  // Read off the maker's side photo to about 3 mm.
+  material "A356-T6"
+  color "#6b727b"
+  bought
+  designation "Родная каретка принтера, рычаг отпилен перед гайкой"
+  sketch plan on xy(-62) { outline = rect(56, 24.4, center: [0, 95.4], corner: 2) }
+  body = extrude(plan, 64)
+  sketch stub_plan on xy(-26) { outline = rect(50, 24, center: [0, 72]) }
+  stub = extrude(stub_plan, 20)
+  screw_hole = hole(stub.top, at: [0, 75], d: 10.4)
+  sketch nut_room_plan on body.top { outline = circle(d: 24, center: [0, 75]) }
+  nut_room = cut(nut_room_plan, depth: 8)
+  threads_r = hole(body.right, at: [[87, -9], [87, -31], [95, -20]], thread: "M5", depth: 12)
+  threads_l = hole(body.left, at: [[-87, -9], [-87, -31], [-95, -20]], thread: "M5", depth: 12)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

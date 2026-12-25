@@ -1,0 +1,10 @@
+partdown 2
+part "Гайка M5" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "Гайка M5, ISO 4032"
+  sketch plan on xy { outline = ngon(6, across: 8) - circle(d: 5) }
+  nut = extrude(plan, 4.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

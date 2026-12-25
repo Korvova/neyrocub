@@ -1,0 +1,16 @@
+partdown 2
+part "Главный выключатель" {
+  material "ABS"
+  color "#24272c"
+  bought
+  designation "Круглый клавишный выключатель на панель, дырка Ø20 мм, от 3 А"
+  sketch plan on xy { outline = circle(d: 23) }
+  face = extrude(plan, 2)
+  sketch body_plan on xy { outline = circle(d: 20) }
+  body = extrude(body_plan, 18, down: true)
+  sketch key_plan on face.end { outline = rect(10, 15, corner: 1) }
+  key = extrude(key_plan, 2.5)
+  color key.end "#c23b2e"
+  color key.sides "#c23b2e"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

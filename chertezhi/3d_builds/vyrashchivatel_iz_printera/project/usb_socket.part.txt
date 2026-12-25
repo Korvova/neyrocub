@@ -1,0 +1,15 @@
+partdown 2
+part "Гнездо USB на панель" {
+  material "ABS"
+  color "#24272c"
+  bought
+  designation "Удлинитель USB A на панель, винты через 28 мм"
+  sketch plan on xy { outline = slot(from: [0, -14], to: [0, 14], width: 10) }
+  face = extrude(plan, 2)
+  sketch body_plan on xy { outline = rect(7.4, 14.4) }
+  body = extrude(body_plan, 18, down: true)
+  sketch mouth_plan on face.end { outline = rect(5, 12) }
+  mouth = cut(mouth_plan, depth: 9)
+  screws = hole(face.end, at: [[0, -14], [0, 14]], d: 3.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

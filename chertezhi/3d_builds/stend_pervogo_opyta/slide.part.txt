@@ -1,0 +1,19 @@
+partdown 3
+part "Предметное стекло" {
+  // rough: common slides are 25 to 25.4 mm wide, 75 to 76.2 mm long and 0.8 to 1.2 mm thick; every slot leaves room for that
+  material "Soda-lime glass" (density: 2500 kg/m3)
+  color "#bfe3ea"
+  bought
+  designation "Предметное стекло 25 × 75 × 1 мм"
+  param length = 75 mm in 75..76.2 mm "Длина"
+  param width = 25 mm in 25..25.4 mm "Ширина"
+  param thick = 1 mm in 0.8..1.2 mm "Толщина"
+
+  // stands on its long edge, facing along X
+  sketch face_plan on yz { outline = rect(length, width, center: [0, width / 2]) }
+  glass = extrude(face_plan, thick)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame side_o = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame behind = place(origin: [thick, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Крышечка окна" {
+  material "PETG"
+  color "#2b2e33"
+  made by print(walls: 3, infill: 25, supports: false)
+  sketch plate_plan on xy { outline = rect(72 mm, 72 mm, corner: 3 mm) }
+  plate = extrude(plate_plan, 2 mm)
+  sketch plug_plan on plate.bottom { plug = rect(59 mm, 59 mm, corner: 2 mm) - rect(55 mm, 55 mm, corner: 1 mm) }
+  plug = extrude(plug_plan, 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 0])
+}

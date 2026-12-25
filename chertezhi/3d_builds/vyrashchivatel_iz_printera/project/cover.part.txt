@@ -1,0 +1,15 @@
+partdown 2
+part "Оранжевый колпак принтера" {
+  // rough: height is the maker's 391 mm less a guessed case; the inside must be at least 256 mm tall
+  material "Acrylic" (density: 0.00119 g/mm3)
+  color "#e8862a"
+  bought
+  designation "Родной колпак принтера"
+  param tall: length = 262 in 240..320 "Высота колпака"
+  sketch plan on xy { outline = rect(226, 231, center: [0, 29.5], corner: 13) }
+  body = extrude(plan, tall)
+  soft = fillet(edges(body.top, body.sides), 8)
+  hollow = shell(open: body.bottom, wall: 2.5)
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

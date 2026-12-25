@@ -1,0 +1,15 @@
+partdown 3
+part "Белая карточка" {
+  use tray = part("tray.part")
+  material "Paper" (density: 800 kg/m3)
+  color "#f7f6f1"
+  bought
+  designation ""
+  param thick = 0.3 mm in 0.1..0.8 mm "Толщина"
+  let width = 2 * tray.half - 2 * 1 mm
+  let tall = 46 mm
+  // stands against the far wall
+  sketch face_plan on yz(-thick - 0.1 mm) { outline = rect(width, tall, center: [0, tall / 2]) }
+  sheet = extrude(face_plan, thick)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

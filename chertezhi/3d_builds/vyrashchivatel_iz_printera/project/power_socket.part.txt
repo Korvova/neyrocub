@@ -1,0 +1,15 @@
+partdown 2
+part "Гнездо питания" {
+  material "ABS"
+  color "#24272c"
+  bought
+  param d: length = 12 in 6..20 "Диаметр"
+  designation "Гнездо питания 5,5 × 2,1 мм на панель, дырка Ø12 мм"
+  sketch plan on xy { outline = circle(d: d + 5) }
+  face = extrude(plan, 2)
+  sketch body_plan on xy { outline = circle(d: d) }
+  body = extrude(body_plan, 20, down: true)
+  sketch top_plan on face.end { outline = rect(6, 6, corner: 2.9) }
+  top = cut(top_plan, depth: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

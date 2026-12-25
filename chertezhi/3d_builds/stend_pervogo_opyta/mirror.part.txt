@@ -1,0 +1,19 @@
+partdown 3
+part "Зеркало: стекло с чёрной спиной" {
+  // the same slide, painted matt black underneath, so that only its top face reflects
+  use slide = part("slide.part")
+  material "Soda-lime glass" (density: 2500 kg/m3)
+  color "#3d5360"
+  bought
+  designation "Предметное стекло 25 × 75 × 1 мм"
+  let length = slide.length
+  let width = slide.width
+  let thick = slide.thick
+
+  // the origin is on the top face, at the edge beside the sample
+  sketch plan on xy { outline = rect(width, length, center: [-width / 2, 0]) }
+  glass = extrude(plan, thick, down: true)
+  color glass.bottom "#0b0c0e"
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Фиолетовая указка 405 нм" {
+  // rough: 14 x 160 mm by the listing. The owner measured 55 to 60 mm from the nose to the button.
+  material "Алюминий с батарейками" (density: 1700 kg/m3)
+  color "#8f98a3"
+  bought
+  designation "Лазерная указка 405 нм, 1–5 мВт, Ø14 × 160 мм"
+  param d = 14 mm in 12..15 mm "Диаметр"
+  param length = 160 mm in 120..180 mm "Длина"
+  param button = 55 mm in 55..68 mm "От носа до кнопки"
+
+  // the light leaves at the origin, toward +X
+  sketch body_plan on yz { outline = circle(d: d) }
+  body = extrude(body_plan, length, down: true)
+  sketch eye_plan on body.right { eye = circle(d: 5 mm) }
+  eye = cut(eye_plan, depth: 2 mm)
+  color eye.floor "#9f86ff"
+  nose = chamfer(edges(body.right, body.sides), 1 mm)
+  tail = chamfer(edges(body.left, body.sides), 1 mm)
+
+  // turned to the side, clear of the screws
+  sketch key_plan on xy(d / 2 - 1 mm) { key = rect(5 mm, 5 mm, center: [-button - 2.5 mm, 0], corner: 2 mm) }
+  key = extrude(key_plan, 2.2 mm)
+  color key "#c94f4f"
+
+  frame under_button = place(origin: [-button - 2.5 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

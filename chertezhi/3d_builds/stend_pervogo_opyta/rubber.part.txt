@@ -1,0 +1,13 @@
+partdown 3
+part "Кусочек ластика" {
+  // rough: any soft rubber will do; it is squeezed as the screw lowers the pointer's nose
+  use pointer = part("pointer.part")
+  material "Rubber" (density: 1200 kg/m3)
+  color "#d9d4cb"
+  bought
+  designation ""
+  param tall = 2.5 mm in 2..3 mm "Высота"
+  sketch plan on xy { outline = rect(9 mm, pointer.d - 1 mm) }
+  pad = extrude(plan, tall)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

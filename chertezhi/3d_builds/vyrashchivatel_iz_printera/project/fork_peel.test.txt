@@ -1,0 +1,74 @@
+{
+ "title": "Отрыв плёнки",
+ "format": "3.154",
+ "target": 2.5,
+ "maxDeflection_mm": 1,
+ "body": "fork",
+ "inputs": [
+  "cube.size^2 * 0.02 MPa",
+  "abs(carriage.xsize - fork.grip_w) < 1"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1ud23y62166136261;axis=z;parts=155qd,4,0 1bcgz,1,0 1t1zm,1,0 3bmeo,1,0 3iv3f,1,0 4v8hu,1,1 55hdj,1,1 5jfcp,1,0 5rywu,4,0 5zbdr,1,0 7hjmv,1,0 7p0sy,1,1 89jul,1,0 8cazj,1,0 92bsh,4,0 aidqj,1,1 b9v46,1,0 cie9w,4,0 deajd,1,0 fh292,2,2 fond5,18,0 frt33,1,0 fy5xm,2,0 g07qy,1,0 gjc97,28,8 gr9li,1,0 gzcab,19,2 hfzdu,1,0 kftcc,1,0 kx05y,1,0 lg09o,2,0 lzv6u,1,1 mw6wr,1,0 o0121,4,0 qhine,1,0 qls5a,2,0 qtt36,1,1 qusya,1,0 sngxb,2,0 talwn,6,0 ui0ig,1,0 uoj94,1,0 uqcx4,1,0 vl0gx,1,0 xqa9a,1,0 xv9kv,1,0 yc25e,1,0 yqp1n,3,0 zaeei,1,0 zs1sa,1,0;4v8hu:contact=-102.5,102.5,-28,28 -65.5,106,60,106 -40,10,-40,2;55hdj:contact=-102.5,102.5,-98.5,98.5 -65.5,106,-65.5,65.5 -40,10,0,10;7p0sy:contact=-102.5,102.5,-11,11 -65.5,106,64,86 -40,10,-16,-2.5;aidqj:contact=-102.5,102.5,-25,25 -65.5,106,-25,25 -40,10,0,10;fh292:contact=-102.5,102.5,-90,70,-70,90 -65.5,106,70,70,90,90 -40,10,-40,-40,10,10;gjc97:contact=-102.5,102.5,-94.3,-47.3,-47.3,-47.3,22.3,22.3,22.3,85.8,-85.8,-22.3,-22.3,-22.3,47.3,47.3,47.3,94.3 -65.5,106,-4.2,-4.2,82.8,82.8,82.8,82.8,90.8,90.8,4.2,4.2,91.3,91.3,91.3,91.3,99.3,99.3 -40,10,-35.3,-35.3,-24.3,-24.3,-18,-18,-13.3,-13.3,-26.8,-26.8,-15.8,-15.8,-4.8,-4.8,10,10;gzcab:contact=-102.5,102.5,-94.6,85.4,-85.4,94.6 -65.5,106,-4,-4,4,4 -40,10,-16.6,-16.6,-12.2,-12.2;lzv6u:contact=-102.5,102.5,-102.5,102.5 -65.5,106,-65.5,106 -40,10,-40,10;qtt36:contact=-102.5,102.5,-81.9,81.9 -65.5,106,-49.9,49.9 -40,10,-0.2,0;lzv6u:material=6061-T6;gjc97:material=304 stainless;cube.size^2 * 0.02 MPa=50;abs(carriage.xsize - fork.grip_w) < 1=true;#=1plzii3",
+  "touches": "0=1;0:lzv6u=1;0:gjc97=1;1=1;1:lzv6u=1;1:gjc97=1;2=1;2:lzv6u=1;2:gjc97=1;3=1;3:lzv6u=1;3:gjc97=1;4=1;4:lzv6u=1;4:gjc97=1;5=1;5:lzv6u=1;5:gjc97=1;6=1;6:lzv6u=1;6:55hdj=0.8",
+  "strength": "formed=",
+  "answer": "source=d1ud23y62166136261;axis=z;solid=1186212260;strength=1425029112;up=[0,0,1];asked=1467959600;seconds=27",
+  "edges": "dl8ua6=x 0~0 -102.5~102.5 middle max0:-13.6 min1:13.6,y 0~0 -65.5~106 median min2:52 min:-65.5,z 0~0 0~0 near min:0 min:0|film_screw_room hole [0,0,-1] from [-21.6,53,-2] to [-13.6,59,0] 0t7z-34du-70-rvv0-veot-@qiqd|film_screw_room hole [0,0,-1] from [13.6,53,-2] to [21.6,59,0] 0t7z-tlo9-70-s8cb-kz6o-@64e8|film_step flat [0,-1,0] from [-77,52,-0.6] to [77,52,0] 0t7z-lpm3-100-@313u"
+ },
+ "partBox": [
+  [-102.5,-65.5,-40],
+  [102.5,106,10]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Винт 1",
+   "faces": [
+    "grip_holes hole [-1,0,0] from [-42.3,84.3,-11.7] to [-28.3,89.7,-6.3] 0t7z-ft6g-314-it9u-mtgo-@hbb0"
+   ]
+  },
+  {
+   "name": "Винт 2",
+   "faces": [
+    "grip_holes hole [-1,0,0] from [-42.3,84.3,-33.7] to [-28.3,89.7,-28.3] 0t7z-kip0-314-it9u-6fl5-@1z8z"
+   ]
+  },
+  {
+   "name": "Винт 3",
+   "faces": [
+    "grip_holes hole [-1,0,0] from [-42.3,92.3,-22.7] to [-28.3,97.7,-17.3] 0t7z-7wla-314-6fl5-mtgo-@801e"
+   ]
+  },
+  {
+   "name": "Винт 4",
+   "faces": [
+    "grip_holes hole [-1,0,0] from [28.3,84.3,-11.7] to [42.3,89.7,-6.3] 0t7z-9fhd-314-it9u-mtgo-@hbb0"
+   ]
+  },
+  {
+   "name": "Винт 5",
+   "faces": [
+    "grip_holes hole [-1,0,0] from [28.3,84.3,-33.7] to [42.3,89.7,-28.3] 0t7z-vbsd-314-it9u-6fl5-@1z8z"
+   ]
+  },
+  {
+   "name": "Винт 6",
+   "faces": [
+    "grip_holes hole [-1,0,0] from [28.3,92.3,-22.7] to [42.3,97.7,-17.3] 0t7z-wub7-314-6fl5-mtgo-@801e"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Плёнка тянет вверх",
+   "faces": [
+    "arms flat [0,0,1] from [-102.5,-65.5,0] to [102.5,106,0] 0t7z-lpm3-21-@l7co"
+   ],
+   "through": [0,0,0],
+   "newtons": [0,0,50]
+  }
+ ]
+}

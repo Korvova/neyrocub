@@ -1,0 +1,13 @@
+partdown 2
+part "Наклейка «Лазер»" {
+  material "Vinyl" (density: 0.0013 g/mm3)
+  color "#f6c915"
+  bought
+  designation "Жёлтая наклейка «Осторожно, лазер», 34 × 18 мм"
+  sketch plan on xy { outline = rect(34, 18, corner: 1.5) }
+  sheet = extrude(plan, 0.3)
+  sketch word_plan on sheet.end { outline = text("ЛАЗЕР 405 нм", height: 2.6, font: serif, at: [-14.8, 4.2]) + text("ВЫНЬ ВИЛКУ", height: 2.6, font: serif, at: [-14.8, -1.2]) + text("НЕ СМОТРИ", height: 2.6, font: serif, at: [-14.8, -6.6]) }
+  words = cut(word_plan, depth: 0.1)
+  color words.floor "#111111"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Рамка 1 мм" {
+  // Holds two slides 1 mm apart and keeps the drop from running out; its top is open
+  material "PETG"
+  color "#2b2e33"
+  made by print(walls: 2, infill: 100, supports: false)
+  use slide = part("slide.part")
+  param thick = 1 mm in 0.8..1.4 mm "Толщина слоя смолы"
+  param window = 40 mm in 34..50 mm "Ширина окна"
+  param floor = 5 mm in 4..8 mm "Нижняя кромка"
+  sketch face_plan on yz { outline = rect(slide.length, slide.width, center: [0, slide.width / 2]) - rect(window, slide.width, center: [0, floor + slide.width / 2], corner: 2 mm) }
+  plate = extrude(face_plan, thick)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame behind = place(origin: [thick, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(plate.left, at: [0, 0])
+}

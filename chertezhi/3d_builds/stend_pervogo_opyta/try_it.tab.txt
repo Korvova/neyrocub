@@ -1,0 +1,576 @@
+{
+ "title": "Try it",
+ "about": "Как пишем светом и ищем новое пятно. Запомнит ли смола на самом деле, покажет только опыт",
+ "show": "world",
+ "format": "4.156",
+ "physics": 8,
+ "result": "gap",
+ "place": "desk",
+ "let": {
+  "run": "133 mm - 1.5 mm",
+  "gap": "2 * run * tan(tray.tilt)",
+  "low": "tray.plane + 0.75 mm - run * tan(tray.tilt)",
+  "high": "tray.plane + 0.75 mm + run * tan(tray.tilt)"
+ },
+ "design": {
+  "fixed": true
+ },
+ "props": {
+  "start": {
+   "on": "tray",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-50 mm",
+       0,
+       "tray.plane + 50 mm * tan(tray.tilt)"
+      ],
+      [
+       "-43.2 mm",
+       0,
+       "tray.plane + 43.2 mm * tan(tray.tilt)"
+      ]
+     ],
+     "d": "3 mm",
+     "finish": "glow",
+     "color": "#9a6bff",
+     "ghost": true
+    }
+   ]
+  },
+  "through": {
+   "on": "tray",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-43 mm",
+       0,
+       "tray.plane + 43 mm * tan(tray.tilt)"
+      ],
+      [
+       "-17 mm",
+       0,
+       "tray.plane + 17 mm * tan(tray.tilt)"
+      ]
+     ],
+     "d": "3 mm",
+     "finish": "glow",
+     "color": "#9a6bff",
+     "ghost": true
+    }
+   ]
+  },
+  "straight": {
+   "on": "tray",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-17 mm",
+       0,
+       "tray.plane + 17 mm * tan(tray.tilt) + 0.75 mm"
+      ],
+      [
+       "1.5 mm",
+       0,
+       "tray.plane + 0.75 mm - 1.5 mm * tan(tray.tilt)"
+      ],
+      [
+       "133 mm",
+       0,
+       "low"
+      ]
+     ],
+     "d": "1.6 mm",
+     "finish": "glow",
+     "color": "#9a6bff",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "6 mm",
+      "0.8 mm"
+     ],
+     "at": [
+      "133 mm",
+      0,
+      "low"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "finish": "glow",
+     "color": "#c9b2ff",
+     "ghost": true
+    }
+   ]
+  },
+  "bounced": {
+   "on": "tray",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-17 mm",
+       0,
+       "tray.plane + 17 mm * tan(tray.tilt) - 0.75 mm"
+      ],
+      [
+       "-8.5 mm",
+       0,
+       "tray.plane + 0.7 mm"
+      ]
+     ],
+     "d": "1.6 mm",
+     "finish": "glow",
+     "color": "#9a6bff",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-8.5 mm",
+       0,
+       "tray.plane + 0.7 mm"
+      ],
+      [
+       "1.5 mm",
+       0,
+       "tray.plane + 1.2 mm"
+      ],
+      [
+       "133 mm",
+       0,
+       "high"
+      ]
+     ],
+     "d": "1.6 mm",
+     "finish": "glow",
+     "color": "#9a6bff",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "6 mm",
+      "0.8 mm"
+     ],
+     "at": [
+      "133 mm",
+      0,
+      "high"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "finish": "glow",
+     "color": "#c9b2ff",
+     "ghost": true
+    }
+   ]
+  },
+  "stopped": {
+   "on": "tray",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-17 mm",
+       0,
+       "tray.plane + 17 mm * tan(tray.tilt) - 0.75 mm"
+      ],
+      [
+       "-9 mm",
+       0,
+       "tray.plane + 0.8 mm"
+      ]
+     ],
+     "d": "1.6 mm",
+     "finish": "glow",
+     "color": "#9a6bff",
+     "ghost": true
+    }
+   ]
+  },
+  "fresh": {
+   "on": "tray",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "1.5 mm",
+       0,
+       "tray.plane + 1.2 mm"
+      ],
+      [
+       "133 mm",
+       0,
+       "high"
+      ]
+     ],
+     "d": "1.6 mm",
+     "finish": "glow",
+     "color": "#5fe0ff",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "6 mm",
+      "0.8 mm"
+     ],
+     "at": [
+      "133 mm",
+      0,
+      "high"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "finish": "glow",
+     "color": "#9ff0ff",
+     "ghost": true
+    }
+   ]
+  },
+  "mark": {
+   "on": "frame_1",
+   "at": [
+    0,
+    "tray.shift / 2",
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "box": [
+      "1.4 mm",
+      "4 mm",
+      "1.4 mm"
+     ],
+     "at": [
+      "0.5 mm",
+      0,
+      "17.6 mm"
+     ],
+     "finish": "glow",
+     "color": "#7df0ff",
+     "ghost": true
+    }
+   ]
+  },
+  "paper": {
+   "on": "tray",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "box": [
+      "20 mm",
+      "34 mm",
+      "0.3 mm"
+     ],
+     "at": [
+      "-12 mm",
+      0,
+      "tray.plane + 0.2 mm"
+     ],
+     "material": "Paper",
+     "color": "#111111",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "grips": {
+  "flap": {
+   "kind": "finger",
+   "at": [
+    0,
+    "tray.half - tray.axle_y + 20 mm",
+    "3 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "-38 deg",
+   "44 deg"
+  ],
+  "at": [
+   "35 mm",
+   0,
+   "25 mm"
+  ],
+  "span": "300 mm"
+ },
+ "scenes": [
+  {
+   "title": "Запись и чтение",
+   "duration": "11 s",
+   "expect": [],
+   "inputs": [
+    "4 deg <= tray.tilt <= 6 deg",
+    "9 mm <= tray.shift <= 14 mm"
+   ],
+   "readouts": [
+    {
+     "name": "Между пятнами",
+     "text": "{gap as length (mm)}"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "change": "lid",
+     "opacity": 0.06
+    },
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "change": "window_cover",
+     "opacity": 0.06
+    },
+    {
+     "t": "0.8 s",
+     "for": "2.4 s",
+     "drive": "shutter",
+     "to": "-22 deg",
+     "grip": "flap",
+     "button": "Записать узор"
+    },
+    {
+     "t": "1.75 s",
+     "for": "0.15 s",
+     "change": "through",
+     "opacity": 1
+    },
+    {
+     "t": "3.20 s",
+     "for": "0.15 s",
+     "change": "through",
+     "opacity": 0
+    },
+    {
+     "t": "1.75 s",
+     "for": "0.15 s",
+     "change": "straight",
+     "opacity": 1
+    },
+    {
+     "t": "3.20 s",
+     "for": "0.15 s",
+     "change": "straight",
+     "opacity": 0
+    },
+    {
+     "t": "1.75 s",
+     "for": "0.15 s",
+     "change": "bounced",
+     "opacity": 1
+    },
+    {
+     "t": "3.20 s",
+     "for": "0.15 s",
+     "change": "bounced",
+     "opacity": 0
+    },
+    {
+     "t": "2.6 s",
+     "for": "0.5 s",
+     "change": "mark",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "0.5 s",
+     "change": "paper",
+     "opacity": 1,
+     "button": "Закрыть чёрное стекло бумагой и читать"
+    },
+    {
+     "t": "5.8 s",
+     "for": "4 s",
+     "drive": "shutter",
+     "to": "-22 deg",
+     "grip": "flap"
+    },
+    {
+     "t": "6.75 s",
+     "for": "0.15 s",
+     "change": "through",
+     "opacity": 1
+    },
+    {
+     "t": "9.80 s",
+     "for": "0.15 s",
+     "change": "through",
+     "opacity": 0
+    },
+    {
+     "t": "6.75 s",
+     "for": "0.15 s",
+     "change": "straight",
+     "opacity": 1
+    },
+    {
+     "t": "9.80 s",
+     "for": "0.15 s",
+     "change": "straight",
+     "opacity": 0
+    },
+    {
+     "t": "6.75 s",
+     "for": "0.15 s",
+     "change": "stopped",
+     "opacity": 1
+    },
+    {
+     "t": "9.80 s",
+     "for": "0.15 s",
+     "change": "stopped",
+     "opacity": 0
+    },
+    {
+     "t": "6.75 s",
+     "for": "0.15 s",
+     "change": "fresh",
+     "opacity": 1
+    },
+    {
+     "t": "9.80 s",
+     "for": "0.15 s",
+     "change": "fresh",
+     "opacity": 0
+    }
+   ]
+  },
+  {
+   "title": "Контроль",
+   "duration": "7 s",
+   "expect": [],
+   "inputs": [
+    "4 deg <= tray.tilt <= 6 deg"
+   ],
+   "props": {
+    "paper": {
+     "opacity": 1
+    }
+   },
+   "joints": {
+    "cell": {
+     "start": "tray.shift / 2"
+    }
+   },
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "change": "lid",
+     "opacity": 0.06
+    },
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "change": "window_cover",
+     "opacity": 0.06
+    },
+    {
+     "t": "1.0 s",
+     "for": "4 s",
+     "drive": "shutter",
+     "to": "-22 deg",
+     "grip": "flap",
+     "button": "Светить одним лучом"
+    },
+    {
+     "t": "1.95 s",
+     "for": "0.15 s",
+     "change": "through",
+     "opacity": 1
+    },
+    {
+     "t": "5.00 s",
+     "for": "0.15 s",
+     "change": "through",
+     "opacity": 0
+    },
+    {
+     "t": "1.95 s",
+     "for": "0.15 s",
+     "change": "straight",
+     "opacity": 1
+    },
+    {
+     "t": "5.00 s",
+     "for": "0.15 s",
+     "change": "straight",
+     "opacity": 0
+    },
+    {
+     "t": "1.95 s",
+     "for": "0.15 s",
+     "change": "stopped",
+     "opacity": 1
+    },
+    {
+     "t": "5.00 s",
+     "for": "0.15 s",
+     "change": "stopped",
+     "opacity": 0
+    }
+   ]
+  }
+ ]
+}

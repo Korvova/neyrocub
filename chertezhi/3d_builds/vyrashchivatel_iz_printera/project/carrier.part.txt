@@ -1,0 +1,31 @@
+partdown 2
+part "Съёмная рамка куба" {
+  // The same frame goes into the reading box, so its sizes match the frame there.
+  material "PETG"
+  color "#f2b134"
+  made by print(walls: 5, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+  let hold_at = [[-39, 0], [39, 13], [39, -13]]
+  sketch plan on xy(199) { outline = rect(95, 72, corner: 4) }
+  body = extrude(plan, 12)
+  // why: in the reading box light leaves through the holder, so it is a frame and not a solid disc
+  sketch window_plan on xy(211) { outline = rect(53.4, 52, center: [-0.3, 0], corner: 1) }
+  window = cut(window_plan)
+  sketch glass_plan on xy(203) { outline = rect(56.4, 56.4) }
+  glass_pocket = cut(glass_plan, depth: 4)
+  // The balls are glued into these cups.
+  sketch cup_plan on body.top { outline = repeat(circle(d: 8.1), at: [[-39, 23], [-39, -23], [39, 0]]) }
+  ball_cups = cut(cup_plan, depth: 3)
+  // Magnets hold the frame in the reading box.
+  sketch magnet_plan on body.top { outline = repeat(circle(d: 6.2), at: [[-12, 31.5], [-12, -31.5], [12, 31.5], [12, -31.5]]) }
+  magnet_pockets = cut(magnet_plan, depth: 3.1)
+  // Here three screws hold it, since peeling pulls much harder than magnets can.
+  hold_holes = hole(body.top, at: hold_at, d: 5.6)
+  sketch nut_plan on xy(204) { outline = repeat(ngon(6, across: 8.2), at: hold_at) }
+  nut_pockets = cut(nut_plan, depth: 5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ball_a = place(origin: [-39, 23, 212], z: [0, 0, 1])
+  frame ball_b = place(origin: [-39, -23, 212], z: [0, 0, 1])
+  frame ball_c = place(origin: [39, 0, 212], z: [0, 0, 1])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

@@ -1,0 +1,118 @@
+partdown 3
+part "Лоток" {
+  // The mirror's edge beside the sample is at X = 0, Y = 0, Z = plane. The light runs toward +X and dips by the tilt.
+  material "PETG"
+  color "#2b2e33"
+  made by print(walls: 3, infill: 25, supports: false)
+  use slide = part("slide.part")
+  use pointer = part("pointer.part")
+
+  param tilt = 5 deg in 4..6 deg "Угол луча к зеркалу"
+  param shift = 11 mm in 9..14 mm "Сдвиг на контроль"
+  param plane = 24 mm in 23..24.5 mm "Высота зеркала"
+  param height = 55 mm in 55..60 mm "Высота стенок"
+  param wall = 2.4 mm in 2..3.2 mm "Стенка"
+  param base = 3 mm in 2.4..5 mm "Дно"
+
+  // why: the pointer's nose is at X = -50, and its button must stay a finger's width outside this wall
+  let back = -50 mm - (pointer.button - 10 mm)
+  let front = 136 mm
+  // why: the sample is pushed against one wall to write and against the other for the control, so the walls are its stops
+  let half = (slide.length + shift) / 2
+  let long = front - back
+  let mid_x = (front + back) / 2
+
+  // Shell
+  sketch box_plan on xy { outline = rect(long, 2 * half + 2 * wall, center: [mid_x, 0], corner: 3 mm) }
+  box = extrude(box_plan, height)
+  sketch room_plan on box.top { room = rect(long - 2 * wall, 2 * half, center: [mid_x, 0]) }
+  room = cut(room_plan, depth: height - base)
+
+  // One stiff block carries both the mirror and the sample
+  let seat = plane - 17 mm
+  let bed = plane - slide.thick - 0.5 mm
+  let gap = 4.9 mm
+  let taper = 0.12
+  let clamp_top = plane - 1 mm
+  sketch block_side on xz {
+    outline = polygon([[-30 mm, base - 1 mm], [14 mm, base - 1 mm], [14 mm, clamp_top], [gap + taper * (clamp_top - seat), clamp_top], [gap, seat], [0, seat], [0, bed], [-26.6 mm, bed], [-26.6 mm, plane - 0.4 mm], [-30 mm, plane - 0.4 mm]])
+  }
+  block = extrude(block_side, 2 * half + 1 mm, both: true)
+  // why: three pads carry the mirror without rocking, whatever the paint adds
+  sketch pads_plan on xy(bed - 0.5 mm) { pads = repeat(circle(d: 6 mm), at: [[-4 mm, 24 mm], [-4 mm, -24 mm], [-21 mm, 0]]) }
+  pads = extrude(pads_plan, 1 mm)
+  // lets the light out, and drips into the pit behind
+  sketch gate_plan on yz(15 mm) { gate = rect(18 mm, 40 mm, center: [0, seat + 20 mm]) }
+  gate = cut(gate_plan, depth: 15 mm - gap)
+
+  // Rim of the pit that catches drips
+  sketch pit_plan on xy(base - 1 mm) { pit = rect(2 mm, 2 * half + 1 mm, center: [42 mm, 0]) }
+  pit = extrude(pit_plan, 7 mm)
+
+  // Slot for the paper card, against the far wall
+  let far = front - wall
+  sketch card_plan on xy(base - 1 mm) { ribs = rect(2 mm, 6 mm, center: [far - 2.4 mm, half - 2 mm]) + rect(2 mm, 6 mm, center: [far - 2.4 mm, 2 mm - half]) }
+  card_ribs = extrude(card_plan, 45 mm)
+
+  // Holder near the pointer's nose: rubber below, a screw above
+  let nose_x = -61 mm
+  let nose_z = plane - nose_x * tan(tilt)
+  let r = pointer.d / 2
+  sketch nose_plan on xy(base - 1 mm) { nose = rect(10 mm, 30 mm, center: [nose_x, 0], corner: 1 mm) }
+  nose = extrude(nose_plan, nose_z + r + 8.4 mm - base + 1 mm)
+  sketch nose_hole_plan on yz(nose_x) { opening = rect(pointer.d + 2.4 mm, 2 * r + 4.5 mm, center: [0, nose_z - 0.75 mm], corner: 1 mm) }
+  nose_hole = cut(nose_hole_plan, depth: 12 mm, both: true)
+  nose_screw = hole(nose.top, at: [nose_x, 0], d: 2.8 mm, depth: 9 mm)
+
+  // Holder in the back wall: a V below, a screw above
+  let tail_x = back + 9 mm
+  let tail_z = plane - tail_x * tan(tilt)
+  let vee = r * sqrt(2)
+  let half_v = r + 1.2 mm
+  let vee_shape = [[0, -vee], [half_v, half_v - vee], [half_v, r + 1.5 mm], [-half_v, r + 1.5 mm], [-half_v, half_v - vee]]
+  sketch tail_plan on xy(base - 1 mm) { tail = rect(13.5 mm, 30 mm, center: [back + 6.75 mm, 0], corner: 1 mm) }
+  tail = extrude(tail_plan, tail_z + r + 8 mm - base + 1 mm)
+  frame beam = place(origin: [tail_x, 0, tail_z], z: [-cos(tilt), 0, sin(tilt)], x: [0, -1, 0])
+  sketch vee_plan on beam { opening = polygon(vee_shape) }
+  vee_hole = cut(vee_plan, depth: 18 mm, both: true)
+  // why: the V touches only near the screw, so the nose can still be raised and lowered
+  frame beam_out = place(origin: [tail_x - 2.5 mm, 0, tail_z + 2.5 mm * tan(tilt)], z: [cos(tilt), 0, -sin(tilt)], x: [0, 1, 0])
+  sketch relief_plan on beam_out { opening = offset(polygon(vee_shape), 0.6 mm) }
+  relief = cut(relief_plan, depth: 12 mm)
+  tail_screw = hole(tail.top, at: [tail_x, 0], d: 2.8 mm, depth: 9 mm)
+
+  // Two ribs carry the shutter's axle in open slots
+  let axle_x = -41.5 mm
+  let axle_y = half - 11 mm
+  let axle_z = plane + 4 mm
+  sketch post_plan on xy(base - 1 mm) {
+    posts = rect(2.4 mm, 16 mm, center: [axle_x - 3.5 mm, half - 7.5 mm]) + rect(2.4 mm, 16 mm, center: [axle_x + 3.5 mm, half - 7.5 mm])
+  }
+  posts = extrude(post_plan, axle_z + 6 mm - base + 1 mm)
+  sketch slot_plan on yz(axle_x) { slot = slot(from: [axle_y, axle_z], to: [axle_y, axle_z + 20 mm], width: 3.6 mm) }
+  axle_slots = cut(slot_plan, depth: 14 mm, both: true)
+  // The shutter's tail comes out here. The top of this slit is its stop.
+  let slit_top = axle_z + 3.3 mm
+  let slit_low = axle_z - 11.5 mm
+  sketch slit_plan on yz(axle_x) { slit = rect(6 mm, slit_top - slit_low, center: [half + wall / 2, (slit_top + slit_low) / 2]) }
+  slit = cut(slit_plan, depth: 4.6 mm, both: true)
+
+  // Signs on the outside: against which wall the sample stands
+  sketch sign_a_plan on box.front { word = text("А ОПЫТ", height: 7 mm, font: mono, at: [4 mm, 8 mm], align: center) }
+  sign_a = cut(sign_a_plan, depth: 0.6 mm)
+  sketch sign_b_plan on box.back { word = text("Б КОНТРОЛЬ", height: 7 mm, font: mono, at: [-4 mm, 8 mm], align: center) }
+  sign_b = cut(sign_b_plan, depth: 0.6 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pointer_seat = place(origin: [-50 mm, 0, plane + 50 mm * tan(tilt)], z: [sin(tilt), 0, cos(tilt)], x: [cos(tilt), 0, -sin(tilt)])
+  frame mirror_seat = place(origin: [-0.3 mm, 0, plane], z: [0, 0, 1], x: [1, 0, 0])
+  frame cell_seat = place(origin: [0, 0, seat], z: [0, 1, 0], x: [1, 0, 0])
+  frame wedge_seat = place(origin: [gap, 0, seat], z: [0, 0, 1], x: [1, 0, 0])
+  frame axle = place(origin: [axle_x, axle_y, axle_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame lid_seat = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])
+  frame card_seat = place(origin: [far, 0, base], z: [0, 0, 1], x: [1, 0, 0])
+  frame rubber_seat = place(origin: [nose_x, 0, nose_z - r - 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nose_screw_seat = place(origin: [nose_x, 0, nose_z + r / cos(tilt) + 0.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tail_screw_seat = place(origin: [tail_x, 0, tail_z + r / cos(tilt) + 0.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(box.bottom, at: [0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 2
+part "Держатель концевика" {
+  material "PETG"
+  color "#1f9e94"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  sketch block_plan on xy(209) { outline = rect(8, 27.4, center: [65.9, 85.8], corner: 1) }
+  block = extrude(block_plan, 24)
+  sketch arm_plan on xy(209) { outline = rect(28, 6, center: [55.9, 96.5], corner: 1) }
+  arm = extrude(arm_plan, 10)
+  // The screw goes into the post's groove, so the switch slides up and down for the first layer.
+  post_screw = hole(block.left, at: [-80, 227], d: 5.5)
+  switch_screws = hole(arm.back, at: [[-46, 214], [-55.5, 214]], d: 2.2, depth: 5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(arm.start, at: [0, 0])
+}

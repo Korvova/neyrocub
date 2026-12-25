@@ -1,0 +1,14 @@
+partdown 2
+part "Масло внутри призмы" {
+  material "Vaseline oil" (density: 0.00086 g/mm3)
+  color "#f3e9b0"
+  bought
+  // why: this slope bends both halves of the beam by 15.3 degrees in oil with an index of 1.487, so they cross on the film
+  param slope: angle = 26.8 in 20..34 "Наклон крыши"
+  let foot = 9.5
+  let apex = foot + 78 * tan(slope)
+  designation "Вазелиновое масло, прозрачное, 0,4 л"
+  sketch side on xz(35) { outline = polygon([[-77.5, 7.55], [77.5, 7.55], [77.5, foot + 0.1], [0, apex - 0.2], [-77.5, foot + 0.1]]) }
+  oil = extrude(side, 70, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

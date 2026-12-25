@@ -1,0 +1,37 @@
+partdown 3
+part "Зажим кнопки" {
+  // Slides on over the pointer's tail. Its screw holds the button down, and its hook lies over the lid, so the lid is in the way of opening until the clip is slid back.
+  // The origin is on the pointer's axis, under the button. It prints on its side, so the bore is a diamond with 45 degree walls.
+  material "PETG"
+  color "#2b2e33"
+  made by print(walls: 4, infill: 60, supports: false)
+  use pointer = part("pointer.part")
+  use tray = part("tray.part")
+  use lid = part("lid.part")
+  param play = 0.7 mm in 0.4..1.2 mm "Зазор на указке"
+
+  let bore = pointer.d + play
+  let tip = bore / 2 * sqrt(2)
+  // where the pointer's axis passes under the button, in the tray
+  let away = pointer.button + 2.5 mm
+  let px = -50 mm - away * cos(tray.tilt)
+  let pz = tray.plane + 50 mm * tan(tray.tilt) + away * sin(tray.tilt)
+  let top = pointer.d / 2 + 10 mm
+  let hook = tray.height + lid.thick - pz + 0.8 mm
+  let reach = -73 mm - px
+
+  sketch side on xz {
+    outline = polygon([[-7 mm, -tip - 2.5 mm], [9 mm, -tip - 2.5 mm], [9 mm, hook], [reach, hook], [reach, hook + 4 mm], [5 mm, hook + 4 mm], [5 mm, top], [-7 mm, top]])
+  }
+  body = extrude(side, 2 * tip + 4.4 mm, both: true)
+  frame axis = place(origin: [0, 0, 0], z: [cos(tray.tilt), 0, -sin(tray.tilt)], x: [0, 1, 0])
+  sketch bore_plan on axis { opening = polygon([[-tip, 0], [0, tip], [tip, 0], [0, -tip]]) + rect(8 mm, pointer.d / 2 + 4.5 mm, center: [0, pointer.d / 4 + 2.25 mm]) }
+  bore_hole = cut(bore_plan, depth: 20 mm, both: true)
+  frame above = place(origin: [20 mm * sin(tray.tilt), 0, 20 mm * cos(tray.tilt)], z: [sin(tray.tilt), 0, cos(tray.tilt)], x: [cos(tray.tilt), 0, -sin(tray.tilt)])
+  sketch thread_plan on above { thread = circle(d: 2.8 mm) }
+  thread = cut(thread_plan, depth: 20 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [sin(tray.tilt), 0, cos(tray.tilt)], x: [cos(tray.tilt), 0, -sin(tray.tilt)])
+  frame screw_seat = place(origin: [(pointer.d / 2 + 2.4 mm) * sin(tray.tilt), 0, (pointer.d / 2 + 2.4 mm) * cos(tray.tilt)], z: [sin(tray.tilt), 0, cos(tray.tilt)], x: [cos(tray.tilt), 0, -sin(tray.tilt)])
+  frame print_bed = place(body.front, at: [0, 0])
+}

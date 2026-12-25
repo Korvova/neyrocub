@@ -1,0 +1,19 @@
+partdown 2
+part "Ванна принтера" {
+  // Film frame, window and screws are read off the maker's photos to about 3 mm.
+  // rough: the height
+  material "6061-T6"
+  color "#5a6068"
+  bought
+  designation "Родная ванна принтера"
+  param tall: length = 32 in 20..34 "Высота ванны"
+  sketch plan on xy { outline = rect(197, 131, corner: 12) }
+  body = extrude(plan, tall)
+  sketch opening_plan on body.top { outline = rect(164, 100, corner: 6) }
+  opening = cut(opening_plan)
+  soft = fillet(edges(body.top, body.sides), 2)
+  // The vat's own two thumb screws go through here.
+  thumb_holes = hole(body.top, at: [[-90, 0], [90, 0]], d: 5.6)
+  film_screws = hole(body.bottom, at: [[-52.7, -57], [-17.6, -57], [17.6, -57], [52.7, -57], [-52.7, 57], [-17.6, 57], [17.6, 57], [52.7, 57], [-90, -17.5], [-90, 17.5], [90, -17.5], [90, 17.5], [-86.5, -54], [86.5, -54], [-86.5, 54], [86.5, 54]], d: 3, depth: 3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

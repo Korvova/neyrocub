@@ -1,0 +1,18 @@
+partdown 3
+part "Качелька-заслонка" {
+  // Falls shut by its own weight. Pressing the tail outside the tray lifts it out of the light. The origin is on its axle.
+  material "PETG"
+  color "#2b2e33"
+  made by print(walls: 3, infill: 100, supports: false)
+  use tray = part("tray.part")
+  param thick = 3 mm in 2.4..3.2 mm "Толщина"
+  param reach = 28 mm in 24..34 mm "Длина хвоста"
+  let blade = tray.axle_y
+  sketch face_plan on yz(-thick / 2) {
+    outline = rect(blade + reach, 6 mm, center: [(reach - blade) / 2, 0]) + rect(17 mm, 15.5 mm, center: [-blade, 0.25 mm], corner: 2 mm) + circle(d: 10 mm) + rect(10 mm, 6 mm, center: [reach + 1 mm, 0], corner: 2.5 mm)
+  }
+  plate = extrude(face_plan, thick)
+  axle_hole = hole(plate.right, at: [0, 0], d: 2.8 mm)
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(plate.left, at: [0, 0])
+}

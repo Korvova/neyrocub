@@ -1,0 +1,14 @@
+partdown 2
+part "Пробка M6 из нейлона" {
+  material "Nylon" (density: 0.00115 g/mm3)
+  color "#f4f1e8"
+  bought
+  designation "Винт M6 × 8 нейлоновый"
+  sketch head_plan on xy { outline = circle(d: 10) }
+  head = extrude(head_plan, 3)
+  sketch slot_plan on head.end { outline = rect(12, 1.4) }
+  slot_cut = cut(slot_plan, depth: 1.5)
+  sketch rod_plan on xy { outline = circle(d: 6) }
+  rod = extrude(rod_plan, 3.9, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

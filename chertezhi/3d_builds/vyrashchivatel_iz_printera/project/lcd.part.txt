@@ -1,0 +1,17 @@
+partdown 2
+part "Экран принтера 10K" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#15171c"
+  bought
+  designation "Родной экран принтера, 9024 × 5120 точек, поле 153 × 87 мм"
+  sketch plan on xy(-3) { outline = rect(165, 104, corner: 1.5) }
+  glass = extrude(plan, 2.5)
+  sketch active_plan on glass.top { outline = rect(153.4, 87) }
+  active = cut(active_plan, depth: 0.2)
+  color active.floor "#4b3f8f"
+  // The screen is glued into this aluminium frame.
+  sketch frame_plan on xy(-3) { outline = rect(175, 126, corner: 3) - rect(165, 104, corner: 1.5) }
+  metal_frame = extrude(frame_plan, 3)
+  color metal_frame.end "#8d939a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,62 @@
+partdown 3
+assembly "Помнит ли смола свет" {
+  use tray = part("tray.part")
+  use pointer = part("pointer.part")
+  use mirror = part("mirror.part")
+  use frame_1 = part("spacer.part")
+  use glass_front = part("slide.part")
+  use glass_back = part("slide.part")
+  use drop = part("resin.part")
+  use wedge = part("wedge.part")
+  use flap = part("flap.part")
+  use axle_screw = part("screw.part")
+  use nose_screw = part("screw.part")
+  use tail_screw = part("screw.part")
+  use clip = part("clip.part")
+  use clip_screw = part("screw.part")
+  use rubber = part("rubber.part")
+  use card = part("card.part")
+  use lid = part("lid.part")
+  use window_cover = part("window_cover.part")
+  use spare_frames = part("spacer.part", copies: 5)
+
+  joint pointer_in = fixed(tray.pointer_seat, pointer.o, same_way: true)
+  joint mirror_on = fixed(tray.mirror_seat, mirror.o, same_way: true)
+
+  // The sample slides from one wall (the test) to the other (the control)
+  let play = tray.shift / 2
+  joint cell = prismatic(tray.cell_seat, glass_front.side_o, same_way: true, limit: -play..play, at: -play)
+  joint frame_on = fixed(glass_front.behind, frame_1.o, same_way: true)
+  joint back_on = fixed(frame_1.behind, glass_back.o, same_way: true)
+  joint drop_in = fixed(frame_1.o, drop.o, same_way: true)
+
+  joint wedge_in = fixed(tray.wedge_seat, wedge.o, same_way: true)
+  // Closed at 0. Pressing the tail turns it the negative way.
+  joint shutter = revolute(tray.axle, flap.axle, same_way: true, limit: -28..0 deg, at: 0 deg)
+  joint axle_in = fixed(flap.axle, axle_screw.axle)
+  joint nose_down = fixed(tray.nose_screw_seat, nose_screw.tip, same_way: true)
+  joint tail_down = fixed(tray.tail_screw_seat, tail_screw.tip, same_way: true)
+  joint clip_on = fixed(pointer.under_button, clip.o, same_way: true)
+  joint clip_down = fixed(clip.screw_seat, clip_screw.tip, same_way: true)
+  joint rubber_in = fixed(tray.rubber_seat, rubber.o, same_way: true)
+  joint card_in = fixed(tray.card_seat, card.o, same_way: true)
+  joint lid_on = fixed(tray.lid_seat, lid.seat, same_way: true)
+  joint window_on = fixed(lid.window, window_cover.seat, same_way: true)
+
+  // Five more frames for the other samples lie in front of the tray
+  frame table_1 = place(origin: [-60 mm, -98 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame table_2 = place(origin: [-28 mm, -98 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame table_3 = place(origin: [4 mm, -98 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame table_4 = place(origin: [36 mm, -98 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame table_5 = place(origin: [68 mm, -98 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint spare_1 = fixed(table_1, spare_frames[0].flat, same_way: true)
+  joint spare_2 = fixed(table_2, spare_frames[1].flat, same_way: true)
+  joint spare_3 = fixed(table_3, spare_frames[2].flat, same_way: true)
+  joint spare_4 = fixed(table_4, spare_frames[3].flat, same_way: true)
+  joint spare_5 = fixed(table_5, spare_frames[4].flat, same_way: true)
+
+  fit nose_thread = threaded(nose_screw, tray)
+  fit tail_thread = threaded(tail_screw, tray)
+  fit clip_thread = threaded(clip_screw, clip)
+  fit axle_thread = threaded(axle_screw, flap)
+}
