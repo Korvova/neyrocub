@@ -1,15 +1,19 @@
 partdown 3
-part "Белая карточка" {
+part "Белый экран" {
+  // Fills the window in the tray's far wall. It keeps the light in and glows where the light lands, so the spots show from outside.
   use tray = part("tray.part")
-  material "Paper" (density: 800 kg/m3)
+  material "PETG"
   color "#f7f6f1"
-  bought
-  designation ""
-  param thick = 0.3 mm in 0.1..0.8 mm "Толщина"
+  made by print(walls: 2, infill: 100, supports: false)
+  param thick = 0.6 mm in 0.4..1.2 mm "Толщина"
   let width = 2 * tray.half - 2 * 1 mm
   let tall = 46 mm
   // stands against the far wall
   sketch face_plan on yz(-thick - 0.1 mm) { outline = rect(width, tall, center: [0, tall / 2]) }
   sheet = extrude(face_plan, thick)
+  // a scale for the photos: a notch every 5 mm of height, beside the spots
+  sketch scale_plan on sheet.right { marks = repeat(rect(4 mm, 0.8 mm), at: [[-15 mm, 7 mm], [-15 mm, 12 mm], [-15 mm, 17 mm], [-15 mm, 22 mm], [-15 mm, 27 mm], [-15 mm, 32 mm], [-15 mm, 37 mm]]) }
+  marks = cut(scale_plan, depth: 0.2 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(sheet.left, at: [0, 0])
 }

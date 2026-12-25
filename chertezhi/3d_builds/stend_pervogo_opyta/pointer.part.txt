@@ -1,11 +1,12 @@
 partdown 3
 part "Фиолетовая указка 405 нм" {
-  // rough: 14 x 160 mm by the listing. The owner measured 55 to 60 mm from the nose to the button.
+  // rough: 14 x 160 mm by the listing. The owner measured 55 to 60 mm from the nose to the button, and 45 mm round the body, so about 14 to 14.6 mm across.
+  // Left out: a pocket clip on the tail, about 100 mm behind the nose. The button clip therefore goes on over the nose.
   material "Алюминий с батарейками" (density: 1700 kg/m3)
   color "#8f98a3"
   bought
-  designation "Лазерная указка 405 нм, 1–5 мВт, Ø14 × 160 мм"
-  param d = 14 mm in 12..15 mm "Диаметр"
+  designation "Лазерная указка 405 нм, 1–5 мВт, около Ø14,3 × 160 мм"
+  param d = 14.3 mm in 12..15 mm "Диаметр"
   param length = 160 mm in 120..180 mm "Длина"
   param button = 55 mm in 55..68 mm "От носа до кнопки"
 
@@ -19,7 +20,7 @@ part "Фиолетовая указка 405 нм" {
   tail = chamfer(edges(body.left, body.sides), 1 mm)
 
   // turned to the side, clear of the screws
-  sketch key_plan on xy(d / 2 - 1 mm) { key = rect(5 mm, 5 mm, center: [-button - 2.5 mm, 0], corner: 2 mm) }
+  sketch key_plan on xy(d / 2 - 1 mm) { key = circle(d: 5 mm, center: [-button - 2.5 mm, 0]) }
   key = extrude(key_plan, 2.2 mm)
   color key "#c94f4f"
 

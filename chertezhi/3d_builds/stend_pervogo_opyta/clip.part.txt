@@ -1,6 +1,6 @@
 partdown 3
 part "Зажим кнопки" {
-  // Slides on over the pointer's tail. Its screw holds the button down, and its hook lies over the lid, so the lid is in the way of opening until the clip is slid back.
+  // Slides on over the pointer's nose before the pointer goes into the tray, since the tail has a pocket clip. Its screw holds the button down, and its hook lies over the lid, so the lid is in the way of opening until the clip is slid back.
   // The origin is on the pointer's axis, under the button. It prints on its side, so the bore is a diamond with 45 degree walls.
   material "PETG"
   color "#2b2e33"
@@ -8,7 +8,7 @@ part "Зажим кнопки" {
   use pointer = part("pointer.part")
   use tray = part("tray.part")
   use lid = part("lid.part")
-  param play = 0.7 mm in 0.4..1.2 mm "Зазор на указке"
+  param play = 1 mm in 0.4..1.4 mm "Зазор на указке"
 
   let bore = pointer.d + play
   let tip = bore / 2 * sqrt(2)

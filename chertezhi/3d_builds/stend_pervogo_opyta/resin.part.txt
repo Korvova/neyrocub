@@ -5,8 +5,7 @@ part "Капля смолы" {
   color "#f1dfae"
   bought
   designation ""
-  param level = 17 mm in 14..19 mm "Высота смолы"
-  sketch face_plan on yz { outline = rect(spacer.window, level, center: [0, spacer.floor + level / 2], corner: [2 mm, 2 mm, 0, 0]) }
+  sketch face_plan on yz { outline = rect(spacer.window, spacer.tall, center: [0, spacer.floor + spacer.tall / 2], corner: 2 mm) }
   drop = extrude(face_plan, spacer.thick)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

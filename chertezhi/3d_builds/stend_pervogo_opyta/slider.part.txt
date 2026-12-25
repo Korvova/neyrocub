@@ -1,0 +1,23 @@
+partdown 3
+part "Ручка зеркала" {
+  // Glued to the end of the black glass. Pushed in, the glass is the mirror; pulled out, nothing is left for the light to bounce off.
+  // The origin is on the tray's outside, level with the top of the glass. The sample stands at X = 0.
+  material "PETG"
+  color "#2b2e33"
+  made by print(walls: 3, infill: 100, supports: false)
+  use tray = part("tray.part")
+  use slide = part("slide.part")
+  param lap = 8 mm in 6..10 mm "Нахлёст на стекло"
+  let glass_end = tray.half + tray.wall - slide.length / 2
+  let mid = -0.8 mm - slide.width / 2
+
+  // butts against the end of the glass, so that it's glued on square
+  sketch grip_plan on xy(-0.7 mm) { grip = rect(22 mm, 10 mm + glass_end - 0.1 mm, center: [mid, (glass_end - 0.1 mm - 10 mm) / 2], corner: 1 mm) }
+  grip = extrude(grip_plan, 1.9 mm)
+  sketch lap_plan on xy { over = rect(22 mm, glass_end + lap, center: [mid, (glass_end + lap) / 2], corner: 1 mm) }
+  over = extrude(lap_plan, 1.2 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame holds = place(origin: [-0.8 mm, tray.half + tray.wall, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(over.top, at: [0, 0])
+}

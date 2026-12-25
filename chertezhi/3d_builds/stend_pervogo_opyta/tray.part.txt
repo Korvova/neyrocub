@@ -38,9 +38,13 @@ part "Лоток" {
     outline = polygon([[-30 mm, base - 1 mm], [14 mm, base - 1 mm], [14 mm, clamp_top], [gap + taper * (clamp_top - seat), clamp_top], [gap, seat], [0, seat], [0, bed], [-26.6 mm, bed], [-26.6 mm, plane - 0.4 mm], [-30 mm, plane - 0.4 mm]])
   }
   block = extrude(block_side, 2 * half + 1 mm, both: true)
-  // why: three pads carry the mirror without rocking, whatever the paint adds
-  sketch pads_plan on xy(bed - 0.5 mm) { pads = repeat(circle(d: 6 mm), at: [[-4 mm, 24 mm], [-4 mm, -24 mm], [-21 mm, 0]]) }
+  // why: three pads carry the mirror without rocking, whatever the paint adds. Their slopes let it slide in and out
+  sketch pads_plan on xy(bed - 0.5 mm) { pads = repeat(circle(d: 6 mm), at: [[-5 mm, -24 mm], [-21 mm, -24 mm], [-13 mm, 24 mm]]) }
   pads = extrude(pads_plan, 1 mm)
+  pad_slopes = chamfer(edges(pads.top, pads.sides), 0.45 mm)
+  // With the mirror pulled out, the light passes over this channel and touches nothing
+  sketch lane_plan on xy(plane - 5 mm) { lane = rect(26.6 mm, 18 mm, center: [-13.3 mm, 0]) }
+  lane = cut(lane_plan, depth: 5 mm, both: true)
   // lets the light out, and drips into the pit behind
   sketch gate_plan on yz(15 mm) { gate = rect(18 mm, 40 mm, center: [0, seat + 20 mm]) }
   gate = cut(gate_plan, depth: 15 mm - gap)
@@ -49,10 +53,20 @@ part "Лоток" {
   sketch pit_plan on xy(base - 1 mm) { pit = rect(2 mm, 2 * half + 1 mm, center: [42 mm, 0]) }
   pit = extrude(pit_plan, 7 mm)
 
-  // Slot for the paper card, against the far wall
+  // Slot for the white screen, against the far wall
   let far = front - wall
   sketch card_plan on xy(base - 1 mm) { ribs = rect(2 mm, 6 mm, center: [far - 2.4 mm, half - 2 mm]) + rect(2 mm, 6 mm, center: [far - 2.4 mm, 2 mm - half]) }
   card_ribs = extrude(card_plan, 45 mm)
+
+  // Window behind the white screen. The screen overlaps it all round, and the lid keeps the screen from rising out.
+  sketch view_plan on yz(front + 1 mm) { view = rect(40 mm, 38 mm, center: [0, 26 mm], corner: 2 mm) }
+  view = cut(view_plan, depth: wall + 1.2 mm)
+  sketch warn_plan on box.right { word = text("БЕЗ ЭКРАНА НЕ СВЕТИ", height: 4.5 mm, font: mono, at: [0, 48 mm], align: center) }
+  warn = cut(warn_plan, depth: 0.6 mm)
+
+  // Slit in the side wall, through which the mirror slides out by its handle
+  sketch gap_plan on xz(half + wall / 2) { gap_hole = rect(26.1 mm, slide.thick + 2.3 mm, center: [-13.45 mm, plane + 0.75 mm - slide.thick / 2]) }
+  gap_hole = cut(gap_plan, depth: wall, both: true)
 
   // Holder near the pointer's nose: rubber below, a screw above
   let nose_x = -61 mm
@@ -105,8 +119,9 @@ part "Лоток" {
 
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame pointer_seat = place(origin: [-50 mm, 0, plane + 50 mm * tan(tilt)], z: [sin(tilt), 0, cos(tilt)], x: [cos(tilt), 0, -sin(tilt)])
-  frame mirror_seat = place(origin: [-0.3 mm, 0, plane], z: [0, 0, 1], x: [1, 0, 0])
+  frame mirror_seat = place(origin: [-0.8 mm, 0, plane], z: [0, 0, 1], x: [1, 0, 0])
   frame cell_seat = place(origin: [0, 0, seat], z: [0, 1, 0], x: [1, 0, 0])
+  frame slider_seat = place(origin: [0, -half - wall, plane], z: [0, 1, 0], x: [1, 0, 0])
   frame wedge_seat = place(origin: [gap, 0, seat], z: [0, 0, 1], x: [1, 0, 0])
   frame axle = place(origin: [axle_x, axle_y, axle_z], z: [1, 0, 0], x: [0, 1, 0])
   frame lid_seat = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])

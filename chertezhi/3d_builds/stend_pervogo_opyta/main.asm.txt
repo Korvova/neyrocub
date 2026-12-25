@@ -8,6 +8,7 @@ assembly "Помнит ли смола свет" {
   use glass_back = part("slide.part")
   use drop = part("resin.part")
   use wedge = part("wedge.part")
+  use slider = part("slider.part")
   use flap = part("flap.part")
   use axle_screw = part("screw.part")
   use nose_screw = part("screw.part")
@@ -21,7 +22,7 @@ assembly "Помнит ли смола свет" {
   use spare_frames = part("spacer.part", copies: 5)
 
   joint pointer_in = fixed(tray.pointer_seat, pointer.o, same_way: true)
-  joint mirror_on = fixed(tray.mirror_seat, mirror.o, same_way: true)
+  joint mirror_on = fixed(slider.holds, mirror.o, same_way: true)
 
   // The sample slides from one wall (the test) to the other (the control)
   let play = tray.shift / 2
@@ -33,6 +34,8 @@ assembly "Помнит ли смола свет" {
   joint wedge_in = fixed(tray.wedge_seat, wedge.o, same_way: true)
   // Closed at 0. Pressing the tail turns it the negative way.
   joint shutter = revolute(tray.axle, flap.axle, same_way: true, limit: -28..0 deg, at: 0 deg)
+  // In at 0, to write. Pulled out, to read.
+  joint cover = prismatic(tray.slider_seat, slider.o, same_way: true, limit: -50..0 mm, at: 0 mm)
   joint axle_in = fixed(flap.axle, axle_screw.axle)
   joint nose_down = fixed(tray.nose_screw_seat, nose_screw.tip, same_way: true)
   joint tail_down = fixed(tray.tail_screw_seat, tail_screw.tip, same_way: true)
@@ -44,11 +47,11 @@ assembly "Помнит ли смола свет" {
   joint window_on = fixed(lid.window, window_cover.seat, same_way: true)
 
   // Five more frames for the other samples lie in front of the tray
-  frame table_1 = place(origin: [-60 mm, -98 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
-  frame table_2 = place(origin: [-28 mm, -98 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
-  frame table_3 = place(origin: [4 mm, -98 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
-  frame table_4 = place(origin: [36 mm, -98 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
-  frame table_5 = place(origin: [68 mm, -98 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame table_1 = place(origin: [-60 mm, -146 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame table_2 = place(origin: [-28 mm, -146 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame table_3 = place(origin: [4 mm, -146 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame table_4 = place(origin: [36 mm, -146 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame table_5 = place(origin: [68 mm, -146 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
   joint spare_1 = fixed(table_1, spare_frames[0].flat, same_way: true)
   joint spare_2 = fixed(table_2, spare_frames[1].flat, same_way: true)
   joint spare_3 = fixed(table_3, spare_frames[2].flat, same_way: true)
