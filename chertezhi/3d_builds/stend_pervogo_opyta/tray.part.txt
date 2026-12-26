@@ -44,7 +44,7 @@ part "Лоток" {
   pad_slopes = chamfer(edges(pads.top, pads.sides), 0.45 mm)
   // With the mirror pulled out, the light passes over this channel and touches nothing
   sketch lane_plan on xy(plane - 5 mm) { lane = rect(26.6 mm, 18 mm, center: [-13.3 mm, 0]) }
-  lane = cut(lane_plan, depth: 5 mm, both: true)
+  lane = cut(lane_plan, depth: 10 mm, both: true)
   // lets the light out, and drips into the pit behind
   sketch gate_plan on yz(15 mm) { gate = rect(18 mm, 40 mm, center: [0, seat + 20 mm]) }
   gate = cut(gate_plan, depth: 15 mm - gap)
